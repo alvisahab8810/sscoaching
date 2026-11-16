@@ -2,6 +2,8 @@ import React from "react";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=in.sscoaching.app";
+const APP_STORE_URL =
+  "https://apps.apple.com/in/app/ss-coaching-nios-classes/id6827432553";
 
 export default function CTA() {
   return (
@@ -19,12 +21,18 @@ export default function CTA() {
           <p className="cta-download-label">Download Now</p>
 
           <div className="cta-stores">
-            {/* The iOS app is not published yet, so this badge is not a link. */}
-            <img
-              src="/assets/app-store.png"
-              alt="Download on the App Store"
-              className="cta-store-badge"
-            />
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-store-link"
+            >
+              <img
+                src="/assets/app-store.webp"
+                alt="Download on the App Store"
+                className="cta-store-badge"
+              />
+            </a>
 
             <a
               href={PLAY_STORE_URL}
