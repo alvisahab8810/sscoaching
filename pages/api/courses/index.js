@@ -81,7 +81,7 @@ export default async function handler(req, res) {
       if (!_courseCache || now - _courseCacheAt > CACHE_TTL_MS) {
         const raw = await Course.find({ status: "published" })
           .sort({ createdAt: -1 })
-          .select("-chapters.lessons.youtubeLink -chapters.lessons.videoUrl -chapters.lessons.bunnyVideoId -chapters.lessons.notes -materials")
+          .select("-chapters.lessons.youtubeLink -chapters.lessons.videoUrl -chapters.lessons.bunnyVideoId -chapters.lessons.notes -subjectContents.chapters.lessons.youtubeLink -subjectContents.chapters.lessons.videoUrl -subjectContents.chapters.lessons.bunnyVideoId -subjectContents.chapters.lessons.notes -materials")
           .lean();
         _courseCache = raw.map(withFallbackImage);
         _courseCacheAt = now;
