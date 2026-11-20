@@ -1117,7 +1117,17 @@ function CourseDetailPage({ courseId, onEnrolled, onBack, onOpenPlayer }) {
   const hasImg       = !!course.featureImage;
   const bundledSubs  = course.bundledSubjects || [];
 
-  const demoLesson    = course.chapters?.[0]?.lessons?.[0];
+  // showDemo is true for the default demo, or a lesson object for a Pro batch
+  // subject's own demo. A Pro batch has no course.chapters, so its default demo
+  // is the first subject's first lesson.
+  const isPlayable    = (l) => !!(l && ((l.videoType==="youtube" && l.youtubeLink) || ((l.videoType==="custom"||l.videoType==="bunny") && l.videoUrl)));
+  const subjectDemo   = (sub) => {
+    const l = course.subjectContents?.find(sc => sc.subject === sub)?.chapters?.[0]?.lessons?.[0];
+    return isPlayable(l) ? l : null;
+  };
+  const defaultDemo   = course.chapters?.[0]?.lessons?.[0]
+    || (isBundle ? bundledSubs.map(subjectDemo).find(Boolean) : undefined);
+  const demoLesson    = (showDemo && showDemo !== true) ? showDemo : defaultDemo;
   const getDemoYtId   = (url) => {
     if (!url) return null;
     const pats = [/youtube\.com\/watch\?v=([^&]+)/,/youtu\.be\/([^?]+)/,/youtube\.com\/embed\/([^?]+)/,/youtube\.com\/live\/([^?]+)/];
@@ -1125,7 +1135,7 @@ function CourseDetailPage({ courseId, onEnrolled, onBack, onOpenPlayer }) {
     return null;
   };
   const demoYtId      = demoLesson?.videoType==="youtube" ? getDemoYtId(demoLesson.youtubeLink) : null;
-  const hasDemoVideo  = !!(demoLesson && ((demoLesson.videoType==="youtube" && demoLesson.youtubeLink) || ((demoLesson.videoType==="custom"||demoLesson.videoType==="bunny") && demoLesson.videoUrl)));
+  const hasDemoVideo  = isPlayable(demoLesson);
 
   // Count total materials across all sections
   const matSections  = ["books","tma","assignments","samplePapers","notes"];
@@ -1399,15 +1409,21 @@ function CourseDetailPage({ courseId, onEnrolled, onBack, onOpenPlayer }) {
                                 </button>
                                 {openChapter===ci && (
                                   <div className="cdp-lessons">
-                                    {(chapter.lessons||[]).map((les,li) => (
-                                      <div key={les._id||li} className="cdp-lesson-row">
-                                        <span className="cdp-lesson-icon-wrap" style={course.isEnrolled ? {color} : {color:"#9ca3af",background:"#f3f4f6"}}>
-                                          {course.isEnrolled ? <MdPlayCircle size={14}/> : <MdLock size={12}/>}
+                                    {(chapter.lessons||[]).map((les,li) => {
+                                      const isDemo = !course.isEnrolled && ci===0 && li===0 && isPlayable(les);
+                                      return (
+                                      <div key={les._id||li} className="cdp-lesson-row"
+                                        style={isDemo ? {cursor:"pointer"} : undefined}
+                                        onClick={isDemo ? () => setShowDemo(les) : undefined}>
+                                        <span className="cdp-lesson-icon-wrap" style={course.isEnrolled || isDemo ? {color} : {color:"#9ca3af",background:"#f3f4f6"}}>
+                                          {course.isEnrolled || isDemo ? <MdPlayCircle size={14}/> : <MdLock size={12}/>}
                                         </span>
                                         <span className="cdp-lesson-name">{les.title}</span>
+                                        {isDemo && <span style={{flexShrink:0,fontSize:10,fontWeight:800,color:"#702DFF",background:"#ede9fe",padding:"2px 8px",borderRadius:6}}>FREE DEMO</span>}
                                         {les.duration && <span className="cdp-lesson-dur" style={{color}}>{les.duration}</span>}
                                       </div>
-                                    ))}
+                                      );
+                                    })}
                                   </div>
                                 )}
                               </div>

@@ -53,6 +53,14 @@ export default async function handler(req, res) {
         isEnrolled = !!enr;
       }
       if (!isEnrolled) {
+        // Demo lessons keep their video; every other lesson is title-only.
+        const lessonView = (l, isDemoLesson) => (isDemoLesson || l.isFree)
+          ? {
+              _id: l._id, title: l.title, duration: l.duration, isFree: l.isFree,
+              videoUrl: l.videoUrl, youtubeLink: l.youtubeLink,
+              videoType: l.videoType, bunnyVideoId: l.bunnyVideoId,
+            }
+          : { _id: l._id, title: l.title, duration: l.duration, isFree: l.isFree };
         return res.status(200).json({
           success: true,
           course: {
@@ -71,6 +79,15 @@ export default async function handler(req, res) {
                 }
                 return { _id: l._id, title: l.title, duration: l.duration, isFree: l.isFree };
               }),
+            })),
+            // Pro batch: videos live per subject, and the first lesson of
+            // each subject is that subject's free demo.
+            subjectContents: (course.subjectContents || []).map((sc) => ({
+              ...sc,
+              chapters: (sc.chapters || []).map((ch, chIdx) => ({
+                ...ch,
+                lessons: (ch.lessons || []).map((l, lIdx) => lessonView(l, chIdx === 0 && lIdx === 0)),
+              })),
             })),
           },
         });
