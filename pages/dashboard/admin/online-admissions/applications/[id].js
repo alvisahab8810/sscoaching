@@ -274,6 +274,7 @@ function DocCard({ sl, reviewing, act, busy, onView }) {
       <div className={d.meta}>
         <b>{sl.label}{!sl.required && <span className={d.metaSub} style={{ fontWeight: 400 }}> (optional)</span>}</b>
         {doc && <span className={d.metaSub}>Uploaded {when(doc.uploaded_at)}</span>}
+        {doc?.source === "digilocker" && <span><Pill tone="navy">DigiLocker copy</Pill></span>}
         {doc?.remark && <div className={a.small} style={{ color: "var(--bad)" }}>{doc.remark}</div>}
         {sl.history.length > 0 && (
           <details className={a.tiny}>
@@ -281,6 +282,7 @@ function DocCard({ sl, reviewing, act, busy, onView }) {
             {sl.history.map((h) => (
               <div key={h.id}>
                 <button type="button" className={a.linkBtn} onClick={() => onView({ doc: h, label: `${sl.label}, earlier version` })}>{when(h.uploaded_at)}</button>
+                {h.source === "digilocker" && <span className={a.muted}> (DigiLocker)</span>}
                 {h.status === "rejected" && <span className={a.muted}> rejected{h.remark ? `: ${h.remark}` : ""}</span>}
               </div>
             ))}

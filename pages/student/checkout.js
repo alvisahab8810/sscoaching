@@ -281,6 +281,7 @@ export default function CheckoutPage() {
         description: (data.courseNames || []).join(", "),
         prefill:     { name: form.fullName, email: form.email, contact: form.phone },
         theme:       { color: "#6c47d4" },
+        method: { emi: false, cardless_emi: false, paylater: false }, // EMI / Pay Later hidden
         handler: async function (response) {
           try {
             const verifyRes = await fetch("/api/courses/verify-payment", {

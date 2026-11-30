@@ -7,19 +7,23 @@ export const PACKAGES = {
 };
 
 export const INCLUSIONS = [
-  { key: "admission", title: "Admission", text: "NIOS admission and form submission support" },
-  { key: "classes", title: "Classes", text: "All recorded and live classes" },
-  { key: "study", title: "Study", text: "Study materials and question banks" },
-  { key: "tma", title: "TMA", text: "TMA support for every subject" },
-  { key: "doubts", title: "Doubts", text: "Doubt clearing sessions" },
-  { key: "exam", title: "Exam", text: "Support until your exam" },
+  { key: "admission", title: "Admission", text: "" },
+  { key: "tma", title: "TMA support", text: "" },
+  { key: "practical", title: "Practical support", text: "" },
+  { key: "live", title: "Live classes", text: "" },
+  { key: "recorded", title: "Recorded classes", text: "" },
+  { key: "pdf", title: "Study material in PDF", text: "" },
+  { key: "questions", title: "Important question banks", text: "" },
+  { key: "papers", title: "Previous question papers", text: "" },
+  { key: "doubts", title: "Doubt clearing sessions", text: "" },
 ];
 
 export const JOURNEY = [
   ["Fill one form and upload documents", "Choose your stream and block, pick subjects, add Aadhaar and marksheets"],
   ["Consultant verifies everything", "Every detail and document is checked before anything goes to NIOS"],
   ["Pay once the payment link opens", "The link appears in your profile only after verification"],
-  ["We fill and submit your NIOS form", "At the nearest NIOS study centre that can take your admission"],
+  // Hidden on request; uncomment to show again.
+  // ["We fill and submit your NIOS form", "At the nearest NIOS study centre that can take your admission"],
   ["Enrollment number in your profile", "As soon as NIOS confirms your admission"],
   ["We submit your exam fee", "And stay with you until your exam"],
 ];

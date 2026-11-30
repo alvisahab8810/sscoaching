@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { FiCheck, FiInfo, FiShield } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import Header from "@/components/header/Header";
 import Offcanvas from "@/components/header/Offcanvas";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
@@ -50,7 +51,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
               <p>Admission, classes, study material, TMA, doubts and exam support. One price for the whole journey.</p>
               <div className={s.heroPoints}>
                 <span><FiCheck strokeWidth={3} /> Pay only after verification</span>
-                <span><FiCheck strokeWidth={3} /> NIOS fees included</span>
+                <span><FiCheck strokeWidth={3} /> Admission fee and examination fee included</span>
                 <span><FiCheck strokeWidth={3} /> Since 2001</span>
               </div>
             </div>
@@ -76,7 +77,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   );
                 })}
               </div>
-              <p className={s.feesLine}><FiInfo size={18} /> Price includes NIOS admission fee and examination fee</p>
+              <p className={s.feesLine}><FiInfo size={18} /> Price includes admission fee and examination fee</p>
               {live ? (
                 <Link href={`/nios-online-admission/start/${chosen}`} className={`${s.btn} ${s.lime}`}>
                   Apply for {pkg.label}
@@ -92,6 +93,13 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   ? "No payment now. You pay after our consultant verifies your documents."
                   : "Online admissions open soon. Leave your number and we will call you."}
               </p>
+              <a className={s.waShort} href={`https://wa.me/919839065533?text=${encodeURIComponent("Hello, I want NIOS admission. I am sending my documents here, please fill my form.")}`} target="_blank" rel="noopener noreferrer">
+                <FaWhatsapp size={22} />
+                <span>
+                  <b>Don't want to fill the form?</b>
+                  Send your documents on WhatsApp 098390 65533. Our team will fill the form for you.
+                </span>
+              </a>
             </div>
           </div>
         </section>
@@ -106,7 +114,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                 return (
                   <div key={i.key} className={s.inclItem}>
                     <div className={s.ic}>{Icon && <Icon size={20} />}</div>
-                    <div><b>{i.title}</b><span>{i.text}</span></div>
+                    <div><b>{i.title}</b>{i.text && <span>{i.text}</span>}</div>
                   </div>
                 );
               })}

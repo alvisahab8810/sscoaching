@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { FiAlertCircle, FiCheck, FiClock, FiLock, FiPhone, FiUpload } from "react-icons/fi";
 import StudentShell, { useStudent, toLogin } from "@/components/OnlineAdmission/StudentShell";
-import { api, rupee, when, dateOnly, loadScript } from "@/components/OnlineAdmission/client";
+import { api, rupee, when, loadScript } from "@/components/OnlineAdmission/client";
 import { CopyBtn, Pill, Spinner, cx } from "@/components/OnlineAdmission/ui";
 import a from "@/components/OnlineAdmission/App.module.css";
 
@@ -162,15 +162,13 @@ function Overview({ app, reload }) {
             </section>
           )}
 
-          {app.exam_fee && (
+          {(app.enrollment_no || app.nios_ref) && (
             <section className={a.card}>
-              <h3>Exam fee</h3>
+              <h3>Your NIOS details</h3>
               <div>
                 <dl className={a.kv}>
-                  <dt>Session</dt><dd>{app.exam_fee.session}</dd>
-                  <dt>Amount paid to NIOS</dt><dd>{rupee(app.exam_fee.amount)}</dd>
-                  {app.exam_fee.receipt_no && <><dt>NIOS receipt</dt><dd>{app.exam_fee.receipt_no}</dd></>}
-                  <dt>Paid on</dt><dd>{dateOnly(app.exam_fee.paid_on)}</dd>
+                  {app.enrollment_no && <><dt>Roll No.</dt><dd>{app.enrollment_no}</dd></>}
+                  {app.nios_ref && <><dt>Ref. No.</dt><dd>{app.nios_ref}</dd></>}
                 </dl>
               </div>
             </section>
@@ -270,6 +268,7 @@ function PayCard({ app, reload }) {
         key: o.key_id, order_id: o.order_id, amount: o.amount, currency: o.currency,
         name: o.name, description: o.description, prefill: o.prefill,
         theme: { color: "#4441E5" },
+        method: { emi: false, cardless_emi: false, paylater: false }, // EMI / Pay Later hidden
         handler: async (resp) => {
           try {
             await api("POST", `/my/applications/${app.id}/pay-verify`, resp);

@@ -17,6 +17,8 @@ const DocumentSchema = new mongoose.Schema(
     remark: { type: String, default: null },
     current: { type: Boolean, default: true },
     by_staff: { type: Boolean, default: false },
+    // "digilocker" when the student says the file was downloaded from DigiLocker
+    source: { type: String, enum: ["upload", "digilocker"], default: "upload" },
     reviewed_at: { type: Date, default: null },
   },
   { timestamps: { createdAt: "uploaded_at", updatedAt: false } }

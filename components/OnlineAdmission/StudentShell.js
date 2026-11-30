@@ -54,7 +54,7 @@ export default function StudentShell({ title, me, loading, children }) {
       <main className={`${a.app} ${a.studentPage}`}>
         <div className={a.subbar}>
           <div className={a.subbarIn}>
-            <b>NIOS online admission</b>
+            <b>Online admission</b>
             {me && (
               <nav>
                 <Link href="/nios-online-admission/my">My admission</Link>

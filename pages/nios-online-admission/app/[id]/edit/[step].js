@@ -130,7 +130,8 @@ function Wizard({ id, step, cfg, app, setApp, d, setD, errors, tried, markTried,
     return { ...p, form };
   });
   const val = (k) => (k.startsWith("address.") ? f.address?.[k.slice(8)] : f[k]) ?? "";
-  const inp = (k, attrs = {}) => <input className={a.input} value={val(k)} onChange={(e) => setForm(k, e.target.value)} {...attrs} />;
+  // Text is stored in CAPITALS, as on NIOS forms (email stays as typed).
+  const inp = (k, attrs = {}) => <input className={a.input} value={val(k)} onChange={(e) => setForm(k, k === "email" || attrs.type ? e.target.value : e.target.value.toUpperCase())} {...attrs} />;
   const sel = (k, opts) => (
     <select className={a.input} value={val(k)} onChange={(e) => setForm(k, e.target.value)}>
       <option value="">Select</option>
@@ -207,7 +208,7 @@ function Wizard({ id, step, cfg, app, setApp, d, setD, errors, tried, markTried,
 
         {step === 2 && (
           <>
-            <Field label="Full name (exactly as on Aadhaar)" err={E("full_name")}>{inp("full_name", { autoComplete: "name" })}</Field>
+            <Field label={app.class === "12" ? "Full name (exactly as on 10th marksheet)" : "Full name (exactly as on Aadhaar)"} err={E("full_name")}>{inp("full_name", { autoComplete: "name" })}</Field>
             <div className={a.grid2}>
               <Field label="Father's name" err={E("father_name")}>{inp("father_name")}</Field>
               <Field label="Mother's name" err={E("mother_name")}>{inp("mother_name")}</Field>
@@ -334,7 +335,7 @@ function StepCourse({ cfg, app, d, setD, S }) {
                   <b>Block {b}</b>
                   {cfg.current_block === b && <Pill tone="lime" style={{ marginLeft: 8 }}>Open now</Pill>}
                   <div className={`${a.small} ${a.muted}`}>
-                    {cfg.streams["1-" + b].exam} exam, {cfg.streams["1-" + b].window.replace("NIOS admission window: ", "admission ")}
+                    {cfg.streams["1-" + b].exam} exam, {cfg.streams["1-" + b].window.replace(/^(NIOS )?admission window: /i, "admission ")}
                   </div>
                 </div>
               </label>
@@ -380,8 +381,8 @@ function StepAddress({ f, setForm, inp, E }) {
     setInfo({ tone: "muted", text: `Looking up ${p}…` });
     try {
       const r = await api("GET", `/pincode/${p}`);
-      setForm("address.district", r.district);
-      setForm("address.state", r.state);
+      setForm("address.district", String(r.district || "").toUpperCase());
+      setForm("address.state", String(r.state || "").toUpperCase());
       setOffices(r.offices || []);
       setInfo({ tone: "ok", text: `${r.district}, ${r.state}` });
     } catch {
@@ -408,7 +409,7 @@ function StepAddress({ f, setForm, inp, E }) {
           {info?.text}
         </div>
         {E("address.pincode") && <div className={a.err}>{E("address.pincode")}</div>}
-        <p className={`${a.tiny} ${a.muted}`} style={{ marginTop: 6 }}>Your pincode decides the nearest NIOS study centre we book for you.</p>
+        <p className={`${a.tiny} ${a.muted}`} style={{ marginTop: 6 }}>Your pincode decides the nearest study centre we book for you.</p>
       </div>
       <div style={{ height: 14 }} />
       <Field label="Post office" optional>
@@ -437,7 +438,7 @@ function TocList({ list, max, err, onChange }) {
       <div className={a.help} style={{ marginBottom: 8 }}>Up to {max}. Your consultant checks these against the marksheet.</div>
       {list.map((t, i) => (
         <div key={i} className={a.row} style={{ marginBottom: 8 }}>
-          <input className={`${a.input} ${a.grow}`} value={t.name || ""} placeholder="Passed subject" onChange={(e) => upd(i, "name", e.target.value)} />
+          <input className={`${a.input} ${a.grow}`} value={t.name || ""} placeholder="Passed subject" onChange={(e) => upd(i, "name", e.target.value.toUpperCase())} />
           <input className={a.input} style={{ width: 90 }} value={t.marks || ""} placeholder="Marks" inputMode="numeric" onChange={(e) => upd(i, "marks", e.target.value.replace(/\D/g, "").slice(0, 3))} />
           <button type="button" className={`${a.btn} ${a.ghost} ${a.sm}`} aria-label="Remove" onClick={() => onChange(list.filter((_, j) => j !== i))}><FiX size={14} /></button>
         </div>
@@ -469,6 +470,12 @@ function StepSubjects({ cfg, app, d, setD, E }) {
     if (langs > 2) msgs.push("At most 2 languages");
   }
   const toggle = (code, on) => setD((x) => ({ ...x, subjects: on ? [...x.subjects.map(Number), code] : x.subjects.map(Number).filter((c) => c !== code) }));
+  // Once the limit is reached, unticked subjects cannot be picked:
+  // Stream 2 takes up to 4 subjects, Stream 1 up to 7 with at most 2 languages.
+  const full = selected.length >= (s2 ? 4 : 7);
+  const langsFull = !s2 && langs >= 2;
+  const blockedWhy = (x) => full ? (s2 ? "Up to 4 subjects in Stream 2" : "Maximum 7 subjects")
+    : (langsFull && x.group === "A") ? "At most 2 languages" : "";
 
   return (
     <>
@@ -512,9 +519,10 @@ function StepSubjects({ cfg, app, d, setD, E }) {
             <div className={a.subjGrid}>
               {items.map((x) => {
                 const on = chosen.includes(x.code);
+                const why = on ? "" : blockedWhy(x);
                 return (
-                  <label key={x.code} className={`${a.subj} ${on ? a.subjOn : ""}`}>
-                    <input type="checkbox" checked={on} onChange={(e) => toggle(x.code, e.target.checked)} />
+                  <label key={x.code} className={`${a.subj} ${on ? a.subjOn : ""} ${why ? a.subjOff : ""}`} title={why || undefined}>
+                    <input type="checkbox" checked={on} disabled={!!why} onChange={(e) => toggle(x.code, e.target.checked)} />
                     <span className={a.subjBox} aria-hidden>{on && <FiCheck size={13} strokeWidth={3.5} />}</span>
                     <span className={a.subjName}>
                       {x.name}
@@ -544,11 +552,14 @@ function StepDocuments({ id, app, setApp, save, E, d }) {
   return (
     <>
       <p className={`${a.small} ${a.muted}`}>Clear photos or PDF, up to 5 MB each. Our consultant checks every file before your payment opens.</p>
+      {app.slots.some((sl) => sl.digilocker) && <div className={a.note} style={{ marginBottom: 12 }}>
+        Original marksheet or admit card not received yet? Download it from the DigiLocker app or digilocker.gov.in and upload it with the "From DigiLocker" button.
+      </div>}
       {app.slots.map((sl) => <DocSlot key={sl.type} id={id} slot={sl} setApp={setApp} />)}
       {E("documents") && <div className={`${a.note} ${a.noteBad}`}>{E("documents")}</div>}
       {(d.stream === "2" || d.form.toc_wanted) && (
         <div className={a.note} style={{ marginTop: 12 }}>
-          Keep your ORIGINAL failed marksheet safe. NIOS needs it for Transfer of Credit; your consultant will tell you how to hand it over.
+          Keep your ORIGINAL failed marksheet safe. It is needed for Transfer of Credit; your consultant will tell you how to hand it over.
         </div>
       )}
     </>
@@ -557,8 +568,10 @@ function StepDocuments({ id, app, setApp, save, E, d }) {
 
 function DocSlot({ id, slot, setApp }) {
   const ref = useRef(null);
+  const source = useRef("upload");
   const [state, setState] = useState("idle"); // idle | uploading | failed
   const doc = slot.doc;
+  const pick = (s) => { source.current = s; ref.current?.click(); };
 
   const upload = async (e) => {
     const file = e.target.files?.[0];
@@ -568,6 +581,7 @@ function DocSlot({ id, slot, setApp }) {
     if (slot.accept === "image" && !file.type.startsWith("image/")) return toast.error("Upload a photo (JPG or PNG) for this one");
     const fd = new FormData();
     fd.append("type", slot.type);
+    fd.append("source", source.current);
     fd.append("file", file);
     setState("uploading");
     try {
@@ -587,20 +601,26 @@ function DocSlot({ id, slot, setApp }) {
       </div>
       <div>
         <b>{slot.label}{slot.required ? <span className={a.req}> *</span> : <span className={`${a.muted} ${a.small}`}> (if applicable)</span>}</b>
-        <div className={`${a.small} ${a.muted}`}>{slot.hint}</div>
+        {slot.hint && <div className={`${a.small} ${a.muted}`}>{slot.hint}</div>}
         {doc && (
           <div className={a.small} style={{ marginTop: 4 }}>
             {doc.status === "rejected"
               ? <span style={{ color: "var(--bad)", fontWeight: 600 }}>Rejected: {doc.remark || "re-upload"}</span>
-              : <span style={{ color: "var(--ok)" }}>{doc.status === "approved" ? "Verified" : `Uploaded, ${doc.original_name}`}</span>}
+              : <span style={{ color: "var(--ok)" }}>{doc.status === "approved" ? "Verified" : `Uploaded${doc.source === "digilocker" ? " from DigiLocker" : ""}, ${doc.original_name}`}</span>}
           </div>
         )}
       </div>
       <div className={a.docAct}>
-        <button type="button" className={cx(a.btn, a.sm, doc && a.ghost)} disabled={state === "uploading"} onClick={() => ref.current?.click()}>
+        <button type="button" className={cx(a.btn, a.sm, doc && a.ghost)} disabled={state === "uploading"} onClick={() => pick("upload")}>
           <FiUpload size={16} />
           {state === "uploading" ? "Uploading…" : state === "failed" ? "Try again" : doc ? "Replace" : "Upload"}
         </button>
+        {slot.digilocker && (
+          <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={state === "uploading"} onClick={() => pick("digilocker")}
+            title="Upload a PDF or image downloaded from DigiLocker">
+            <FiUpload size={16} /> From DigiLocker
+          </button>
+        )}
         <input ref={ref} type="file" className={a.hidden} accept={slot.accept === "image" ? "image/*" : "image/*,application/pdf"} onChange={upload} />
         {doc && <a className={a.small} href={doc.url} target="_blank" rel="noopener noreferrer">View</a>}
       </div>
@@ -674,7 +694,7 @@ function StepReview({ id, cfg, app, d, S, me, errors, tried, setForm, goto }) {
       <label className={a.choice} style={{ marginTop: 6 }}>
         <input type="checkbox" checked={!!f.declaration} onChange={(e) => setForm("declaration", e.target.checked)} />
         <div className={a.small}>
-          I confirm these details are correct and match my documents. I allow SS Coaching to fill and submit my NIOS admission and
+          I confirm these details are correct and match my documents. I allow SS Coaching to fill and submit my admission and
           examination forms on my behalf.
         </div>
       </label>

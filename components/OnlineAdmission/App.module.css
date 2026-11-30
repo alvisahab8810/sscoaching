@@ -140,6 +140,8 @@ textarea.input { min-height: 90px; resize: vertical; }
 .subjName small { font-size: 12px; font-weight: 400; color: var(--faint); margin-top: 2px; }
 .subjOn { border-color: var(--blue); background: var(--info-bg); box-shadow: 0 0 0 1px var(--blue) inset; }
 .subjOn .subjBox { background: var(--blue); border-color: var(--blue); }
+.subjOff { opacity: .45; cursor: not-allowed; }
+.subjOff:hover { border-color: var(--line); box-shadow: none; }
 .subj .pr { margin-left: auto; font-size: 11.5px; font-weight: 500; color: var(--warn); background: var(--warn-bg); padding: 2px 9px; border-radius: 999px; flex: none; }
 .counter { position: sticky; top: 8px; z-index: 5; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; box-shadow: 0 -10px 0 #fff, 0 6px 18px rgba(15, 31, 61, .06); }
 .counterTop { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }

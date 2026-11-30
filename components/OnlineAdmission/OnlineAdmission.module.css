@@ -61,7 +61,7 @@
 .card h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
 .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
 .incl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px; }
-.inclItem { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+.inclItem { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
 .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--info-bg); color: var(--blue); display: grid; place-items: center; }
 .inclItem b { display: block; font-size: 15px; }
 .inclItem span { font-size: 13px; color: var(--muted); line-height: 1.45; display: block; }
@@ -109,3 +109,9 @@
   .incl { grid-template-columns: 1fr; }
   .card, .pkgCard { padding: 20px; }
 }
+
+/* WhatsApp shortcut for students who don't want to fill the form */
+.waShort { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid #f5c26b; background: #fff8e8; color: #5b4200; font-size: 13.5px; line-height: 1.45; text-decoration: none; text-align: left; }
+.waShort svg { flex: none; color: #1fa855; margin-top: 1px; }
+.waShort b { display: block; color: #3d2c00; font-size: 14px; margin-bottom: 2px; }
+.waShort:hover { border-color: #e9a93a; }
