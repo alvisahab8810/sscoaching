@@ -256,15 +256,16 @@ export default function StudentDashboard() {
                 ...(ofKind(schedules, "doubt").length ? [{ key:"doubts", Icon:MdQuestionAnswer, label:"Doubt Sessions" }] : []),
                 { key:"invoices",  Icon:MdReceipt,       label:"My Invoices" },
                 { key:"referral",  Icon:MdCardGiftcard,  label:"Refer & Earn" },
+                { key:"admission", Icon:MdSchool,        label:"Online Admission", href:"/nios-online-admission" },
                 { key:"live",      Icon:MdLiveTv,        label:"Live Classes",     badge: liveClasses.length || 0 },
                 { key:"upcoming",  Icon:MdCalendarToday, label:"Upcoming Classes" },
                 { key:"completed", Icon:MdCheckCircle,   label:"Completed Classes" },
                 { key:"profile",   Icon:MdPerson,        label:"My Profile" },
-              ].map(({ key, Icon, label, badge }) => (
+              ].map(({ key, Icon, label, badge, href }) => (
                 <li key={key}>
                   <button
                     className={`sd-nav-link ${activeMenu === key ? "sd-nav-link-active" : ""}`}
-                    onClick={() => navigate(key)}
+                    onClick={() => (href ? router.push(href) : navigate(key))}
                   >
                     <Icon size={20}/> {label}
                     {badge > 0 && <span className="sd-nav-link-badge">{badge}</span>}
@@ -392,6 +393,18 @@ export default function StudentDashboard() {
                       <div className="sdd-stat-lbl">My Courses</div>
                     </div>
                   </div>
+                </div>
+
+                {/* Online admission */}
+                <div className="sdd-admission">
+                  <div className="sdd-admission-ic"><MdSchool size={26}/></div>
+                  <div className="sdd-admission-text">
+                    <h3>Online admission for Class 10th and 12th</h3>
+                    <p>Fill the form and upload documents from home. Pay only after our team verifies your documents. The Pro batch course of your class is unlocked after admission.</p>
+                  </div>
+                  <button className="sdd-admission-btn" onClick={() => router.push("/nios-online-admission")}>
+                    Take admission <MdArrowForward size={18}/>
+                  </button>
                 </div>
 
                 <TodayClassesCard schedules={schedules} onOpen={() => navigate("schedule")} />

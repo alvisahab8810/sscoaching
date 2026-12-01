@@ -10800,3 +10800,64 @@
 .cr-input:focus { border-color: #5641ce; box-shadow: 0 0 0 3px rgba(86, 65, 206, 0.1); }
 .cr-pricing-btn, .cr-status-btn { border-radius: 8px; }
 .cr-img-box { border-radius: 10px; }
+
+
+/* Student dashboard: online admission card */
+.sdd-admission {
+  max-width: 1000px;
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #e3e0f5;
+  border-left: 4px solid #702DFF;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.sdd-admission-ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #EFEFFF;
+  color: #702DFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sdd-admission-text { flex: 1; min-width: 0; }
+.sdd-admission-text h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  font-family: 'Outfit', sans-serif !important;
+}
+.sdd-admission-text p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #555;
+  font-family: 'Outfit', sans-serif !important;
+}
+.sdd-admission-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #702DFF;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Outfit', sans-serif !important;
+}
+.sdd-admission-btn:hover { background: #5b21d9; }
+@media (max-width: 640px) {
+  .sdd-admission { flex-wrap: wrap; padding: 16px; }
+  .sdd-admission-btn { width: 100%; justify-content: center; }
+}

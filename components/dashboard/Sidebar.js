@@ -282,6 +282,14 @@ export default function Sidebar() {
           </li>
         )}
 
+        {canSee("admissions") && (
+          <li style={styles.navItem}>
+            <Link href="/dashboard/admin/online-admissions" style={styles.navLink(pathname?.startsWith("/dashboard/admin/online-admissions"))}>
+              <MdSchool style={{ marginRight: "8px" }} size={18} /> Online Admissions
+            </Link>
+          </li>
+        )}
+
         {canSee("announcements") && (
           <li style={styles.navItem}>
             <Link href="/dashboard/admin/announcements" style={styles.navLink(pathname?.startsWith("/dashboard/admin/announcements"))}>
