@@ -1,16 +1,11 @@
 import dbConnect from "@/lib/dbConnect";
 import SubAdminActivityLog from "@/models/SubAdminActivityLog";
 import jwt from "jsonwebtoken";
+import { requireAdminApi } from "@/lib/requireAdminApi";
 
+// Super admin, or a sub-admin with the permission for this page.
 function isSuperAdmin(req) {
-  try {
-    const token = req.cookies?.admin_token;
-    if (!token) return false;
-    jwt.verify(token, process.env.JWT_SECRET);
-    return true;
-  } catch {
-    return false;
-  }
+  return !!requireAdminApi(req, "activity-logs");
 }
 
 export default async function handler(req, res) {

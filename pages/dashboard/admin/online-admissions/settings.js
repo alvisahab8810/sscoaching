@@ -127,7 +127,7 @@ export default function DeskSettings() {
           <div className={d.panel}>
             <h3>Team</h3>
             <p className={a.small} style={{ marginTop: 8 }}>
-              Consultants log in with their sub-admin account. Give them the <b>Applications</b> (admissions) permission on the
+              Consultants log in with their sub-admin account. Give them the <b>Online Admissions</b> permission on the
               {" "}<Link href="/dashboard/admin/sub-admins">Sub-admins</Link> page. Only the main admin can record offline payments
               and change these settings.
             </p>
@@ -138,4 +138,4 @@ export default function DeskSettings() {
   );
 }
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }));
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "online-admissions" });

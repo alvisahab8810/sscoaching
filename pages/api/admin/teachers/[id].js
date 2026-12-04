@@ -4,6 +4,7 @@ import LiveClass from "@/models/LiveClassModel";
 import TeacherActivityLog from "@/models/TeacherActivityLog";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { requireAdminApi } from "@/lib/requireAdminApi";
 
 /**
  * One teacher, for the admin.
@@ -13,15 +14,9 @@ import jwt from "jsonwebtoken";
  * DELETE -> remove the account (their classes are kept)
  */
 
+// Super admin, or a sub-admin with the permission for this page.
 function isSuperAdmin(req) {
-  try {
-    const token = req.cookies?.admin_token;
-    if (!token) return false;
-    jwt.verify(token, process.env.JWT_SECRET);
-    return true;
-  } catch {
-    return false;
-  }
+  return !!requireAdminApi(req, "teachers");
 }
 
 export default async function handler(req, res) {

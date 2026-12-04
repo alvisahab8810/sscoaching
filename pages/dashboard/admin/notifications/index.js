@@ -458,4 +458,4 @@ export default function NotificationsPage() {
   );
 }
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }));
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "notifications" });

@@ -11,7 +11,7 @@ export default route({
     const doc = /^[a-f\d]{24}$/i.test(id) ? await Document.findById(id).lean() : null;
     if (!doc) throw fail(404, "File not found");
 
-    let allowed = !!requireAdminApi(req, "admissions");
+    let allowed = !!requireAdminApi(req, "online-admissions");
     if (!allowed) {
       const applicant = await getApplicant(req);
       const app = applicant && (await Application.findById(doc.application).select("applicant").lean());

@@ -256,4 +256,4 @@ export default function SalesReportsPage() {
   );
 }
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { superAdminOnly: true });
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "sales-reports" });

@@ -513,4 +513,4 @@ const btnStyle = (color) => ({
   cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6,
 });
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { superAdminOnly: true });
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "teachers" });

@@ -654,4 +654,4 @@ const iconBtn = (color) => ({
   alignItems: "center",
 });
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { superAdminOnly: true });
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "teachers" });

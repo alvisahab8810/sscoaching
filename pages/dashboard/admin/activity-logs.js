@@ -25,6 +25,11 @@ const ALL_FEATURES = [
   { key: "enrollments", label: "Enrollments" },
   { key: "pages", label: "Pages" },
   { key: "support", label: "Support Chat" },
+  { key: "online-admissions", label: "Online Admissions" }, { key: "analytics", label: "Analytics" },
+  { key: "notifications", label: "Notifications" }, { key: "teachers", label: "Teachers" },
+  { key: "support-bot", label: "Support Bot" }, { key: "coupons", label: "Coupons" },
+  { key: "referrals", label: "Refer & Earn" }, { key: "sales-reports", label: "Sales Reports" },
+  { key: "activity-logs", label: "Activity Logs" }, { key: "live-monitor", label: "Live Monitor" },
 ];
 
 const FEATURE_LABELS = ALL_FEATURES.reduce((acc, f) => {
@@ -919,4 +924,4 @@ export const getServerSideProps = withAdminAuth(async () => {
       subAdmins: subAdmins.map(s => ({ _id: String(s._id), name: s.name, username: s.username })),
     },
   };
-}, { superAdminOnly: true });
+}, { feature: "activity-logs" });

@@ -15,8 +15,8 @@ import { cleanCoupon } from "./index";
  *                  instead so past invoices still make sense
  */
 export default async function handler(req, res) {
-  const admin = requireAdminApi(req);
-  if (admin?.role !== "super") return res.status(403).json({ success: false, message: "Super admin only" });
+  const admin = requireAdminApi(req, "coupons");
+  if (!admin) return res.status(403).json({ success: false, message: "Super admin only" });
   const { id } = req.query;
   if (!mongoose.isValidObjectId(id)) return res.status(400).json({ success: false, message: "Invalid coupon" });
   await dbConnect();

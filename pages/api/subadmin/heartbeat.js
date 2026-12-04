@@ -18,7 +18,17 @@ const FEATURE_MAP = {
   "/dashboard/admin/invoices": { feature: "invoices", label: "Invoices" },
   "/dashboard/admin/enrollments": { feature: "enrollments", label: "Enrollments" },
   "/dashboard/admin/pages": { feature: "pages", label: "Pages" },
+  "/dashboard/admin/support/bot": { feature: "support-bot", label: "Support Bot" },
   "/dashboard/admin/support": { feature: "support", label: "Support Chat" },
+  "/dashboard/admin/online-admissions": { feature: "online-admissions", label: "Online Admissions" },
+  "/dashboard/admin/analytics": { feature: "analytics", label: "Analytics" },
+  "/dashboard/admin/notifications": { feature: "notifications", label: "Notifications" },
+  "/dashboard/admin/teachers": { feature: "teachers", label: "Teachers" },
+  "/dashboard/admin/coupons": { feature: "coupons", label: "Coupons" },
+  "/dashboard/admin/referrals": { feature: "referrals", label: "Refer & Earn" },
+  "/dashboard/admin/sales/reports": { feature: "sales-reports", label: "Sales Reports" },
+  "/dashboard/admin/activity-logs": { feature: "activity-logs", label: "Activity Logs" },
+  "/dashboard/admin/live-monitor": { feature: "live-monitor", label: "Live Monitor" },
   "/dashboard": { feature: "dashboard", label: "Dashboard" },
 };
 

@@ -14,15 +14,9 @@ import { requireAdminApi } from "@/lib/requireAdminApi";
  * POST -> create a teacher and email them their credentials.
  */
 
+// Super admin, or a sub-admin with the Teachers permission.
 function isSuperAdmin(req) {
-  try {
-    const token = req.cookies?.admin_token;
-    if (!token) return false;
-    jwt.verify(token, process.env.JWT_SECRET);
-    return true;
-  } catch {
-    return false;
-  }
+  return !!requireAdminApi(req, "teachers");
 }
 
 // Login secrets never leave the server, not even to the admin's browser.

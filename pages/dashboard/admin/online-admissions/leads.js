@@ -42,4 +42,4 @@ export default function InterestedStudents() {
   );
 }
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }));
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "online-admissions" });

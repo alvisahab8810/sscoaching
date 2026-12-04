@@ -1085,4 +1085,4 @@ export default function AnalyticsDashboard() {
 
 export const getServerSideProps = withAdminAuth(async (context) => {
   return { props: {} };
-});
+}, { feature: "analytics" });

@@ -166,8 +166,8 @@ export default function Sidebar() {
           </Link>
         </li>
 
-        {/* Analytics — super admin only */}
-        {isSuperAdmin && (
+        {/* Analytics */}
+        {canSee("analytics") && (
           <li style={styles.navItem}>
             <Link href="/dashboard/admin/analytics" style={styles.navLink(pathname?.startsWith("/dashboard/admin/analytics"))}>
               <MdBarChart style={{ marginRight: "8px" }} size={18} /> Analytics
@@ -176,7 +176,7 @@ export default function Sidebar() {
         )}
 
         {/* Push Notifications */}
-        {isSuperAdmin && (
+        {canSee("notifications") && (
           <li style={styles.navItem}>
             <Link href="/dashboard/admin/notifications" style={styles.navLink(pathname?.startsWith("/dashboard/admin/notifications"))}>
               <MdNotifications style={{ marginRight: "8px" }} size={18} /> Notifications
@@ -282,7 +282,7 @@ export default function Sidebar() {
           </li>
         )}
 
-        {canSee("admissions") && (
+        {canSee("online-admissions") && (
           <li style={styles.navItem}>
             <Link href="/dashboard/admin/online-admissions" style={styles.navLink(pathname?.startsWith("/dashboard/admin/online-admissions"))}>
               <MdSchool style={{ marginRight: "8px" }} size={18} /> Online Admissions
@@ -338,12 +338,15 @@ export default function Sidebar() {
           </li>
         )}
 
-        {/* Super Admin Only Section */}
+        {/* Management section: Sub-Admins and Sales Team stay super admin
+            only (they control staff accounts); the rest follow permissions. */}
+        {(isSuperAdmin || ["teachers", "support-bot", "coupons", "referrals", "sales-reports", "activity-logs", "live-monitor"].some(canSee)) && (
+          <li style={{ margin: "1rem 0 0.2rem" }}>
+            <div style={styles.sectionLabel}>{isSuperAdmin ? "Super Admin" : "More"}</div>
+          </li>
+        )}
         {isSuperAdmin && (
           <>
-            <li style={{ margin: "1rem 0 0.2rem" }}>
-              <div style={styles.sectionLabel}>Super Admin</div>
-            </li>
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/sub-admins" style={styles.navLink(pathname?.startsWith("/dashboard/admin/sub-admins"))}>
                 <BsShieldLock style={{ marginRight: "8px" }} size={16} /> Sub-Admins
@@ -357,42 +360,56 @@ export default function Sidebar() {
                 <BsPeople style={{ marginRight: "8px" }} size={16} /> Sales Team
               </Link>
             </li>
+          </>
+        )}
+        {canSee("sales-reports") && (
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/sales/reports" style={styles.navLink(pathname === "/dashboard/admin/sales/reports")}>
                 <MdBarChart style={{ marginRight: "8px" }} size={16} /> Sales Reports
               </Link>
             </li>
+        )}
+        {canSee("teachers") && (
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/teachers"style={styles.navLink(pathname?.startsWith("/dashboard/admin/teachers"))}>
                 <MdSchool style={{ marginRight: "8px" }} size={16} /> Teachers
               </Link>
             </li>
+        )}
+        {canSee("support-bot") && (
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/support/bot" style={styles.navLink(pathname === "/dashboard/admin/support/bot")}>
                 <FiGitBranch style={{ marginRight: "8px" }} size={16} /> Support Bot
               </Link>
             </li>
+        )}
+        {canSee("coupons") && (
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/coupons" style={styles.navLink(pathname?.startsWith("/dashboard/admin/coupons"))}>
                 <FiTag style={{ marginRight: "8px" }} size={16} /> Coupons
               </Link>
             </li>
+        )}
+        {canSee("referrals") && (
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/referrals" style={styles.navLink(pathname?.startsWith("/dashboard/admin/referrals"))}>
                 <FiGift style={{ marginRight: "8px" }} size={16} /> Refer &amp; Earn
               </Link>
             </li>
+        )}
+        {canSee("activity-logs") && (
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/activity-logs" style={styles.navLink(pathname?.startsWith("/dashboard/admin/activity-logs"))}>
                 <MdHistory style={{ marginRight: "8px" }} size={16} /> Activity Logs
               </Link>
             </li>
+        )}
+        {canSee("live-monitor") && (
             <li style={styles.navItem}>
               <Link href="/dashboard/admin/live-monitor" style={styles.navLink(pathname?.startsWith("/dashboard/admin/live-monitor"))}>
                 <span style={{ marginRight: "8px", fontSize: "15px" }}>📡</span> Live Monitor
               </Link>
             </li>
-          </>
         )}
 
       </ul>

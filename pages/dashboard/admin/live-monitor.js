@@ -475,4 +475,4 @@ export default function LiveMonitor() {
 
 export const getServerSideProps = withAdminAuth(async () => {
   return { props: {} };
-}, { superAdminOnly: true });
+}, { feature: "live-monitor" });

@@ -14,8 +14,8 @@ import { logActivity } from "@/lib/logActivity";
  * POST { ...coupon } create one
  */
 export default async function handler(req, res) {
-  const admin = requireAdminApi(req);
-  if (admin?.role !== "super") return res.status(403).json({ success: false, message: "Super admin only" });
+  const admin = requireAdminApi(req, "coupons");
+  if (!admin) return res.status(403).json({ success: false, message: "Super admin only" });
   await dbConnect();
 
   if (req.method === "GET") {

@@ -440,4 +440,4 @@ export default function SupportBotPage() {
   );
 }
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { superAdminOnly: true });
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "support-bot" });

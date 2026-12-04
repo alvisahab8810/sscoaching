@@ -1,14 +1,11 @@
 import dbConnect from "@/lib/dbConnect";
 import StudentUser from "@/models/StudentUser";
 import jwt from "jsonwebtoken";
+import { requireAdminApi } from "@/lib/requireAdminApi";
 
 function verifyAdmin(req) {
   try {
-    const adminToken = req.cookies?.admin_token;
-    if (adminToken) { jwt.verify(adminToken, process.env.JWT_SECRET); return true; }
-    const subToken = req.cookies?.subadmin_token;
-    if (subToken) { const d = jwt.verify(subToken, process.env.JWT_SECRET); return d.role === "subadmin"; }
-    return false;
+    return !!requireAdminApi(req, "notifications");
   } catch { return false; }
 }
 

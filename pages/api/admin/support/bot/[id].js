@@ -11,8 +11,8 @@ import { cleanNode } from "@/lib/support";
  * DELETE removes the entry and everything under it
  */
 export default async function handler(req, res) {
-  const admin = requireAdminApi(req);
-  if (admin?.role !== "super") return res.status(403).json({ success: false, message: "Super admin only" });
+  const admin = requireAdminApi(req, "support-bot");
+  if (!admin) return res.status(403).json({ success: false, message: "Super admin only" });
   await dbConnect();
 
   const { id } = req.query;

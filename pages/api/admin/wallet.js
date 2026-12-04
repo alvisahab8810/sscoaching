@@ -14,8 +14,8 @@ import { walletChange } from "@/lib/referral";
  * POST { student, kind, amount, note }  add or take money by hand
  */
 export default async function handler(req, res) {
-  const admin = requireAdminApi(req);
-  if (admin?.role !== "super") return res.status(403).json({ success: false, message: "Super admin only" });
+  const admin = requireAdminApi(req, "referrals");
+  if (!admin) return res.status(403).json({ success: false, message: "Super admin only" });
   await dbConnect();
 
   if (req.method === "GET") {
@@ -58,7 +58,7 @@ export default async function handler(req, res) {
       reason: "admin",
       key: `admin:${new mongoose.Types.ObjectId()}`,
       note: reason,
-      byAdmin: admin.email || "super admin",
+      byAdmin: admin.email || admin.username || "super admin",
     });
     if (!ok) {
       return res.status(400).json({ success: false, message: kind === "debit" ? "The wallet does not have that much money" : "Could not update the wallet" });

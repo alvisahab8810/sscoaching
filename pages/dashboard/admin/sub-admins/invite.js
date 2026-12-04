@@ -22,6 +22,16 @@ const ALL_FEATURES = [
   { key: "enrollments", label: "Enrollments", desc: "Track student enrollments" },
   { key: "pages", label: "Pages", desc: "Edit website page content" },
   { key: "support", label: "Support Chat", desc: "Answer student chats handed over by the bot" },
+  { key: "online-admissions", label: "Online Admissions", desc: "NIOS online admission desk" },
+  { key: "analytics", label: "Analytics", desc: "Sales and student analytics" },
+  { key: "notifications", label: "Notifications", desc: "Send push notifications to students" },
+  { key: "teachers", label: "Teachers", desc: "Manage teacher accounts" },
+  { key: "support-bot", label: "Support Bot", desc: "Edit the support chat bot" },
+  { key: "coupons", label: "Coupons", desc: "Create and manage coupons" },
+  { key: "referrals", label: "Refer & Earn", desc: "Referrals and student wallets" },
+  { key: "sales-reports", label: "Sales Reports", desc: "Monthly sales team reports" },
+  { key: "activity-logs", label: "Activity Logs", desc: "Sub-admin activity history" },
+  { key: "live-monitor", label: "Live Monitor", desc: "Who is online in the dashboard" },
 ];
 
 function generatePassword(len = 12) {

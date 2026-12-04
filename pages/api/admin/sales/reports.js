@@ -29,8 +29,8 @@ import {
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ success: false, message: "Method not allowed" });
 
-  const admin = requireAdminApi(req);
-  if (admin?.role !== "super") return res.status(403).json({ success: false, message: "Forbidden" });
+  const admin = requireAdminApi(req, "sales-reports");
+  if (!admin) return res.status(403).json({ success: false, message: "Forbidden" });
 
   const key = isMonthKey(req.query.month) ? req.query.month : monthKey();
   const range = monthRange(key);

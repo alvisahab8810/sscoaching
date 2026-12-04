@@ -671,4 +671,4 @@ export default function CouponsPage() {
   );
 }
 
-export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { superAdminOnly: true });
+export const getServerSideProps = withAdminAuth(async () => ({ props: {} }), { feature: "coupons" });

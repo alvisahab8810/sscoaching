@@ -15,8 +15,8 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
  * PUT  { settings }         save the settings
  */
 export default async function handler(req, res) {
-  const admin = requireAdminApi(req);
-  if (admin?.role !== "super") return res.status(403).json({ success: false, message: "Super admin only" });
+  const admin = requireAdminApi(req, "support-bot");
+  if (!admin) return res.status(403).json({ success: false, message: "Super admin only" });
   await dbConnect();
 
   if (req.method === "GET") {
