@@ -5,6 +5,29 @@
 import dbConnect from "@/lib/dbConnect";
 import Invoice from "@/models/Invoice";
 import jwt from "jsonwebtoken";
+import StudentUser from "@/models/StudentUser";
+import Applicant from "@/models/onlineAdmission/Applicant";
+import Application from "@/models/onlineAdmission/Application";
+import Payment from "@/models/onlineAdmission/Payment";
+import { buildReceipt, receiptData } from "@/lib/onlineAdmission/receipt";
+
+// Online admission receipts belong to the admission login (Applicant), which is
+// joined to the course login by the mobile number.
+async function admissionReceipts(studentId) {
+  const user = await StudentUser.findById(studentId).select("phone").lean();
+  const mobile = String(user?.phone || "").replace(/\D/g, "").slice(-10);
+  if (mobile.length !== 10) return { mobile, items: [] };
+  const applicant = await Applicant.findOne({ mobile }).select("_id").lean();
+  if (!applicant) return { mobile, items: [] };
+  const apps = await Application.find({ applicant: applicant._id }).lean();
+  if (!apps.length) return { mobile, items: [] };
+  const pays = await Payment.find({ application: { $in: apps.map((a) => a._id) }, status: "paid" }).sort({ paid_at: -1 }).lean();
+  const items = pays.map((pay) => {
+    const app = apps.find((a) => String(a._id) === String(pay.application));
+    return { pay, app, invoice: { ...receiptData(app, pay, mobile), _id: `oa_${pay._id}`, kind: "admission", createdAt: pay.paid_at } };
+  });
+  return { mobile, items };
+}
 
 function getStudent(req) {
   try {
@@ -26,6 +49,25 @@ export default async function handler(req, res) {
   if (!student) return res.status(401).json({ error: "Unauthorized" });
 
   const { id, pdf, html } = req.query;
+  // The mobile app opens ?id=<id>&pdf=1 for every row; admission rows have ids "oa_<paymentId>".
+  const admission = req.query.admission || (String(id || "").startsWith("oa_") ? id : null);
+
+  // ── Online admission receipt PDF ──────────────────────────────────────────
+  if (admission) {
+    try {
+      const { mobile, items } = await admissionReceipts(student.id);
+      const hit = items.find((x) => String(x.pay._id) === String(admission).replace(/^oa_/, ""));
+      if (!hit) return res.status(404).json({ error: "Receipt not found" });
+      const pdfBuffer = await buildReceipt(hit.app, hit.pay, mobile);
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("Content-Disposition", `inline; filename="${hit.invoice.invoiceNumber}.pdf"`);
+      res.setHeader("Cache-Control", "private, no-store");
+      return res.send(pdfBuffer);
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ error: "Failed" });
+    }
+  }
 
   // ── Single invoice PDF/HTML download ──────────────────────────────────────
   if (id) {
@@ -65,7 +107,13 @@ export default async function handler(req, res) {
       .sort({ createdAt: -1 })
       .lean();
 
-    return res.status(200).json({ success: true, invoices });
+    // Online admission payments (NIOS package) are listed with the course invoices.
+    let admission = [];
+    try { admission = (await admissionReceipts(student.id)).items.map((x) => x.invoice); }
+    catch (e) { console.error("admission receipts", e); }
+    const all = [...invoices, ...admission].sort((a, b) => new Date(b.issuedAt || b.createdAt) - new Date(a.issuedAt || a.createdAt));
+
+    return res.status(200).json({ success: true, invoices: all });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: "Failed to fetch invoices" });

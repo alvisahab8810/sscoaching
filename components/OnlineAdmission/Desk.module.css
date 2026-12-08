@@ -34,6 +34,14 @@ a.stat:hover { border-color: var(--blue); box-shadow: 0 4px 14px rgba(86, 65, 20
 .statSub { font-size: .8rem; color: var(--muted); }
 .hot { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
 .hot .statIco { background: var(--blue); color: #fff; }
+/* Work queue on the overview: compact cards, four per row. */
+.queue { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.queue .stat { padding: 10px 12px; gap: 4px; }
+.queue .statIco { width: 28px; height: 28px; border-radius: 8px; }
+.queue .stat b { font-size: 1.3rem; }
+.queue .statSub { font-size: .74rem; }
+.queue .statLbl { font-size: .68rem; }
+@media (max-width: 1199px) { .queue { grid-template-columns: repeat(2, 1fr); } }
 .badge { font-size: .7rem; font-weight: 700; color: #b45309; background: #fef3c7; padding: 2px 8px; border-radius: 999px; }
 .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -41,8 +49,8 @@ a.stat:hover { border-color: var(--blue); box-shadow: 0 4px 14px rgba(86, 65, 20
 .rules li svg { color: var(--blue); flex: none; margin-top: 3px; }
 
 /* queue tabs with counts */
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.tabs a { display: inline-flex; gap: 8px; align-items: center; padding: 5px 8px 5px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #475569; text-decoration: none; font-weight: 600; font-size: .82rem; }
+.tabs { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; margin-bottom: 14px; padding-bottom: 4px; scrollbar-width: thin; }
+.tabs a { display: inline-flex; gap: 8px; align-items: center; padding: 5px 8px 5px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #475569; text-decoration: none; font-weight: 600; font-size: .8rem; white-space: nowrap; flex: none; }
 .tabs a:hover { border-color: var(--blue); color: var(--blue); }
 .tabs a b { background: #f1f5f9; color: #475569; border-radius: 999px; padding: 1px 8px; font-size: .74rem; min-width: 22px; text-align: center; }
 .tabs a.on { background: var(--blue); border-color: var(--blue); color: #fff; }

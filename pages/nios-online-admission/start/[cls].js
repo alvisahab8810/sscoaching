@@ -1,38 +1,82 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { toast } from "sonner";
 import StudentShell, { useStudent, toLogin } from "@/components/OnlineAdmission/StudentShell";
 import { api } from "@/components/OnlineAdmission/client";
-import { Spinner } from "@/components/OnlineAdmission/ui";
+import { Field, Spinner, cx } from "@/components/OnlineAdmission/ui";
 import a from "@/components/OnlineAdmission/App.module.css";
 
-// Opens (or reuses) the student's application for the chosen class.
+// Step 1 of the admission: basic details only. The file then reaches our team,
+// who call the student, fill the full form and open the documents step.
 export default function StartAdmission() {
   const router = useRouter();
   const me = useStudent();
+  const cls = String(router.query.cls || "");
+  const isTest = cls === "test";
+  const klass = isTest ? "10" : cls;
+  const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [errs, setErrs] = useState({});
+  const [block, setBlock] = useState("1");
+  const [f, setF] = useState({ full_name: "", father_name: "", mother_name: "", email: "" });
+  const [track, setTrack] = useState("");
 
   useEffect(() => {
     if (!me) return;
-    const cls = router.query.cls;
     if (!["10", "12", "test"].includes(cls)) {
       router.replace("/nios-online-admission");
       return;
     }
+    if (["science", "commerce"].includes(router.query.track)) setTrack(router.query.track);
     (async () => {
       try {
-        const cfg = await api("GET", "/config");
-        const r = await api("POST", "/my/applications", cls === "test"
-          ? { class: "10", test: true, stream: "1", block: cfg.current_block }
-          : { class: cls, stream: "1", block: cfg.current_block });
-        router.replace(r.existing ? `/nios-online-admission/app/${r.id}` : `/nios-online-admission/app/${r.id}/edit/1`);
+        const [cfg, mine] = await Promise.all([api("GET", "/config"), api("GET", "/my/applications")]);
+        setBlock(cfg.current_block || "1");
+        // A file already sent for this class: go straight to it
+        const open = (mine.applications || []).find((x) => x.class === klass && x.status !== "cancelled" && !!x.is_test === isTest);
+        if (open && open.status !== "draft") {
+          router.replace(`/nios-online-admission/app/${open.id}`);
+          return;
+        }
+        const pre = open?.form || {};
+        setF({
+          full_name: pre.full_name || me.name || "", father_name: pre.father_name || "",
+          mother_name: pre.mother_name || "", email: pre.email || "",
+        });
+        setReady(true);
       } catch (e) {
         if (e.status === 401) toLogin(router);
         else setError(e.message);
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [me]);
+  }, [me, cls]);
+
+  const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErrs({ ...errs, [k]: "" }); };
+
+  const send = async (e) => {
+    e.preventDefault();
+    const local = {};
+    if (f.full_name.trim().length < 2) local.full_name = "Enter your name";
+    if (f.father_name.trim().length < 2) local.father_name = "Enter father's name";
+    if (f.mother_name.trim().length < 2) local.mother_name = "Enter mother's name";
+    if (klass === "12" && !track) local.track = "Choose Science or Commerce";
+    if (Object.keys(local).length) { setErrs(local); return toast.error("Please fill the highlighted fields"); }
+    setBusy(true);
+    try {
+      const body = { class: klass, stream: "1", block, basic: f, ...(klass === "12" ? { track } : {}), ...(isTest ? { test: true } : {}) };
+      const r = await api("POST", "/my/applications", body);
+      toast.success("Details sent. Our team will call you soon.");
+      router.replace(`/nios-online-admission/app/${r.id}`);
+    } catch (err) {
+      if (err.status === 401) return toLogin(router);
+      if (err.errors) setErrs(err.errors);
+      toast.error(err.message);
+      setBusy(false);
+    }
+  };
 
   return (
     <StudentShell title="Start admission" me={me}>
@@ -42,8 +86,50 @@ export default function StartAdmission() {
           <p className={a.muted} style={{ marginTop: 8 }}>{error}</p>
           <Link href="/nios-online-admission" className={`${a.btn} ${a.ghost}`}>Go back</Link>
         </div>
-      ) : (
+      ) : !ready ? (
         <Spinner />
+      ) : (
+        <form className={a.card} onSubmit={send} style={{ maxWidth: 560, margin: "0 auto" }}>
+          <span className={cx(a.tiny, a.muted)}>Step 1 of 4</span>
+          <h2 style={{ margin: "4px 0 6px" }}>Class {klass}th admission: your basic details</h2>
+          <p className={cx(a.small, a.muted)} style={{ marginBottom: 14 }}>
+            Our team will call you on {me?.mobile}, fill the rest of your form with you and tell you which documents to upload.
+          </p>
+
+          {klass === "12" && (
+            <Field label="Your stream" err={errs.track}>
+              <div className={a.row}>
+                {[["science", "Science"], ["commerce", "Commerce"]].map(([k, l]) => (
+                  <button key={k} type="button" aria-pressed={track === k}
+                    className={cx(a.btn, a.grow, track !== k && a.ghost)}
+                    onClick={() => { setTrack(k); setErrs({ ...errs, track: "" }); }}>
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </Field>
+          )}
+          <Field label={klass === "12" ? "Full name (as on your 10th marksheet)" : "Full name (as on Aadhaar)"} err={errs.full_name}>
+            <input className={a.input} autoComplete="name" value={f.full_name} onChange={set("full_name")} />
+          </Field>
+          <Field label="Father's name" err={errs.father_name}>
+            <input className={a.input} value={f.father_name} onChange={set("father_name")} />
+          </Field>
+          <Field label="Mother's name" err={errs.mother_name}>
+            <input className={a.input} value={f.mother_name} onChange={set("mother_name")} />
+          </Field>
+          <Field label="Mobile number" help="Your login number">
+            <input className={a.input} value={me?.mobile || ""} readOnly />
+          </Field>
+          <Field label="Email" optional err={errs.email} help="We send updates and your receipt here">
+            <input className={a.input} type="email" autoComplete="email" value={f.email} onChange={set("email")} />
+          </Field>
+
+          <button type="submit" className={cx(a.btn, a.lime, a.block)} disabled={busy}>
+            {busy ? "Sending…" : "Send my details"}
+          </button>
+          <p className={cx(a.tiny, a.muted)} style={{ marginTop: 8 }}>No payment now. You pay only after your documents are verified.</p>
+        </form>
       )}
     </StudentShell>
   );

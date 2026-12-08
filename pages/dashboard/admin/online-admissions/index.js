@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   FiAward, FiCheckCircle, FiCheckSquare, FiCreditCard, FiEdit3, FiFileText, FiHash, FiMapPin, FiPhone, FiShield, FiUser,
+  FiInbox, FiUpload,
 } from "react-icons/fi";
 import { withAdminAuth } from "@/lib/withAdminAuth";
 import { getCachedAdminSession, fetchAdminSession } from "@/lib/adminSession";
@@ -11,9 +12,10 @@ import { rupee, dateOnly } from "@/components/OnlineAdmission/client";
 import { Spinner, cx } from "@/components/OnlineAdmission/ui";
 import d from "@/components/OnlineAdmission/Desk.module.css";
 
-const QUEUE_ICONS = { verify: FiCheckSquare, changes: FiEdit3, payment: FiCreditCard, nios: FiFileText, enrol: FiHash, examfee: FiAward };
+const QUEUE_ICONS = { new: FiInbox, docs: FiUpload, verify: FiCheckSquare, changes: FiEdit3, payment: FiCreditCard, nios: FiFileText, enrol: FiHash, examfee: FiAward, done: FiAward };
 
 const RULES = [
+  "New enquiries: call the student, fill the form and choose the documents to ask for. Then share the file link with the student.",
   "The payment link opens for the student only after you approve every document.",
   "A NIOS form can be marked submitted only after a study centre is allotted and the checklist is complete.",
   "Internal notes on a file are never shown to the student.",
@@ -60,10 +62,10 @@ export default function OnlineAdmissionsDesk() {
               <h3>Work queue</h3>
               <span>Open files by stage</span>
             </div>
-            <div className={cx(d.grid, d.grid3)}>
-              {QUEUE_TABS.slice(0, 6).map((t) => {
+            <div className={d.queue}>
+              {QUEUE_TABS.slice(0, 8).map((t) => {
                 const n = countOf(stats.by_status, t.status);
-                const hot = t.key === "verify" && n > 0;
+                const hot = ["new", "verify"].includes(t.key) && n > 0;
                 return (
                   <Stat
                     key={t.key}

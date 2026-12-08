@@ -16,6 +16,13 @@ const ApplicationSchema = new mongoose.Schema(
     status: { type: String, default: "draft", index: true },
     price: { type: Number, required: true },
     is_test: { type: Boolean, default: false },
+    // "v2" = step-wise flow (basic details, team call, requested documents). Older files have none.
+    flow: { type: String, default: null },
+    // Class 12 only: decides which Tarang Pro batch is unlocked after payment.
+    track: { type: String, enum: ["science", "commerce", null], default: null },
+    // Documents the team asked for: [{ type, label, hint, accept }]
+    requested_docs: { type: [mongoose.Schema.Types.Mixed], default: [] },
+    docs_requested_at: Date,
     form: { type: mongoose.Schema.Types.Mixed, default: {} },
     subjects: { type: [Number], default: [] },
     checklist: { type: mongoose.Schema.Types.Mixed, default: {} },

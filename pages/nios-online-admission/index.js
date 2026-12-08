@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { FiCheck, FiInfo, FiShield } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
+// import { FaWhatsapp } from "react-icons/fa"; // used by the hidden WhatsApp block
 import Header from "@/components/header/Header";
 import Offcanvas from "@/components/header/Offcanvas";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
@@ -20,11 +20,15 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
   const router = useRouter();
   const [chosen, setChosen] = useState("12");
   const [asking, setAsking] = useState(false);
+  // Class 12: Science or Commerce decides the Pro batch unlocked after payment
+  const [track, setTrack] = useState("");
   const pkg = packages[chosen];
+  const startHref = chosen === "12" ? `/nios-online-admission/start/12${track ? `?track=${track}` : ""}` : `/nios-online-admission/start/${chosen}`;
 
   useEffect(() => {
     if (["10", "12"].includes(router.query.c)) setChosen(router.query.c);
-  }, [router.query.c]);
+    if (["science", "commerce"].includes(router.query.track)) setTrack(router.query.track);
+  }, [router.query.c, router.query.track]);
 
   return (
     <>
@@ -77,9 +81,20 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   );
                 })}
               </div>
+              {chosen === "12" && (
+                <div className={s.tracks} role="group" aria-label="Choose your stream">
+                  <span className={s.tracksLbl}>Your stream</span>
+                  {[["science", "Science"], ["commerce", "Commerce"]].map(([k, l]) => (
+                    <button key={k} type="button" aria-pressed={track === k} className={`${s.track} ${track === k ? s.trackOn : ""}`} onClick={() => setTrack(k)}>
+                      {l}
+                    </button>
+                  ))}
+                </div>
+              )}
               <p className={s.feesLine}><FiInfo size={18} /> Price includes admission fee and examination fee</p>
               {live ? (
-                <Link href={`/nios-online-admission/start/${chosen}`} className={`${s.btn} ${s.lime}`}>
+                <Link href={startHref} className={`${s.btn} ${s.lime}`}
+                  onClick={(e) => { if (chosen === "12" && !track) { e.preventDefault(); toast.error("Choose Science or Commerce first"); } }}>
                   Apply for {pkg.label}
                 </Link>
               ) : (
@@ -90,9 +105,10 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
               <p className={s.cardNote}>
                 <FiShield size={16} />
                 {live
-                  ? "No payment now. You pay after our consultant verifies your documents."
+                  ? "Send your basic details now. Our team calls you, and you pay only after your documents are verified."
                   : "Online admissions open soon. Leave your number and we will call you."}
               </p>
+              {/* Hidden: the team now fills the form after the call (step-wise flow).
               <a className={s.waShort} href={`https://wa.me/919839065533?text=${encodeURIComponent("Hello, I want NIOS admission. I am sending my documents here, please fill my form.")}`} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp size={22} />
                 <span>
@@ -100,6 +116,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   Send your documents on WhatsApp 098390 65533. Our team will fill the form for you.
                 </span>
               </a>
+              */}
             </div>
           </div>
         </section>

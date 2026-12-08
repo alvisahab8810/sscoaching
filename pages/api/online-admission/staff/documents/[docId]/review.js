@@ -1,7 +1,7 @@
 // Approve or reject one uploaded document.
 import Document from "@/models/onlineAdmission/Document";
 import Application from "@/models/onlineAdmission/Application";
-import { docSlots } from "@/lib/onlineAdmission/config";
+import { appSlots } from "@/lib/onlineAdmission/config";
 import { route, fail, requireStaff, claim, addEvent, staffActor, staffView } from "@/lib/onlineAdmission/server";
 import { mailStudent } from "@/lib/onlineAdmission/mail";
 
@@ -12,7 +12,7 @@ export default route({
     const d = /^[a-f\d]{24}$/i.test(id) ? await Document.findById(id) : null;
     if (!d) throw fail(404, "Document not found");
     const app = await Application.findById(d.application);
-    if (!["submitted", "verified"].includes(app.status)) {
+    if (!["submitted", "verified", "changes_requested", "docs_requested"].includes(app.status)) {
       throw fail(409, "Documents can be reviewed while the application is under verification");
     }
     if (!d.current) throw fail(409, "A newer version of this document was uploaded");
@@ -34,7 +34,7 @@ export default route({
     claim(app, staff);
     app.updated_at = new Date();
     await app.save();
-    const label = (docSlots(app.toObject()).find((s) => s.type === d.type) || { label: d.type }).label;
+    const label = (appSlots(app.toObject()).find((s) => s.type === d.type) || { label: d.type }).label;
     await addEvent(app, staffActor(staff), "doc_" + status, `${label}: ${status}${remark ? " — " + remark : ""}`, false);
     if (status === "rejected") {
       await addEvent(app, staffActor(staff), "doc_reupload", `Please upload your ${label} again: ${remark}`);

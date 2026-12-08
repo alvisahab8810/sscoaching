@@ -16,7 +16,8 @@ const JOURNEY = [
   ["Payment", (s) => AFTER_PAY.includes(s), (s) => s === "verified"],
   ["NIOS form submitted", (s) => ["submitted_to_nios", "enrolled", "exam_fee_paid"].includes(s), (s) => ["paid", "form_in_progress"].includes(s)],
   ["Enrollment number", (s) => ["enrolled", "exam_fee_paid"].includes(s), (s) => s === "submitted_to_nios"],
-  ["Exam fee submitted", (s) => s === "exam_fee_paid", (s) => s === "enrolled"],
+  // Exam fee is included in the package: no separate step.
+  // ["Exam fee submitted", (s) => s === "exam_fee_paid", (s) => s === "enrolled"],
 ];
 
 function Journey({ app }) {
@@ -63,7 +64,7 @@ export default function AdmissionOverview() {
           <p className={a.muted} style={{ marginTop: 8 }}>{error}</p>
           <Link href="/nios-online-admission/my" className={`${a.btn} ${a.ghost}`}>Go back</Link>
         </div>
-      ) : !app ? <Spinner /> : <Overview app={app} reload={load} />}
+      ) : !app ? <Spinner /> : app.flow === "v2" ? <StepFlow app={app} reload={load} /> : <Overview app={app} reload={load} />}
     </StudentShell>
   );
 }
@@ -98,9 +99,10 @@ function Overview({ app, reload }) {
           <div>
             {s === "draft" && (
               <div className={a.card}>
-                <h3>Finish your admission form</h3>
-                <p className={`${a.muted} ${a.small}`} style={{ marginTop: 6 }}>Your answers are saved as you go.</p>
-                <Link href={`${base}/edit/1`} className={`${a.btn} ${a.lime} ${a.block}`}>Continue the form</Link>
+                <h3>Send your basic details</h3>
+                <p className={`${a.muted} ${a.small}`} style={{ marginTop: 6 }}>Tell us your name and your parents' names. Our team will call you and fill the rest of the form with you.</p>
+                {/* Old flow: <Link href={`${base}/edit/1`}>Continue the form</Link> */}
+                <Link href={`/nios-online-admission/start/${app.is_test ? "test" : app.class}`} className={`${a.btn} ${a.lime} ${a.block}`}>Continue</Link>
               </div>
             )}
             {s === "changes_requested" && (
@@ -216,6 +218,252 @@ function Overview({ app, reload }) {
 }
 
 const TimelineRow = ({ k, v }) => (<><dt>{k}</dt><dd>{v}</dd></>);
+
+/* ---------------- step-wise flow (flow "v2") ---------------- */
+// 1 basic details -> 2 documents the team asked for -> 3 verification -> 4 payment
+
+const V2_STEPS = [
+  ["Basic details", () => true, () => false],
+  ["Documents", (s) => ["submitted", ...AFTER_VERIFY].includes(s), (s) => ["lead", "docs_requested", "changes_requested"].includes(s)],
+  ["Verification", (s) => AFTER_VERIFY.includes(s), (s) => s === "submitted"],
+  ["Payment", (s) => AFTER_PAY.includes(s), (s) => s === "verified"],
+];
+
+function Stepper({ app }) {
+  const s = app.status;
+  return (
+    <ol className={a.rail}>
+      {V2_STEPS.map(([label, done, now], i) => {
+        const st = s === "cancelled" ? (i === 0 ? "done" : "todo") : done(s) ? "done" : now(s) ? "now" : "todo";
+        return (
+          <li key={label} className={a[st]}>
+            <span className={a.node}>{st === "done" ? <FiCheck size={15} /> : i + 1}</span>
+            <b>{label}</b>
+            {st === "now" && <span className={a.railText}>{app.status_info?.student}</span>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function StepFlow({ app, reload }) {
+  const s = app.status;
+  const f = app.form || {};
+  const rejected = app.slots.filter((x) => x.doc?.status === "rejected");
+  const paid = AFTER_PAY.includes(s);
+  const track = app.track === "science" ? "Science" : app.track === "commerce" ? "Commerce" : "";
+
+  return (
+    <div>
+      <div className={a.headRow}>
+        <div className={a.grow}>
+          <h2>Class {app.class}th NIOS admission</h2>
+          <div className={`${a.muted} ${a.small}`}>{app.course_label}</div>
+          {app.ref_no && <div className={`${a.tiny} ${a.muted} ${a.num}`}>{app.ref_no}</div>}
+        </div>
+        <Pill status={s}>{app.status_info?.label}</Pill>
+      </div>
+
+      <div className={a.ovGrid}>
+        <div className={a.ovMain}>
+          {app.enrollment_no && (
+            <div className={a.enrol}>
+              <div className={a.elbl}>Your NIOS enrollment number</div>
+              <div className={a.no}>{app.enrollment_no.replace(/(\d{4})(?=\d)/g, "$1 ")} <CopyBtn text={app.enrollment_no} label="enrollment number" /></div>
+              <div className={a.small} style={{ color: "#c9d6f5" }}>Use it on sdmis.nios.ac.in for your ID card, TMA, admit card and results.</div>
+            </div>
+          )}
+
+          {s === "lead" && (
+            <div className={cx(a.card, a.statusCard)}>
+              <span className={a.statusIcon}><FiPhone size={22} /></span>
+              <div className={a.grow}>
+                <h3>We received your details</h3>
+                <p className={cx(a.muted, a.small)}>
+                  Our team will call you on {f.mobile} soon, fill your admission form with you and tell you which documents to upload.
+                  The documents step opens here after the call.
+                </p>
+                <a href="tel:09839065533" className={a.statusCall}><FiPhone size={14} /> Want to talk now? Call 098390 65533</a>
+              </div>
+            </div>
+          )}
+
+          {["docs_requested", "changes_requested"].includes(s) && <DocsStep app={app} reload={reload} />}
+
+          {s === "submitted" && rejected.length > 0 && (
+            <div className={cx(a.card, a.statusCard, a.statusBad)}>
+              <span className={a.statusIcon}><FiAlertCircle size={22} /></span>
+              <div className={a.grow}>
+                <h3>Upload {rejected.length === 1 ? "this document" : "these documents"} again</h3>
+                <p className={cx(a.muted, a.small)}>Our team could not accept {rejected.length === 1 ? "it" : "them"}. Upload a clear copy and we will check it again.</p>
+                {rejected.map((x) => <Reupload key={x.type} id={app.id} slot={x} reload={reload} />)}
+              </div>
+            </div>
+          )}
+          {s === "submitted" && !rejected.length && (
+            <div className={cx(a.card, a.statusCard)}>
+              <span className={a.statusIcon}><FiClock size={22} /></span>
+              <div className={a.grow}>
+                <h3>We are checking your documents</h3>
+                <p className={cx(a.muted, a.small)}>Our team is verifying each document. The payment link opens here when it is done.</p>
+                <a href="tel:09839065533" className={a.statusCall}><FiPhone size={14} /> Questions? Call 098390 65533</a>
+              </div>
+            </div>
+          )}
+          {s === "cancelled" && (
+            <div className={`${a.note} ${a.noteBad}`}>This application was cancelled. Call 098390 65533 if you have questions.</div>
+          )}
+
+          {paid && (
+            <div className={cx(a.card, a.statusCard)} style={{ borderColor: "#b7dfc4" }}>
+              <span className={a.statusIcon}><FiCheck size={22} /></span>
+              <div className={a.grow}>
+                <h3>{app.course_label} is unlocked</h3>
+                <p className={cx(a.muted, a.small)}>
+                  Log in on the SS Coaching website or app with your mobile number {f.mobile} to start your classes.
+                  Our team will now complete your NIOS admission and add your enrollment number here.
+                </p>
+                <Link href="/student/login" className={cx(a.btn, a.sm)} style={{ marginTop: 8 }}>Open my course</Link>
+              </div>
+            </div>
+          )}
+
+          {s !== "lead" && <PayCard app={app} reload={reload} />}
+
+          <section className={a.card}>
+            <h3>Your admission steps</h3>
+            <Stepper app={app} />
+          </section>
+        </div>
+
+        <aside className={a.ovSide}>
+          <section className={a.card}>
+            <h3>Your details</h3>
+            <dl className={a.kv}>
+              <dt>Name</dt><dd>{f.full_name || "-"}</dd>
+              <dt>Father</dt><dd>{f.father_name || "-"}</dd>
+              <dt>Mother</dt><dd>{f.mother_name || "-"}</dd>
+              <dt>Class</dt><dd>{app.class}th{track ? `, ${track}` : ""}</dd>
+              <dt>Mobile</dt><dd className={a.num}>{f.mobile}</dd>
+            </dl>
+            <p className={cx(a.tiny, a.muted)} style={{ marginTop: 8 }}>To change a detail, call 098390 65533.</p>
+          </section>
+
+          {app.slots.length > 0 && (
+            <section className={a.card}>
+              <h3>Documents</h3>
+              <div>
+                {app.slots.map((sl) => (
+                  <div key={sl.type} className={a.row} style={{ padding: "8px 0", borderTop: "1px solid var(--line)" }}>
+                    <div className={`${a.grow} ${a.small}`}>{sl.label}</div>
+                    {sl.doc ? (
+                      <Pill tone={sl.doc.status === "approved" ? "ok" : sl.doc.status === "rejected" ? "bad" : ""}>
+                        {sl.doc.status === "pending" ? "Uploaded" : sl.doc.status === "approved" ? "Verified" : "Rejected"}
+                      </Pill>
+                    ) : <Pill tone="warn">Missing</Pill>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className={a.card}>
+            <h3>Updates</h3>
+            <ul className={a.events}>
+              {[...app.events].reverse().map((e, i) => (
+                <li key={i}>{e.message}<time>{when(e.created_at)}</time></li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+/** Step 2: upload every document the team asked for, then send them for verification. */
+function DocsStep({ app, reload }) {
+  const [busy, setBusy] = useState(false);
+  const ready = app.slots.every((x) => x.doc && x.doc.status !== "rejected");
+  const left = app.slots.filter((x) => !x.doc || x.doc.status === "rejected").length;
+
+  const submit = async () => {
+    setBusy(true);
+    try {
+      await api("POST", `/my/applications/${app.id}/submit`, {});
+      toast.success("Documents sent for verification");
+      await reload();
+    } catch (e) {
+      toast.error(e.message);
+    }
+    setBusy(false);
+  };
+
+  return (
+    <div className={a.card} style={app.status === "changes_requested" ? { borderColor: "#f0b7b9" } : undefined}>
+      <h3>{app.status === "changes_requested" ? "Fix these and send again" : "Upload your documents"}</h3>
+      <p className={`${a.muted} ${a.small}`} style={{ marginTop: 6 }}>
+        Photo or PDF, up to 5 MB each. Make sure every corner is visible and the text is readable.
+      </p>
+      {app.review_note && (
+        <p className={cx(a.note, app.status === "changes_requested" ? a.noteBad : a.noteWarn)} style={{ marginTop: 10 }}>
+          <b>Note from our team: </b>{app.review_note}
+        </p>
+      )}
+      <div style={{ marginTop: 10 }}>
+        {app.slots.map((sl) => <DocRow key={sl.type} id={app.id} slot={sl} reload={reload} />)}
+      </div>
+      <button type="button" className={cx(a.btn, a.lime, a.block)} style={{ marginTop: 14 }} disabled={busy || !ready} onClick={submit}>
+        {busy ? "Sending…" : "Send for verification"}
+      </button>
+      {!ready && <p className={cx(a.tiny, a.muted)} style={{ marginTop: 6 }}>{left} document{left === 1 ? "" : "s"} still to upload.</p>}
+    </div>
+  );
+}
+
+function DocRow({ id, slot, reload }) {
+  const ref = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const doc = slot.doc;
+
+  const upload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) return toast.error("File is larger than 5 MB. Use a smaller photo or PDF.");
+    if (slot.accept === "image" && !file.type.startsWith("image/")) return toast.error("Upload a photo (JPG or PNG) for this one");
+    const fd = new FormData();
+    fd.append("type", slot.type);
+    fd.append("file", file);
+    setBusy(true);
+    try {
+      await api("POST", `/my/applications/${id}/documents`, fd);
+      toast.success(slot.label + " uploaded");
+      await reload();
+    } catch (err) {
+      toast.error(err.message);
+    }
+    setBusy(false);
+  };
+
+  return (
+    <div className={a.row} style={{ padding: "10px 0", borderTop: "1px solid var(--line)", flexWrap: "wrap" }}>
+      <div className={a.grow}>
+        <b className={a.small}>{slot.label}</b>
+        {slot.hint && <div className={cx(a.tiny, a.muted)}>{slot.hint}</div>}
+        {doc?.status === "rejected" && <div className={a.small} style={{ color: "var(--bad)" }}>{doc.remark || "Upload a clearer copy"}</div>}
+      </div>
+      {doc && doc.status !== "rejected" && <Pill tone={doc.status === "approved" ? "ok" : ""}>{doc.status === "approved" ? "Verified" : "Uploaded"}</Pill>}
+      {doc?.status !== "approved" && (
+        <button type="button" className={cx(a.btn, a.sm, doc && doc.status !== "rejected" && a.ghost)} disabled={busy} onClick={() => ref.current?.click()}>
+          <FiUpload size={15} /> {busy ? "Uploading…" : doc ? (doc.status === "rejected" ? "Upload again" : "Change") : "Upload"}
+        </button>
+      )}
+      <input ref={ref} type="file" hidden accept={slot.accept === "image" ? "image/*" : "image/*,application/pdf"} onChange={upload} />
+    </div>
+  );
+}
 
 function Reupload({ id, slot, reload }) {
   const ref = useRef(null);

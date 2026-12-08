@@ -11,6 +11,8 @@ import a from "@/components/OnlineAdmission/App.module.css";
 import d from "@/components/OnlineAdmission/Desk.module.css";
 
 const EMPTY = {
+  new: "No new enquiry. Students who send their basic details appear here.",
+  docs: "No student is uploading documents right now.",
   verify: "Nothing waiting for verification. New submissions appear here.",
   changes: "No file is waiting for student corrections.",
   payment: "No verified file is waiting for payment.",
@@ -22,7 +24,7 @@ const EMPTY = {
 export default function AdmissionQueue() {
   const router = useRouter();
   const { tab: tabKey, q = "", mine = "" } = router.query;
-  const tab = QUEUE_TABS.find((t) => t.key === (tabKey || "verify")) || QUEUE_TABS[0];
+  const tab = QUEUE_TABS.find((t) => t.key === (tabKey || "new")) || QUEUE_TABS[0];
   const { stats, error: statsError } = useStats();
   const [list, setList] = useState(null);
   const [error, setError] = useState("");
@@ -72,7 +74,7 @@ export default function AdmissionQueue() {
         {QUEUE_TABS.map((t) => {
           const n = countOf(stats?.by_status, t.status);
           return (
-            <Link key={t.key} href={href(t.key)} className={cx(t.key === tab.key && d.on, t.key === "verify" && n > 0 && d.tabHot)}>
+            <Link key={t.key} href={href(t.key)} className={cx(t.key === tab.key && d.on, ["new", "verify"].includes(t.key) && n > 0 && d.tabHot)}>
               {t.label} <b>{stats ? n : "…"}</b>
             </Link>
           );
@@ -109,7 +111,7 @@ export default function AdmissionQueue() {
                       <div className={cx(a.small, a.muted, a.num)}>{[x.ref_no, x.mobile].filter(Boolean).join(", ")}</div>
                     </td>
                     <td>
-                      Class {x.class}th
+                      Class {x.class}th{x.track ? `, ${x.track === "science" ? "Science" : "Commerce"}` : ""}
                       <div className={cx(a.small, a.muted)}>{x.stream === "2" ? "Stream 2" : `Stream 1, Block ${x.block}`}</div>
                     </td>
                     <td>

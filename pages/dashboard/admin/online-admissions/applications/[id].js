@@ -7,6 +7,9 @@ import { withAdminAuth } from "@/lib/withAdminAuth";
 import { SCIENCE_CODES } from "@/lib/onlineAdmission/config";
 import DeskShell, { DESK, useStats } from "@/components/OnlineAdmission/DeskShell";
 import CentreFinder from "@/components/OnlineAdmission/CentreFinder";
+import {
+  CallStudent, ShareLink, DocRequest, CoursePanel, StaffFormEditor, PAID_OR_LATER,
+} from "@/components/OnlineAdmission/StaffV2";
 import { api, rupee, when, dateOnly, EXTRA_DOC_LABEL } from "@/components/OnlineAdmission/client";
 import { CopyBtn, Field, Pill, Spinner, cx } from "@/components/OnlineAdmission/ui";
 import a from "@/components/OnlineAdmission/App.module.css";
@@ -46,7 +49,7 @@ export default function AdmissionFile() {
   const name = app?.form?.full_name || (app ? "Name not filled" : "Application");
   return (
     <DeskShell active="applications" title={name} isAdmin={stats?.is_admin} error={error}
-      sub={app ? `${app.ref_no || "Draft"}, Class ${app.class}th, ${app.stream_info?.label || ""}, ${app.student?.mobile || ""}` : ""}
+      sub={app ? [app.ref_no || "Draft", `Class ${app.class}th`, app.track ? (app.track === "science" ? "Science" : "Commerce") : "", app.stream_info?.label, app.student?.mobile].filter(Boolean).join(", ") : ""}
       actions={app && <Header app={app} act={act} busy={busy} />}>
       {!app ? <Spinner /> : <File app={app} act={act} busy={busy} isAdmin={!!stats?.is_admin} />}
     </DeskShell>
@@ -60,6 +63,7 @@ function Header({ app, act, busy }) {
       <div className={d.avatar}>{photo ? <img src={photo.doc.url} alt="" /> : <FiFileText size={24} />}</div>
       <Pill status={app.status}>{app.status_info?.label}</Pill>
       {app.is_test && <Pill tone="warn">Test file, ₹{app.price}</Pill>}
+      {app.track && <Pill tone="navy">{app.track === "science" ? "Science" : "Commerce"}</Pill>}
       {app.consultant ? (
         <span className={cx(a.small, a.muted)}>With {app.consultant.name}</span>
       ) : (
@@ -82,6 +86,7 @@ function File({ app, act, busy, isAdmin }) {
       </div>
       <div>
         <ActionPanel app={app} act={act} busy={busy} isAdmin={isAdmin} onChangeCentre={() => setChanging(true)} />
+        {app.flow === "v2" && !PAID_OR_LATER.includes(app.status) && app.status !== "cancelled" && <CoursePanel key={`${app.track}-${app.stream}-${app.block}`} app={app} act={act} busy={busy} />}
         <SummaryPanel app={app} />
         {(app.next || []).includes("cancelled") && <CancelFile app={app} act={act} busy={busy} />}
       </div>
@@ -133,7 +138,7 @@ function Tabs({ app, act, busy }) {
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
-      {tab === "details" ? <DetailsSheet app={app} /> : tab === "documents" ? <DocsTab app={app} act={act} busy={busy} /> : <TimelineTab app={app} act={act} busy={busy} />}
+      {tab === "details" ? <DetailsTab app={app} act={act} busy={busy} /> : tab === "documents" ? <DocsTab app={app} act={act} busy={busy} /> : <TimelineTab app={app} act={act} busy={busy} />}
     </div>
   );
 }
@@ -146,6 +151,23 @@ function KV({ k, v, copy = true }) {
       <span className={d.v}>{has ? v : <span className={a.muted}>-</span>}</span>
       {has && copy ? <CopyBtn text={String(v)} label={k} /> : <span />}
     </div>
+  );
+}
+
+function DetailsTab({ app, act, busy }) {
+  const [editing, setEditing] = useState(false);
+  const canEdit = app.flow === "v2" && app.status !== "cancelled";
+  if (editing) return <StaffFormEditor app={app} act={act} busy={busy} onDone={() => setEditing(false)} />;
+  return (
+    <>
+      {canEdit && (
+        <div className={a.row} style={{ marginBottom: 12 }}>
+          <span className={cx(a.small, a.muted, a.grow)}>Fill the form while talking to the student. The student can&apos;t edit it.</span>
+          <button type="button" className={cx(a.btn, a.sm)} onClick={() => setEditing(true)}>Edit form</button>
+        </div>
+      )}
+      <DetailsSheet app={app} />
+    </>
   );
 }
 
@@ -166,6 +188,7 @@ function DetailsSheet({ app }) {
       <div className={d.sheet}>
         <h4>Course</h4>
         <KV k="Course" v={app.class === "10" ? "Secondary (Class 10th)" : "Senior Secondary (Class 12th)"} />
+        {app.flow === "v2" && <KV k="Pro batch" v={app.course_label} copy={false} />}
         <KV k="Stream" v={app.stream === "2" ? "Stream 2" : "Stream 1"} />
         {app.stream === "1" && <KV k="Block" v={`Block ${app.block}`} />}
         <KV k="Exam session" v={S.exam} copy={false} />
@@ -321,10 +344,11 @@ function DocCard({ sl, reviewing, act, busy, onView }) {
 
 function DocsTab({ app, act, busy }) {
   const [view, setView] = useState(null);
-  const reviewing = ["submitted", "verified"].includes(app.status);
+  const reviewing = ["submitted", "verified", "changes_requested"].includes(app.status) || (app.flow === "v2" && app.status === "docs_requested");
   return (
     <div>
-      {!reviewing && <p className={cx(a.small, a.muted)}>Documents can be approved or rejected while the file is under verification.</p>}
+      {!reviewing && <p className={cx(a.small, a.muted)}>{app.status === "lead" ? "Choose the documents to ask for in the panel on the right." : "Documents can be approved or rejected while the file is under verification."}</p>}
+      {app.flow === "v2" && !app.slots.length && app.status !== "lead" && <p className={cx(a.small, a.muted)}>No document has been asked for yet.</p>}
       <div className={d.docgrid}>
         {app.slots.map((sl) => <DocCard key={sl.type} sl={sl} reviewing={reviewing} act={act} busy={busy} onView={setView} />)}
         {app.extra_docs.map((x) => {
@@ -397,30 +421,39 @@ const tooBig = (f) => f && f.size > 5 * 1024 * 1024 && (toast.error("The file is
 function ActionPanel(props) {
   const { app } = props;
   switch (app.status) {
+    case "lead": return <LeadPanel {...props} />;
+    case "docs_requested": return <DocsWaitPanel {...props} />;
     case "draft":
-      return <Panel stage="Step 1 of 6" title="Student is still filling the form"><p className={cx(a.small, a.muted)}>Nothing to do yet. Call the student if the draft is older than two days.</p></Panel>;
+      return <Panel stage="Step 1 of 5" title="Student is still filling the form"><p className={cx(a.small, a.muted)}>Nothing to do yet. Call the student if the draft is older than two days.</p></Panel>;
     case "submitted": return <VerifyPanel {...props} />;
     case "changes_requested":
       return (
-        <Panel stage="Step 2 of 6" title="Waiting for the student’s corrections">
+        <Panel stage="Step 2 of 5" title="Waiting for the student’s corrections">
           {app.review_note && <p className={cx(a.note, a.noteBad)}>{app.review_note}</p>}
           <p className={cx(a.small, a.muted)} style={{ marginTop: 8 }}>The file returns to “To verify” when the student resubmits.</p>
         </Panel>
       );
     case "verified": return <PaymentPanel {...props} />;
     case "paid":
-    case "form_in_progress": return <NiosPanel {...props} />;
+    case "form_in_progress":
+      return app.flow === "v2" ? <><EnrolPanel {...props} /><NiosPanel {...props} /></> : <NiosPanel {...props} />;
     case "submitted_to_nios": return <EnrolPanel {...props} />;
-    case "enrolled": return <ExamFeePanel {...props} />;
+    // Exam fee is included in the package: no separate exam fee step.
+    // case "enrolled": return <ExamFeePanel {...props} />;
+    case "enrolled":
     case "exam_fee_paid":
       return (
         <Panel stage="Complete" title="Admission journey complete">
           <dl className={a.kv}>
             <dt>Enrollment</dt><dd className={a.num}>{app.enrollment_no}</dd>
-            <dt>Exam session</dt><dd>{app.exam_fee?.session}</dd>
-            <dt>Receipt</dt><dd>{app.exam_fee?.receipt_no}</dd>
-            <dt>Amount</dt><dd>{rupee(app.exam_fee?.amount)}</dd>
-            <dt>Paid on</dt><dd>{dateOnly(app.exam_fee?.paid_on)}</dd>
+            {app.exam_fee?.receipt_no && (
+              <>
+                <dt>Exam session</dt><dd>{app.exam_fee?.session}</dd>
+                <dt>Receipt</dt><dd>{app.exam_fee?.receipt_no}</dd>
+                <dt>Amount</dt><dd>{rupee(app.exam_fee?.amount)}</dd>
+                <dt>Paid on</dt><dd>{dateOnly(app.exam_fee?.paid_on)}</dd>
+              </>
+            )}
           </dl>
         </Panel>
       );
@@ -429,17 +462,53 @@ function ActionPanel(props) {
   }
 }
 
+function LeadPanel({ app, act, busy }) {
+  return (
+    <Panel stage="Step 1 of 4" title="New enquiry: call the student">
+      <CallStudent app={app} />
+      <ol className={a.small} style={{ margin: "8px 0 12px", paddingLeft: 18, lineHeight: 1.7 }}>
+        <li>Call and explain the admission.</li>
+        <li>Fill the form in the Form details tab (Edit form).</li>
+        <li>Set the course below the panel.</li>
+        <li>Choose the documents and unlock the documents step.</li>
+        <li>Send the file link to the student.</li>
+      </ol>
+      <hr className={a.sep} />
+      <h4 style={{ marginBottom: 6 }}>Documents to ask for</h4>
+      <DocRequest app={app} act={act} busy={busy} />
+      <ShareLink app={app} />
+    </Panel>
+  );
+}
+
+function DocsWaitPanel({ app, act, busy }) {
+  const up = app.slots.filter((s) => s.doc).length;
+  return (
+    <Panel stage="Step 2 of 4" title="Waiting for the student's documents">
+      <p className={cx(a.small, a.muted)}>{up} of {app.slots.length} uploaded. The file moves to “To verify” when the student sends them.</p>
+      {app.review_note && <p className={cx(a.note, a.noteWarn)} style={{ marginTop: 8 }}>{app.review_note}</p>}
+      <CallStudent app={app} />
+      <ShareLink app={app} />
+      <details style={{ marginTop: 12 }}>
+        <summary className={a.small} style={{ cursor: "pointer" }}>Change the documents list</summary>
+        <div style={{ marginTop: 8 }}><DocRequest app={app} act={act} busy={busy} /></div>
+      </details>
+    </Panel>
+  );
+}
+
 function VerifyPanel({ app, act, busy }) {
   const [note, setNote] = useState("");
   const slots = app.slots.filter((s) => s.required || s.doc);
   const ok = slots.filter((s) => s.doc?.status === "approved").length;
-  const problems = Object.keys(app.validation?.errors || {}).length;
+  const v2 = app.flow === "v2";
+  const problems = v2 ? 0 : Object.keys(app.validation?.errors || {}).length;
   return (
-    <Panel stage="Step 2 of 6" title="Verify details and documents">
+    <Panel stage={v2 ? "Step 3 of 4" : "Step 2 of 5"} title={v2 ? "Verify the documents" : "Verify details and documents"}>
       <div className={d.progress}><i style={{ width: `${slots.length ? (ok / slots.length) * 100 : 0}%` }} /></div>
       <p className={cx(a.tiny, a.muted)}>{ok} of {slots.length} documents approved</p>
       <ul className={d.checks}>
-        {["Name, father and mother names match the Aadhaar and marksheet", "Date of birth meets the minimum age", "Stream and block suit the student", "Subjects follow the NIOS combination rules"].map((t) => (
+        {(v2 ? ["Every document is clear and complete", "Names and date of birth match the form you filled"] : ["Name, father and mother names match the Aadhaar and marksheet", "Date of birth meets the minimum age", "Stream and block suit the student", "Subjects follow the NIOS combination rules"]).map((t) => (
           <li key={t}><FiCheckCircle size={14} /> {t}</li>
         ))}
       </ul>
@@ -449,6 +518,15 @@ function VerifyPanel({ app, act, busy }) {
       </button>
       {ok < slots.length && <p className={cx(a.tiny, a.muted)} style={{ marginTop: 6 }}>Approve every document in the Documents tab first.</p>}
       {problems > 0 && <p className={a.tiny} style={{ marginTop: 6, color: "var(--bad)" }}>The form has problems (see Form details). Send it back for corrections.</p>}
+      {v2 && Object.keys(app.validation?.errors || {}).length > 0 && (
+        <p className={cx(a.tiny, a.muted)} style={{ marginTop: 6 }}>Form details still missing (see Form details). You can verify now and finish the form later.</p>
+      )}
+      {v2 && (
+        <details style={{ marginTop: 12 }}>
+          <summary className={a.small} style={{ cursor: "pointer" }}>Ask for another document</summary>
+          <div style={{ marginTop: 8 }}><DocRequest app={app} act={act} busy={busy} /></div>
+        </details>
+      )}
       <hr className={a.sep} />
       <h4>Send back for corrections</h4>
       <textarea className={cx(a.input, d.textarea)} style={{ marginTop: 8 }} placeholder="What should the student correct? This message is sent to them." value={note} onChange={(e) => setNote(e.target.value)} />
@@ -491,8 +569,9 @@ function PaymentPanel({ app, act, busy, isAdmin }) {
     act(`/staff/applications/${app.id}/offline-payment`, fd, "Payment recorded");
   };
   return (
-    <Panel stage="Step 3 of 6" title={`Waiting for payment of ${rupee(app.price)}`}>
-      <p className={cx(a.small, a.muted)}>The student sees the payment button in the app. The file moves on automatically when the payment is captured.</p>
+    <Panel stage={app.flow === "v2" ? "Step 4 of 4" : "Step 3 of 5"} title={`Waiting for payment of ${rupee(app.price)}`}>
+      <p className={cx(a.small, a.muted)}>The student sees the payment button on their file. The file moves on automatically when the payment is captured{app.flow === "v2" ? `, and ${app.course_label} unlocks for the student` : ""}.</p>
+      {app.flow === "v2" && <ShareLink app={app} purpose="pay" />}
       <StepBack app={app} act={act} busy={busy} summary="Reopen for corrections" placeholder="Reason" button="Send back" msg="Sent back to the student" />
       {isAdmin && (
         <>
@@ -527,7 +606,7 @@ function NiosPanel({ app, act, busy, onChangeCentre }) {
   };
   return (
     <>
-      <Panel stage="Step 4 of 6" title={c ? "Fill and submit the NIOS form" : "Allot the nearest NIOS study centre"}>
+      <Panel stage="Step 4 of 5" title={c ? "Fill and submit the NIOS form" : "Allot the nearest NIOS study centre"}>
         {c ? (
           <div className={cx(a.note, a.noteOk)}>
             <b>{c.name}</b>
@@ -575,13 +654,13 @@ function EnrolPanel({ app, act, busy }) {
     act(`/staff/applications/${app.id}/enrollment`, { enrollment_no: v }, "Enrollment number saved and sent to the student");
   };
   return (
-    <Panel stage="Step 5 of 6" title="Add the enrollment number">
-      <p className={cx(a.small, a.muted)}>Submitted to NIOS with reference {app.nios_ref}. When NIOS confirms the admission, enter the enrollment number. The student sees it in their profile immediately.</p>
+    <Panel stage={app.status === "submitted_to_nios" ? "Step 5 of 5" : "Paid"} title="Add the enrollment number">
+      <p className={cx(a.small, a.muted)}>{app.nios_ref ? `Submitted to NIOS with reference ${app.nios_ref}. ` : ""}When NIOS confirms the admission, enter the enrollment number. The student sees it on their file immediately.</p>
       <Field label="Enrollment number">
         <input className={cx(a.input, a.num)} inputMode="numeric" maxLength={14} placeholder="12-digit enrollment number" value={no} onChange={(e) => setNo(e.target.value.replace(/[^\d ]/g, ""))} />
       </Field>
       <button type="button" className={cx(a.btn, a.okBtn, a.block)} disabled={busy} onClick={save}>Save enrollment number</button>
-      <StepBack app={app} act={act} busy={busy} summary="NIOS returned the form" placeholder="What needs fixing on the NIOS form?" button="Move back to form filling" msg="Moved back to form filling" />
+      {app.status === "submitted_to_nios" && <StepBack app={app} act={act} busy={busy} summary="NIOS returned the form" placeholder="What needs fixing on the NIOS form?" button="Move back to form filling" msg="Moved back to form filling" />}
     </Panel>
   );
 }

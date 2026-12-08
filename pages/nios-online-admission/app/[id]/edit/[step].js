@@ -58,7 +58,8 @@ export default function AdmissionWizard() {
     (async () => {
       try {
         const [c, x] = await Promise.all([api("GET", "/config"), api("GET", `/my/applications/${id}`)]);
-        if (!x.editable) return router.replace(`/nios-online-admission/app/${id}`);
+        // Old form wizard: kept only for older files sent back for corrections.
+        if (!x.editable || x.status === "draft") return router.replace(`/nios-online-admission/app/${id}`);
         setCfg(c);
         setApp(x);
         setD({ form: { ...x.form, address: { ...(x.form.address || {}) } }, stream: x.stream, block: x.block || c.current_block, subjects: [...x.subjects] });

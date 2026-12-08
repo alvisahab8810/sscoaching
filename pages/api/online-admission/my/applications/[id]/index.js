@@ -12,6 +12,7 @@ export default route({
 
   async PUT(req) {
     const { applicant, app } = await ownApplication(req);
+    if (app.flow === "v2") throw fail(409, "Our team fills your admission form. Call 098390 65533 to change a detail");
     if (!EDITABLE.includes(app.status)) throw fail(409, "This application is locked while it is being processed");
     const b = req.body || {};
 

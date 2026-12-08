@@ -400,7 +400,7 @@ export default function StudentDashboard() {
                   <div className="sdd-admission-ic"><MdSchool size={26}/></div>
                   <div className="sdd-admission-text">
                     <h3>Online admission for Class 10th and 12th</h3>
-                    <p>Fill the form and upload documents from home. Pay only after our team verifies your documents. The Pro batch course of your class is unlocked after admission.</p>
+                    <p>Send your basic details, our team calls you and fills the form. Upload the documents we ask for and pay only after they are verified. Your Pro batch course unlocks as soon as you pay.</p>
                   </div>
                   <button className="sdd-admission-btn" onClick={() => router.push("/nios-online-admission")}>
                     Take admission <MdArrowForward size={18}/>
@@ -640,6 +640,12 @@ function InvoicesSection() {
   }, []);
 
   const downloadPdf = (invoice) => {
+    // Online admission receipt: PDF built from the admission payment.
+    if (invoice.kind === "admission") {
+      const token = localStorage.getItem("studentToken") || "";
+      window.open(`/api/invoices/my?admission=${invoice._id}&token=${encodeURIComponent(token)}`, "_blank");
+      return;
+    }
     window.open(`/student/invoice-print?id=${invoice._id}`, "_blank");
   };
 
@@ -785,6 +791,7 @@ function InvoicesSection() {
               </div>
 
               {/* Email */}
+              {selected.kind !== "admission" && (
               <div className="si-detail-section">
                 <div className="si-detail-title">Invoice Email</div>
                 <div className="si-detail-row">
@@ -796,6 +803,7 @@ function InvoicesSection() {
                   </span>
                 </div>
               </div>
+              )}
 
             </div>
           </div>

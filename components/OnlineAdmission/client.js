@@ -49,7 +49,7 @@ export function loadScript(src) {
 
 // Status pill colour, as in the approved prototype.
 export const tone = (s) => ({
-  changes_requested: "bad", verified: "lime", paid: "warn", form_in_progress: "warn",
+  lead: "warn", changes_requested: "bad", verified: "lime", paid: "warn", form_in_progress: "warn",
   enrolled: "ok", exam_fee_paid: "ok", cancelled: "bad",
 }[s] || "");
 

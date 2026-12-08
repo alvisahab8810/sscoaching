@@ -2,9 +2,47 @@
 import Counter from "@/models/Counter";
 import Application from "@/models/onlineAdmission/Application";
 import { currentBlock } from "@/lib/onlineAdmission/config";
+import Applicant from "@/models/onlineAdmission/Applicant";
 import {
   route, fail, requireApplicant, getSettings, addEvent, studentActor, studentView,
 } from "@/lib/onlineAdmission/server";
+import { mailStaff, mailStudent } from "@/lib/onlineAdmission/mail";
+
+const clean = (v) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, 100);
+
+/** Step 1 of the step-wise flow: name, parents' names, email (optional), track for Class 12. */
+function readBasic(body, cls) {
+  const b = body.basic || {};
+  const basic = {
+    full_name: clean(b.full_name), father_name: clean(b.father_name), mother_name: clean(b.mother_name),
+    email: clean(b.email).toLowerCase(),
+  };
+  const errors = {};
+  for (const [k, label] of [["full_name", "your name"], ["father_name", "father's name"], ["mother_name", "mother's name"]]) {
+    if (basic[k].length < 2) errors[k] = `Enter ${label}`;
+    else if (!/^[\p{L} .'-]+$/u.test(basic[k])) errors[k] = "Use letters only";
+  }
+  if (basic.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(basic.email)) errors.email = "Check the email address";
+  const track = cls === "12" ? String(body.track || "") : null;
+  if (cls === "12" && !["science", "commerce"].includes(track)) errors.track = "Choose Science or Commerce";
+  if (Object.keys(errors).length) throw fail(422, "Please fill the highlighted fields", { errors });
+  return { basic, track };
+}
+
+/** Sends a file to the team as a new enquiry (step 1 done). */
+async function sendLead(app, applicant, basic, track) {
+  app.flow = "v2";
+  app.track = track;
+  app.status = "lead";
+  app.submitted_at = new Date();
+  app.form = { ...(app.form || {}), ...basic, mobile: applicant.mobile };
+  app.markModified("form");
+  await app.save();
+  if (!applicant.name) await Applicant.updateOne({ _id: applicant._id }, { $set: { name: basic.full_name } });
+  await addEvent(app, studentActor(applicant), "lead", "Basic details sent. Our team will call you soon");
+  await mailStudent(app, "lead");
+  await mailStaff(app, "New admission enquiry, call the student");
+}
 
 export default route({
   async GET(req) {
@@ -26,10 +64,18 @@ export default route({
     const isTest = req.body?.test === true;
     if (isTest && settings.test_card !== true) throw fail(409, "The test package is switched off");
 
+    // New flow: the student sends basic details only. Without `basic` the old
+    // flow runs (draft + full form), kept for app builds already installed.
+    const basicIn = req.body?.basic ? readBasic(req.body, cls) : null;
+
     const dup = await Application.findOne({
       applicant: applicant._id, class: cls, status: { $ne: "cancelled" }, is_test: isTest ? true : { $ne: true },
-    }).select("_id");
-    if (dup) return { id: String(dup._id), existing: true };
+    });
+    if (dup) {
+      // An old draft becomes an enquiry once the basic details are sent
+      if (basicIn && dup.status === "draft") await sendLead(dup, applicant, basicIn.basic, basicIn.track);
+      return { id: String(dup._id), existing: true };
+    }
 
     const { seq } = await Counter.findOneAndUpdate(
       { _id: "online_admission" }, { $inc: { seq: 1 } }, { upsert: true, new: true }
@@ -46,6 +92,7 @@ export default route({
     });
     await addEvent(app, studentActor(applicant), "created", `Application ${ref_no} started for Class ${cls}th`);
     if (isTest) await addEvent(app, null, "note", `Test file: price set to ₹${app.price} from the test package`, false);
+    if (basicIn) await sendLead(app, applicant, basicIn.basic, basicIn.track);
     return { id: String(app._id) };
   },
 });

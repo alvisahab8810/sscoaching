@@ -19,9 +19,14 @@ export const INCLUSIONS = [
 ];
 
 export const JOURNEY = [
-  ["Fill one form and upload documents", "Choose your stream and block, pick subjects, add Aadhaar and marksheets"],
-  ["Consultant verifies everything", "Every detail and document is checked before anything goes to NIOS"],
-  ["Pay once the payment link opens", "The link appears in your profile only after verification"],
+  ["Send your basic details", "Log in with your mobile number and tell us your name and your parents' names"],
+  ["Our team calls you and fills your form", "Then we tell you which documents to upload"],
+  ["Upload documents, we verify them", "Every document is checked before anything goes to NIOS"],
+  ["Pay once the payment link opens", "Your Pro batch course unlocks as soon as you pay"],
+  // Old steps, replaced by the step-wise flow above:
+  // ["Fill one form and upload documents", "Choose your stream and block, pick subjects, add Aadhaar and marksheets"],
+  // ["Consultant verifies everything", "Every detail and document is checked before anything goes to NIOS"],
+  // ["Pay once the payment link opens", "The link appears in your profile only after verification"],
   // Hidden on request; uncomment to show again.
   // ["We fill and submit your NIOS form", "At the nearest NIOS study centre that can take your admission"],
   ["Enrollment number in your profile", "As soon as NIOS confirms your admission"],
