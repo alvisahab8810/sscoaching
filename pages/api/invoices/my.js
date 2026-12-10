@@ -21,7 +21,7 @@ async function admissionReceipts(studentId) {
   if (!applicant) return { mobile, items: [] };
   const apps = await Application.find({ applicant: applicant._id }).lean();
   if (!apps.length) return { mobile, items: [] };
-  const pays = await Payment.find({ application: { $in: apps.map((a) => a._id) }, status: "paid" }).sort({ paid_at: -1 }).lean();
+  const pays = await Payment.find({ application: { $in: apps.map((a) => a._id) }, status: "paid", purpose: { $ne: "toc_fine" } }).sort({ paid_at: -1 }).lean();
   const items = pays.map((pay) => {
     const app = apps.find((a) => String(a._id) === String(pay.application));
     return { pay, app, invoice: { ...receiptData(app, pay, mobile), _id: `oa_${pay._id}`, kind: "admission", createdAt: pay.paid_at } };

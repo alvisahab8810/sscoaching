@@ -7,6 +7,7 @@ export default route({
   async POST(req) {
     const { applicant, app } = await ownApplication(req);
     if (app.status !== "verified") throw fail(409, "Payment opens only after your documents are verified by our consultant");
+    if (app.flow === "v2" && app.form?.student_review?.status !== "approved") throw fail(409, "Check and approve your admission form first");
 
     let order;
     try {

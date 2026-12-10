@@ -14,7 +14,7 @@ export default route({
       if (!["docs_requested", "changes_requested"].includes(app.status)) {
         throw fail(409, app.status === "lead" ? "The documents step opens after our team calls you" : "Already submitted");
       }
-      const missing = appSlots(plain(app)).filter((s) => !docs.some((d) => d.type === s.type && d.status !== "rejected"));
+      const missing = appSlots(plain(app)).filter((s) => !s.original && !docs.some((d) => d.type === s.type && d.status !== "rejected"));
       if (missing.length) throw fail(422, "Upload: " + missing.map((m) => m.label).join(", "));
     } else {
       if (!EDITABLE.includes(app.status)) throw fail(409, "Already submitted");

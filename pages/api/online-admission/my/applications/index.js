@@ -2,15 +2,17 @@
 import Counter from "@/models/Counter";
 import Application from "@/models/onlineAdmission/Application";
 import { currentBlock } from "@/lib/onlineAdmission/config";
+import { ageOn } from "@/lib/onlineAdmission/validate";
 import Applicant from "@/models/onlineAdmission/Applicant";
 import {
   route, fail, requireApplicant, getSettings, addEvent, studentActor, studentView,
 } from "@/lib/onlineAdmission/server";
 import { mailStaff, mailStudent } from "@/lib/onlineAdmission/mail";
+import { autoAssignEnquiry } from "@/lib/onlineAdmission/assign";
 
 const clean = (v) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, 100);
 
-/** Step 1 of the step-wise flow: name, parents' names, email (optional), track for Class 12. */
+/** Step 1 of the step-wise flow: name, parents' names, DOB, address, email (optional). */
 function readBasic(body, cls) {
   const b = body.basic || {};
   const basic = {
@@ -23,8 +25,22 @@ function readBasic(body, cls) {
     else if (!/^[\p{L} .'-]+$/u.test(basic[k])) errors[k] = "Use letters only";
   }
   if (basic.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(basic.email)) errors.email = "Check the email address";
-  const track = cls === "12" ? String(body.track || "") : null;
-  if (cls === "12" && !["science", "commerce"].includes(track)) errors.track = "Choose Science or Commerce";
+  basic.dob = /^\d{4}-\d{2}-\d{2}$/.test(String(b.dob || "")) ? String(b.dob) : "";
+  const age = basic.dob ? ageOn(basic.dob, new Date()) : null;
+  const minAge = cls === "10" ? 14 : 15;
+  if (age == null) errors.dob = "Enter your date of birth";
+  else if (age < minAge) errors.dob = `Minimum age for Class ${cls}th admission is ${minAge} years`;
+  else if (age > 80) errors.dob = "Check the year of birth";
+  const ad = b.address && typeof b.address === "object" ? b.address : {};
+  basic.address = {};
+  for (const [k, m] of [["line1", "Enter house / street"], ["city", "Enter village / town / city"], ["district", "Enter district"], ["state", "Enter state"]]) {
+    basic.address[k] = clean(ad[k]);
+    if (!basic.address[k]) errors[`address.${k}`] = m;
+  }
+  basic.address.pincode = String(ad.pincode || "").replace(/\D/g, "").slice(0, 6);
+  if (!/^[1-9]\d{5}$/.test(basic.address.pincode)) errors["address.pincode"] = "Enter the 6-digit pincode";
+  // Optional now: the team sets Science/Commerce on the file. Older app builds may still send it.
+  const track = cls === "12" && ["science", "commerce"].includes(String(body.track || "")) ? String(body.track) : null;
   if (Object.keys(errors).length) throw fail(422, "Please fill the highlighted fields", { errors });
   return { basic, track };
 }
@@ -40,6 +56,9 @@ async function sendLead(app, applicant, basic, track) {
   await app.save();
   if (!applicant.name) await Applicant.updateOne({ _id: applicant._id }, { $set: { name: basic.full_name } });
   await addEvent(app, studentActor(applicant), "lead", "Basic details sent. Our team will call you soon");
+  // Online admission team rotation (batches of 10, set by the main admin)
+  const person = await autoAssignEnquiry(app._id);
+  if (person) await addEvent(app, null, "assigned", `Auto-assigned to ${person.name}`, false);
   await mailStudent(app, "lead");
   await mailStaff(app, "New admission enquiry, call the student");
 }

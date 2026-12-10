@@ -3,7 +3,7 @@
 // submission only after a centre and the full checklist, and so on).
 import Application from "@/models/onlineAdmission/Application";
 import Payment from "@/models/onlineAdmission/Payment";
-import { CHECKLIST, STATUS_BY_KEY, appSlots, DOC_CATALOG, TRACKS, currentBlock } from "@/lib/onlineAdmission/config";
+import { CHECKLIST, STATUS_BY_KEY, appSlots, DOC_CATALOG, catalogDoc, TRACKS, currentBlock, TOC_FINE, tocOriginal } from "@/lib/onlineAdmission/config";
 import { validateForSubmit } from "@/lib/onlineAdmission/validate";
 import { findCentre, offersCourse } from "@/lib/onlineAdmission/centres";
 import {
@@ -11,6 +11,7 @@ import {
   parseMultipart, storeFile, currentDocs, plain, markPaid, money, digits,
 } from "@/lib/onlineAdmission/server";
 import { mailStudent } from "@/lib/onlineAdmission/mail";
+import SubAdmin from "@/models/SubAdmin";
 
 export const config = { api: { bodyParser: false } };
 
@@ -47,6 +48,21 @@ const ACTIONS = {
     await addEvent(app, staffActor(staff), "assigned", `Assigned to ${staff.name}`, false);
   },
 
+  // Main admin hands the file to another team member (or takes it back)
+  async assign(app, staff, b) {
+    if (!staff.isAdmin) throw fail(403, "Only the main admin can reassign a file");
+    const to = String(b.to || "");
+    if (to === "none") {
+      app.consultant = { id: null, name: null };
+    } else {
+      const p = /^[a-fd]{24}$/i.test(to) ? await SubAdmin.findOne({ _id: to, status: "active", permissions: "online-admissions" }).select("name").lean() : null;
+      if (!p) throw fail(400, "Choose an active team member");
+      app.consultant = { id: String(p._id), name: p.name };
+    }
+    await app.save();
+    await addEvent(app, staffActor(staff), "assigned", app.consultant.id ? `Reassigned to ${app.consultant.name}` : "Unassigned", false);
+  },
+
   async "request-changes"(app, staff, b) {
     const note = text(b.note);
     if (!note) throw fail(400, "Tell the student what to correct");
@@ -74,9 +90,17 @@ const ACTIONS = {
     setStatus(app, "verified");
     app.verified_at = new Date();
     app.review_note = null;
+    if (app.flow === "v2" && app.form?.student_review) {
+      // A fresh verification needs a fresh approval of the form by the student
+      const { student_review, ...rest } = app.form;
+      app.form = rest;
+      app.markModified("form");
+    }
     claim(app, staff);
     await app.save();
-    await addEvent(app, staffActor(staff), "verified", `Documents and details verified. Payment link unlocked (${money(app.price)})`);
+    await addEvent(app, staffActor(staff), "verified", app.flow === "v2"
+      ? `Documents verified. Check your admission form and approve it, then pay ${money(app.price)}`
+      : `Documents and details verified. Payment link unlocked (${money(app.price)})`);
     await mailStudent(app, "verified");
   },
 
@@ -89,6 +113,32 @@ const ACTIONS = {
     await Payment.create({ application: app._id, amount: app.price, gateway: "offline", order_id });
     if (file) await storeFile(app, file, "offline_payment_receipt", { byStaff: true });
     await markPaid(order_id, reference, staffActor(staff), "offline: " + text(b.mode));
+  },
+
+  // The team uploads a document for the student (e.g. sent on WhatsApp). It counts
+  // as approved. On a v2 file, once every requested document is in, the file
+  // goes to verification by itself.
+  async "upload-doc"(app, staff, b, file) {
+    if (app.status === "cancelled") throw fail(409, "This application is cancelled");
+    const slot = appSlots(plain(app)).find((s) => s.type === text(b.type));
+    if (!slot) throw fail(400, app.flow === "v2" ? "Ask for this document first" : "Unknown document type");
+    if (!file) throw fail(400, "Choose a file");
+    await storeFile(app, file, slot.type, { byStaff: true, accept: slot.accept });
+    claim(app, staff);
+    app.updated_at = new Date();
+    let complete = false;
+    if (app.flow === "v2" && ["docs_requested", "changes_requested"].includes(app.status)) {
+      const docs = await currentDocs(app);
+      complete = appSlots(plain(app)).every((s) => s.original || docs.some((x) => x.type === s.type && x.status !== "rejected"));
+      if (complete) {
+        setStatus(app, "submitted");
+        app.submitted_at = new Date();
+        app.review_note = null;
+      }
+    }
+    await app.save();
+    await addEvent(app, staffActor(staff), "doc_uploaded", `${slot.label} uploaded by our team`);
+    if (complete) await addEvent(app, staffActor(staff), "submitted", "All documents received. Sent for verification");
   },
 
   async centre(app, staff, b) {
@@ -198,9 +248,10 @@ const ACTIONS = {
     const seen = new Set();
     const list = [];
     for (const d of Array.isArray(b.docs) ? b.docs : []) {
-      const cat = DOC_CATALOG.find((c) => c.type === d?.type);
+      const found = DOC_CATALOG.find((c) => c.type === d?.type);
+      const cat = found && catalogDoc(found, app.class);
       let item;
-      if (cat) item = { type: cat.type, label: cat.label, hint: cat.hint, accept: cat.accept };
+      if (cat) item = { type: cat.type, label: cat.label, hint: cat.hint, accept: cat.accept, ...(cat.physical ? { physical: true } : {}) };
       else {
         const label = text(d?.label).slice(0, 80);
         const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
@@ -223,7 +274,8 @@ const ACTIONS = {
     else if (app.status !== "docs_requested") {
       // A new document was added after the student sent theirs: open the step again
       const docs = await currentDocs(app);
-      const missing = list.some((s) => !docs.some((d) => d.type === s.type && d.status !== "rejected"));
+      const original = app.form?.toc_marksheet === "original";
+      const missing = list.some((s) => !s.physical && !(s.type === "failed_marksheet" && original) && !docs.some((d) => d.type === s.type && d.status !== "rejected"));
       if (missing) { setStatus(app, "docs_requested"); app.verified_at = null; }
     }
     claim(app, staff);
@@ -243,6 +295,8 @@ const ACTIONS = {
     const stream = String(b.stream) === "2" ? "2" : "1";
     app.stream = stream;
     app.block = stream === "1" ? (["1", "2"].includes(String(b.block)) ? String(b.block) : app.block || currentBlock()) : null;
+    app.form = { ...(app.form || {}), course_set: true };
+    app.markModified("form");
     claim(app, staff);
     await app.save();
     const parts = [app.class === "12" ? TRACKS[app.track] : null, `Stream ${stream}`, stream === "1" ? `Block ${app.block}` : null];
@@ -253,22 +307,34 @@ const ACTIONS = {
   async "save-form"(app, staff, b) {
     v2Only(app);
     if (app.status === "cancelled") throw fail(409, "This file is cancelled");
+    // Snapshot to see if anything changed (a change needs a new approval by the student)
+    const snap = () => { const { student_review, ...f } = app.form || {}; return JSON.stringify([f, app.subjects, app.track, app.stream, app.block]); };
+    const before = snap();
     const inc = b.form && typeof b.form === "object" ? b.form : {};
     const form = { ...(app.form || {}) };
     for (const k of FORM_TEXT) if (inc[k] !== undefined) form[k] = text(inc[k]).slice(0, 120);
     if (form.aadhaar) form.aadhaar = digits(form.aadhaar).slice(0, 12);
     if (form.alt_mobile) form.alt_mobile = digits(form.alt_mobile).slice(0, 10);
     if (form.email) form.email = form.email.toLowerCase();
-    if (inc.address && typeof inc.address === "object") {
-      const a = { ...(form.address || {}) };
-      for (const k of ADDRESS) if (inc.address[k] !== undefined) a[k] = text(inc.address[k]).slice(0, 160);
+    for (const key of ["address", "corr_address"]) {
+      if (!inc[key] || typeof inc[key] !== "object") continue;
+      const a = { ...(form[key] || {}) };
+      for (const k of ADDRESS) if (inc[key][k] !== undefined) a[k] = text(inc[key][k]).slice(0, 160);
       if (a.pincode) a.pincode = digits(a.pincode).slice(0, 6);
-      form.address = a;
+      form[key] = a;
     }
+    // form.address is the permanent address (from the student). The correspondence
+    // address is filled by the team, or marked the same as the permanent one.
+    if (inc.corr_same !== undefined) form.corr_same = inc.corr_same === true;
+    if (form.corr_same) delete form.corr_address;
+    delete form.perm_same;
+    delete form.perm_address;
     if (inc.toc_wanted !== undefined) form.toc_wanted = !!inc.toc_wanted;
+    const tocBefore = form.toc_marksheet || null;
+    if (["original", "scanned"].includes(inc.toc_marksheet)) form.toc_marksheet = inc.toc_marksheet;
     if (Array.isArray(inc.toc_subjects)) {
       form.toc_subjects = inc.toc_subjects.slice(0, 6)
-        .map((s) => ({ name: text(s?.name).slice(0, 60), marks: text(s?.marks).slice(0, 10) }))
+        .map((s) => ({ ...(Number(s?.code) ? { code: Number(s.code) } : {}), name: text(s?.name).slice(0, 60), marks: text(s?.marks).slice(0, 10) }))
         .filter((s) => s.name);
     }
     delete form.aadhaar_masked;
@@ -276,9 +342,116 @@ const ACTIONS = {
     app.form = form;
     app.markModified("form");
     if (Array.isArray(b.subjects)) app.subjects = b.subjects.map(Number).filter(Boolean).slice(0, 10);
+    // Course (Pro batch, stream, block) is set in the same form, until payment
+    const c = b.course && typeof b.course === "object" ? b.course : null;
+    if (c && !PAID_OR_LATER.includes(app.status)) {
+      if (app.class === "12" && c.track !== undefined) app.track = TRACKS[c.track] ? c.track : null;
+      if (["1", "2"].includes(String(c.stream))) {
+        if (String(c.stream) === "1" && !["1", "2"].includes(String(c.block))) throw fail(400, "Choose the block");
+        app.stream = String(c.stream);
+        app.block = app.stream === "1" ? String(c.block) : null;
+        app.form = { ...app.form, course_set: true };
+        app.markModified("form");
+      }
+    }
+    // TOC marksheet choice also updates the documents list (original = at the centre, scanned = upload)
+    // (a new file still in "lead" gets it as a default tick in the documents list instead)
+    // TOC on/off (or Stream 2) keeps "Failed marksheet for TOC" in the documents list. The student
+    // then uploads it or chooses to give the original at the centre (form.toc_marksheet).
+    // (a new file still in "lead" gets it as a default tick in the documents list instead)
+    void tocBefore;
+    if (["docs_requested", "submitted", "changes_requested", "verified"].includes(app.status)) {
+      const tocOn = app.stream === "2" || !!form.toc_wanted;
+      const had = app.requested_docs || [];
+      const hasToc = had.some((x) => x && ["failed_marksheet", "failed_marksheet_original"].includes(x.type));
+      if (tocOn && !hasToc) {
+        const cat = catalogDoc(DOC_CATALOG.find((c) => c.type === "failed_marksheet"), app.class);
+        app.requested_docs = [...had, { type: cat.type, label: cat.label, hint: cat.hint, accept: cat.accept }];
+        app.markModified("requested_docs");
+        if (app.status !== "docs_requested" && form.toc_marksheet !== "original") {
+          // Reopen the documents step so the student uploads it or chooses the original
+          const docs = await currentDocs(app);
+          if (!docs.some((x) => x.type === "failed_marksheet" && x.status !== "rejected")) { setStatus(app, "docs_requested"); app.verified_at = null; }
+        }
+      } else if (!tocOn && hasToc) {
+        app.requested_docs = had.filter((x) => x && !["failed_marksheet", "failed_marksheet_original"].includes(x.type));
+        app.markModified("requested_docs");
+      }
+    }
+    // Study centre picked in the form (allotted for real; after payment the file moves to "NIOS form")
+    let centre = null;
+    if (b.centre_code) {
+      if (["submitted_to_nios", "enrolled", "exam_fee_paid"].includes(app.status)) throw fail(409, "The centre can't be changed after the NIOS form is submitted");
+      centre = await findCentre(text(b.centre_code));
+      if (!centre) throw fail(404, "Centre code not found in the NIOS list");
+      if (!offersCourse(centre, app.class)) throw fail(409, `${centre.name} does not offer Class ${app.class}th`);
+      if (centre.code === app.centre_code) centre = null;
+      else {
+        app.centre_code = centre.code;
+        if (app.status === "paid") setStatus(app, "form_in_progress");
+      }
+    }
+    let reopened = false;
+    if (app.form.student_review && !PAID_OR_LATER.includes(app.status) && snap() !== before) {
+      const { student_review, ...rest } = app.form;
+      app.form = rest;
+      app.markModified("form");
+      reopened = true;
+    }
     claim(app, staff);
     await app.save();
     await addEvent(app, staffActor(staff), "note", "Admission form details updated", false);
+    if (centre) {
+      await addEvent(app, staffActor(staff), "centre", `Study centre allotted: ${centre.name} (${centre.code}), ${centre.district}`, app.status === "form_in_progress");
+      if (app.status === "form_in_progress") await mailStudent(app, "centre", centre);
+    }
+    if (reopened) await addEvent(app, staffActor(staff), "form_updated", "Your admission form was updated. Please check it again and approve it");
+  },
+
+  /** TOC: the original failed marksheet reached the study centre (or undo). */
+  async "toc-original"(app, staff, b) {
+    v2Only(app);
+    if (!tocOriginal(plain(app))) throw fail(409, "The original marksheet is not in the documents list of this file");
+    const form = { ...(app.form || {}) };
+    if (b.received === false) {
+      delete form.toc_original_received_at;
+      delete form.toc_original_received_by;
+    } else {
+      form.toc_original_received_at = new Date();
+      form.toc_original_received_by = staff.name;
+    }
+    app.form = form;
+    app.markModified("form");
+    await app.save();
+    await addEvent(app, staffActor(staff), "toc_original", b.received === false
+      ? "Original marksheet marked as not received"
+      : "Original failed marksheet received at the study centre");
+  },
+
+  /** TOC: ask the student to pay the late fine (shown on the student's file with a Pay button), or withdraw it. */
+  async "toc-fine"(app, staff, b) {
+    v2Only(app);
+    const toc = tocOriginal(plain(app));
+    if (!toc) throw fail(409, "The original marksheet is not in the documents list of this file");
+    if (!PAID_OR_LATER.includes(app.status)) throw fail(409, "The fine applies only after the admission payment");
+    const form = { ...(app.form || {}) };
+    if (b.cancel) {
+      if (form.toc_fine?.paid_at) throw fail(409, "The fine is already paid");
+      delete form.toc_fine;
+      app.form = form;
+      app.markModified("form");
+      await app.save();
+      await addEvent(app, staffActor(staff), "toc_fine", "TOC late fine withdrawn");
+      return;
+    }
+    if (form.toc_fine?.paid_at) throw fail(409, "The fine is already paid");
+    if (form.toc_fine) return; // already asked
+    form.toc_fine = { amount: TOC_FINE, requested_at: new Date(), by: staff.name };
+    app.form = form;
+    app.markModified("form");
+    await app.save();
+    await addEvent(app, staffActor(staff), "toc_fine",
+      `The original failed marksheet did not reach the study centre within ${toc.days} days. Please pay the late fine of ${money(TOC_FINE)} on this page`);
   },
 
   async note(app, staff, b) {

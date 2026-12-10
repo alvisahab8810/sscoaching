@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
-import { FiArrowLeft, FiCheck, FiCheckCircle, FiExternalLink, FiFileText, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiCheck, FiCheckCircle, FiExternalLink, FiFileText, FiUpload, FiX } from "react-icons/fi";
 import { withAdminAuth } from "@/lib/withAdminAuth";
 import { SCIENCE_CODES } from "@/lib/onlineAdmission/config";
 import DeskShell, { DESK, useStats } from "@/components/OnlineAdmission/DeskShell";
@@ -50,21 +50,34 @@ export default function AdmissionFile() {
   return (
     <DeskShell active="applications" title={name} isAdmin={stats?.is_admin} error={error}
       sub={app ? [app.ref_no || "Draft", `Class ${app.class}th`, app.track ? (app.track === "science" ? "Science" : "Commerce") : "", app.stream_info?.label, app.student?.mobile].filter(Boolean).join(", ") : ""}
-      actions={app && <Header app={app} act={act} busy={busy} />}>
+      actions={app && <Header app={app} act={act} busy={busy} isAdmin={!!stats?.is_admin} />}>
       {!app ? <Spinner /> : <File app={app} act={act} busy={busy} isAdmin={!!stats?.is_admin} />}
     </DeskShell>
   );
 }
 
-function Header({ app, act, busy }) {
+function Header({ app, act, busy, isAdmin }) {
   const photo = app.slots.find((s) => s.type === "photo" && s.doc);
+  // Main admin can hand the file to another admission team member
+  const [team, setTeam] = useState(null);
+  useEffect(() => {
+    if (isAdmin) api("GET", "/staff/team").then((r) => setTeam(r.members.filter((m) => m.active))).catch(() => setTeam([]));
+  }, [isAdmin]);
   return (
     <div className={d.dhead} style={{ margin: 0 }}>
       <div className={d.avatar}>{photo ? <img src={photo.doc.url} alt="" /> : <FiFileText size={24} />}</div>
       <Pill status={app.status}>{app.status_info?.label}</Pill>
       {app.is_test && <Pill tone="warn">Test file, ₹{app.price}</Pill>}
       {app.track && <Pill tone="navy">{app.track === "science" ? "Science" : "Commerce"}</Pill>}
-      {app.consultant ? (
+      {isAdmin && team ? (
+        <select className={a.input} style={{ width: "auto", minHeight: 34, padding: "4px 10px", fontSize: 13 }} disabled={busy}
+          value={app.consultant?.id || "none"} aria-label="Assigned to"
+          onChange={(e) => act(`/staff/applications/${app.id}/assign`, { to: e.target.value }, "Assignment changed")}>
+          <option value="none">Unassigned</option>
+          {app.consultant?.id && !team.some((m) => m.id === app.consultant.id) && <option value={app.consultant.id}>{app.consultant.name}</option>}
+          {team.map((m) => <option key={m.id} value={m.id}>With {m.name}</option>)}
+        </select>
+      ) : app.consultant ? (
         <span className={cx(a.small, a.muted)}>With {app.consultant.name}</span>
       ) : (
         <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={busy}
@@ -86,7 +99,9 @@ function File({ app, act, busy, isAdmin }) {
       </div>
       <div>
         <ActionPanel app={app} act={act} busy={busy} isAdmin={isAdmin} onChangeCentre={() => setChanging(true)} />
-        {app.flow === "v2" && !PAID_OR_LATER.includes(app.status) && app.status !== "cancelled" && <CoursePanel key={`${app.track}-${app.stream}-${app.block}`} app={app} act={act} busy={busy} />}
+        {app.toc_original && app.status !== "cancelled" && <TocPanel app={app} act={act} busy={busy} />}
+        {/* Course is now set inside "Edit form".
+        {app.flow === "v2" && !PAID_OR_LATER.includes(app.status) && app.status !== "cancelled" && <CoursePanel key={`${app.track}-${app.stream}-${app.block}`} app={app} act={act} busy={busy} />} */}
         <SummaryPanel app={app} />
         {(app.next || []).includes("cancelled") && <CancelFile app={app} act={act} busy={busy} />}
       </div>
@@ -171,12 +186,17 @@ function DetailsTab({ app, act, busy }) {
   );
 }
 
+/** One line with every part of an address, for a single copy. */
+const fullAddress = (x = {}) =>
+  [x.line1, x.city, x.post_office && `PO ${x.post_office}`, x.district, x.state, x.pincode].filter((v) => String(v || "").trim()).join(", ");
+
 function DetailsSheet({ app }) {
   const f = app.form || {};
   const ad = f.address || {};
   const S = app.stream_info || {};
   const v = app.validation || { errors: {}, warnings: [] };
   const toc = app.stream === "2" || f.toc_wanted;
+  const courseSet = app.flow !== "v2" || !!f.course_set || PAID_OR_LATER.includes(app.status);
   return (
     <div>
       {Object.keys(v.errors).length > 0 && (
@@ -189,9 +209,10 @@ function DetailsSheet({ app }) {
         <h4>Course</h4>
         <KV k="Course" v={app.class === "10" ? "Secondary (Class 10th)" : "Senior Secondary (Class 12th)"} />
         {app.flow === "v2" && <KV k="Pro batch" v={app.course_label} copy={false} />}
-        <KV k="Stream" v={app.stream === "2" ? "Stream 2" : "Stream 1"} />
-        {app.stream === "1" && <KV k="Block" v={`Block ${app.block}`} />}
-        <KV k="Exam session" v={S.exam} copy={false} />
+        {/* v2: stream and block show only after the team chooses them in Edit form */}
+        <KV k="Stream" v={!courseSet ? "" : app.stream === "2" ? "Stream 2" : "Stream 1"} />
+        {(!courseSet || app.stream === "1") && <KV k="Block" v={courseSet ? `Block ${app.block}` : ""} />}
+        <KV k="Exam session" v={courseSet ? S.exam : ""} copy={false} />
         <KV k="Medium" v={f.medium} />
         <KV k="Transfer of credit (TOC)" v={toc ? "Yes" : "No"} copy={false} />
       </div>
@@ -202,10 +223,10 @@ function DetailsSheet({ app }) {
         <KV k="Mother's name" v={f.mother_name} />
         <KV k="Date of birth" v={f.dob ? f.dob.split("-").reverse().join("/") : ""} />
         <KV k="Gender" v={f.gender} />
-        <KV k="Category" v={f.category} />
-        <KV k="Religion" v={f.religion} />
+        {app.flow !== "v2" && <KV k="Category" v={f.category} />}
+        {app.flow !== "v2" && <KV k="Religion" v={f.religion} />}
         <KV k="Aadhaar" v={f.aadhaar} />
-        <KV k="Disability" v={f.disability === "yes" ? "Yes" : "No"} copy={false} />
+        {app.flow !== "v2" && <KV k="Disability" v={f.disability === "yes" ? "Yes" : "No"} copy={false} />}
       </div>
       <div className={d.sheet}>
         <h4>Contact</h4>
@@ -214,7 +235,8 @@ function DetailsSheet({ app }) {
         <KV k="Email" v={f.email} />
       </div>
       <div className={d.sheet}>
-        <h4>Address</h4>
+        <h4>{app.flow === "v2" ? "Permanent address" : "Address"}</h4>
+        <KV k="Full address" v={fullAddress(ad)} />
         <KV k="House / street" v={ad.line1} />
         <KV k="Village / town / city" v={ad.city} />
         <KV k="Post office" v={ad.post_office} />
@@ -222,6 +244,24 @@ function DetailsSheet({ app }) {
         <KV k="State" v={ad.state} />
         <KV k="Pincode" v={ad.pincode} />
       </div>
+      {app.flow === "v2" && (
+        <div className={d.sheet}>
+          <h4>Correspondence address</h4>
+          {f.corr_same === true ? (
+            <KV k="Correspondence address" v="Same as the permanent address" copy={false} />
+          ) : (
+            <>
+              <KV k="Full address" v={fullAddress(f.corr_address)} />
+              <KV k="House / street" v={f.corr_address?.line1} />
+              <KV k="Village / town / city" v={f.corr_address?.city} />
+              <KV k="Post office" v={f.corr_address?.post_office} />
+              <KV k="District" v={f.corr_address?.district} />
+              <KV k="State" v={f.corr_address?.state} />
+              <KV k="Pincode" v={f.corr_address?.pincode} />
+            </>
+          )}
+        </div>
+      )}
       <div className={d.sheet}>
         <h4>Education</h4>
         <KV k="Last school" v={f.last_school} />
@@ -275,7 +315,29 @@ function Viewer({ view, onClose }) {
   );
 }
 
-function DocCard({ sl, reviewing, act, busy, onView }) {
+/** Team uploads a file for the student, e.g. one the student sent on WhatsApp. */
+function StaffUpload({ sl, appId, act, busy, replace }) {
+  const ref = useRef(null);
+  const pick = async (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f || tooBig(f)) return;
+    const fd = new FormData();
+    fd.append("type", sl.type);
+    fd.append("file", f);
+    await act(`/staff/applications/${appId}/upload-doc`, fd, `${sl.label} uploaded`);
+  };
+  return (
+    <>
+      <input ref={ref} type="file" hidden accept={sl.accept === "image" ? "image/jpeg,image/png,image/webp" : "image/*,application/pdf"} onChange={pick} />
+      <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={busy} onClick={() => ref.current?.click()}>
+        <FiUpload size={14} /> {replace ? "Replace with a new file" : "Upload for the student"}
+      </button>
+    </>
+  );
+}
+
+function DocCard({ sl, reviewing, act, busy, onView, appId, uploadable }) {
   const [remark, setRemark] = useState("");
   const [rejecting, setRejecting] = useState(false);
   const doc = sl.doc;
@@ -292,12 +354,13 @@ function DocCard({ sl, reviewing, act, busy, onView }) {
           {doc.mime?.startsWith("image/") ? <img src={doc.url} alt="" /> : <><FiFileText size={34} /> PDF, click to open</>}
         </button>
       ) : (
-        <div className={d.pv} style={{ cursor: "default" }}><FiFileText size={28} /> Not uploaded</div>
+        <div className={d.pv} style={{ cursor: "default" }}><FiFileText size={28} /> {sl.original ? "Original at the centre (student's choice)" : "Not uploaded"}</div>
       )}
       <div className={d.meta}>
         <b>{sl.label}{!sl.required && <span className={d.metaSub} style={{ fontWeight: 400 }}> (optional)</span>}</b>
         {doc && <span className={d.metaSub}>Uploaded {when(doc.uploaded_at)}</span>}
         {doc?.source === "digilocker" && <span><Pill tone="navy">DigiLocker copy</Pill></span>}
+        {doc?.by_staff && <span><Pill tone="navy">Uploaded by our team</Pill></span>}
         {doc?.remark && <div className={a.small} style={{ color: "var(--bad)" }}>{doc.remark}</div>}
         {sl.history.length > 0 && (
           <details className={a.tiny}>
@@ -337,6 +400,11 @@ function DocCard({ sl, reviewing, act, busy, onView }) {
             )}
           </>
         )}
+        {uploadable && (
+          <div className={d.acts}>
+            <StaffUpload sl={sl} appId={appId} act={act} busy={busy} replace={!!doc} />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -349,8 +417,11 @@ function DocsTab({ app, act, busy }) {
     <div>
       {!reviewing && <p className={cx(a.small, a.muted)}>{app.status === "lead" ? "Choose the documents to ask for in the panel on the right." : "Documents can be approved or rejected while the file is under verification."}</p>}
       {app.flow === "v2" && !app.slots.length && app.status !== "lead" && <p className={cx(a.small, a.muted)}>No document has been asked for yet.</p>}
+      {app.slots.length > 0 && app.status !== "cancelled" && (
+        <p className={cx(a.small, a.muted)}>If the student sends a document on WhatsApp, download it and use “Upload for the student”. Files you upload count as approved.</p>
+      )}
       <div className={d.docgrid}>
-        {app.slots.map((sl) => <DocCard key={sl.type} sl={sl} reviewing={reviewing} act={act} busy={busy} onView={setView} />)}
+        {app.slots.map((sl) => <DocCard key={sl.type} sl={sl} reviewing={reviewing} act={act} busy={busy} onView={setView} appId={app.id} uploadable={app.status !== "cancelled"} />)}
         {app.extra_docs.map((x) => {
           const label = EXTRA_DOC_LABEL[x.type] || x.type;
           return (
@@ -469,7 +540,7 @@ function LeadPanel({ app, act, busy }) {
       <ol className={a.small} style={{ margin: "8px 0 12px", paddingLeft: 18, lineHeight: 1.7 }}>
         <li>Call and explain the admission.</li>
         <li>Fill the form in the Form details tab (Edit form).</li>
-        <li>Set the course below the panel.</li>
+        <li>Choose the course (stream and block) in Edit form.</li>
         <li>Choose the documents and unlock the documents step.</li>
         <li>Send the file link to the student.</li>
       </ol>
@@ -570,6 +641,12 @@ function PaymentPanel({ app, act, busy, isAdmin }) {
   };
   return (
     <Panel stage={app.flow === "v2" ? "Step 4 of 4" : "Step 3 of 5"} title={`Waiting for payment of ${rupee(app.price)}`}>
+      {app.flow === "v2" && (() => {
+        const r = app.form?.student_review;
+        if (r?.status === "approved") return <p className={a.note} style={{ marginBottom: 8 }}>Student approved the form on {when(r.at)}. Payment is open.</p>;
+        if (r?.status === "correction") return <p className={cx(a.note, a.noteBad)} style={{ marginBottom: 8 }}><b>Correction asked by the student:</b> {r.note}<br /><span className={a.tiny}>Fix it in Edit form. The student then approves again.</span></p>;
+        return <p className={cx(a.note, a.noteWarn)} style={{ marginBottom: 8 }}>Waiting for the student to check and approve the form. Payment opens after the approval.</p>;
+      })()}
       <p className={cx(a.small, a.muted)}>The student sees the payment button on their file. The file moves on automatically when the payment is captured{app.flow === "v2" ? `, and ${app.course_label} unlocks for the student` : ""}.</p>
       {app.flow === "v2" && <ShareLink app={app} purpose="pay" />}
       <StepBack app={app} act={act} busy={busy} summary="Reopen for corrections" placeholder="Reason" button="Send back" msg="Sent back to the student" />
@@ -716,8 +793,52 @@ function CancelFile({ app, act, busy }) {
   );
 }
 
+/** TOC: original failed marksheet at the study centre within 7 days of payment, else a late fine. */
+function TocPanel({ app, act, busy }) {
+  const t = app.toc_original;
+  const fine = t.fine;
+  const finePay = app.payments.find((p) => p.purpose === "toc_fine" && p.status === "paid");
+  let state;
+  if (t.received_at) state = <Pill tone="ok">Received {dateOnly(t.received_at)}</Pill>;
+  else if (!t.due) state = <Pill>Due {t.days} days after payment</Pill>;
+  else if (t.late) state = <Pill tone="bad">Late, {rupee(t.fine_amount)} fine</Pill>;
+  else state = <Pill tone="warn">Due by {dateOnly(t.due)}</Pill>;
+  return (
+    <div className={d.panel}>
+      <h4>Original marksheet (TOC)</h4>
+      <div style={{ margin: "8px 0" }}>{state}</div>
+      <dl className={a.kv}>
+        <dt>Last date</dt><dd>{t.due ? dateOnly(t.due) : "After payment"}</dd>
+        {t.received_at && <><dt>Received</dt><dd>{when(t.received_at)}{t.received_by ? ` by ${t.received_by}` : ""}</dd></>}
+        {fine && <><dt>Fine</dt><dd>{rupee(fine.amount)}, {fine.paid_at ? `paid ${when(fine.paid_at)}${finePay?.payment_id ? ` (${finePay.payment_id})` : ""}` : "link sent, not paid yet"}</dd></>}
+      </dl>
+      <div className={a.row} style={{ marginTop: 10, flexWrap: "wrap" }}>
+        {!t.received_at ? (
+          <button type="button" className={cx(a.btn, a.sm)} disabled={busy}
+            onClick={() => act(`/staff/applications/${app.id}/toc-original`, { received: true }, "Marked as received")}>Original received</button>
+        ) : (
+          <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={busy}
+            onClick={() => window.confirm("Mark the original as not received?") && act(`/staff/applications/${app.id}/toc-original`, { received: false }, "Marked as not received")}>Undo received</button>
+        )}
+        {t.due && !fine && (t.late || !t.received_at) && (
+          <button type="button" className={cx(a.btn, a.sm, t.late ? "" : a.ghost)} disabled={busy}
+            onClick={() => window.confirm(`Create a payment link of ${rupee(t.fine_amount)} (TOC late fine)? The student sees it on their file.`)
+              && act(`/staff/applications/${app.id}/toc-fine`, {}, "Fine payment link created")}>
+            Generate fine payment link ({rupee(t.fine_amount)})
+          </button>
+        )}
+        {fine && !fine.paid_at && (
+          <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={busy}
+            onClick={() => window.confirm("Withdraw the fine?") && act(`/staff/applications/${app.id}/toc-fine`, { cancel: true }, "Fine withdrawn")}>Withdraw the fine</button>
+        )}
+      </div>
+      {fine && !fine.paid_at && <ShareLink app={app} purpose="fine" />}
+    </div>
+  );
+}
+
 function SummaryPanel({ app }) {
-  const pay = app.payments.find((p) => p.status === "paid");
+  const pay = app.payments.find((p) => p.status === "paid" && p.purpose !== "toc_fine");
   return (
     <div className={d.panel}>
       <h4>File summary</h4>

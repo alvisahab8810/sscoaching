@@ -20,7 +20,7 @@ export default function StartAdmission() {
   const [busy, setBusy] = useState(false);
   const [errs, setErrs] = useState({});
   const [block, setBlock] = useState("1");
-  const [f, setF] = useState({ full_name: "", father_name: "", mother_name: "", email: "" });
+  const [f, setF] = useState({ full_name: "", father_name: "", mother_name: "", email: "", dob: "", address: {} });
   const [track, setTrack] = useState("");
 
   useEffect(() => {
@@ -44,6 +44,7 @@ export default function StartAdmission() {
         setF({
           full_name: pre.full_name || me.name || "", father_name: pre.father_name || "",
           mother_name: pre.mother_name || "", email: pre.email || "",
+          dob: pre.dob || "", address: { ...(pre.address || {}) },
         });
         setReady(true);
       } catch (e) {
@@ -55,6 +56,12 @@ export default function StartAdmission() {
   }, [me, cls]);
 
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErrs({ ...errs, [k]: "" }); };
+  const setAd = (k) => (e) => { setF({ ...f, address: { ...f.address, [k]: e.target.value } }); setErrs({ ...errs, [`address.${k}`]: "" }); };
+  const ad = (k, label, props = {}) => (
+    <Field label={label} err={errs[`address.${k}`]}>
+      <input className={a.input} value={f.address[k] || ""} onChange={setAd(k)} {...props} />
+    </Field>
+  );
 
   const send = async (e) => {
     e.preventDefault();
@@ -62,7 +69,12 @@ export default function StartAdmission() {
     if (f.full_name.trim().length < 2) local.full_name = "Enter your name";
     if (f.father_name.trim().length < 2) local.father_name = "Enter father's name";
     if (f.mother_name.trim().length < 2) local.mother_name = "Enter mother's name";
-    if (klass === "12" && !track) local.track = "Choose Science or Commerce";
+    if (!f.dob) local.dob = "Enter your date of birth";
+    for (const [k, m] of [["line1", "Enter house / street"], ["city", "Enter village / town / city"], ["district", "Enter district"], ["state", "Enter state"]]) {
+      if (!String(f.address[k] || "").trim()) local[`address.${k}`] = m;
+    }
+    if (!/^[1-9]\d{5}$/.test(f.address.pincode || "")) local["address.pincode"] = "Enter the 6-digit pincode";
+    // if (klass === "12" && !track) local.track = "Choose Science or Commerce";
     if (Object.keys(local).length) { setErrs(local); return toast.error("Please fill the highlighted fields"); }
     setBusy(true);
     try {
@@ -96,6 +108,7 @@ export default function StartAdmission() {
             Our team will call you on {me?.mobile}, fill the rest of your form with you and tell you which documents to upload.
           </p>
 
+          {/* Stream is not asked at signup; the team sets it on the file.
           {klass === "12" && (
             <Field label="Your stream" err={errs.track}>
               <div className={a.row}>
@@ -108,7 +121,7 @@ export default function StartAdmission() {
                 ))}
               </div>
             </Field>
-          )}
+          )} */}
           <Field label={klass === "12" ? "Full name (as on your 10th marksheet)" : "Full name (as on Aadhaar)"} err={errs.full_name}>
             <input className={a.input} autoComplete="name" value={f.full_name} onChange={set("full_name")} />
           </Field>
@@ -118,6 +131,19 @@ export default function StartAdmission() {
           <Field label="Mother's name" err={errs.mother_name}>
             <input className={a.input} value={f.mother_name} onChange={set("mother_name")} />
           </Field>
+          <Field label="Date of birth" err={errs.dob}>
+            <input className={a.input} type="date" max={new Date().toISOString().slice(0, 10)} value={f.dob} onChange={set("dob")} />
+          </Field>
+          <h4 style={{ margin: "14px 0 6px" }}>Your permanent address</h4>
+          {ad("line1", "House no. / street / area", { autoComplete: "street-address" })}
+          <div className={a.grid2}>
+            {ad("city", "Village / town / city")}
+            {ad("district", "District")}
+          </div>
+          <div className={a.grid2}>
+            {ad("state", "State")}
+            {ad("pincode", "Pincode", { inputMode: "numeric", maxLength: 6, autoComplete: "postal-code" })}
+          </div>
           <Field label="Mobile number" help="Your login number">
             <input className={a.input} value={me?.mobile || ""} readOnly />
           </Field>

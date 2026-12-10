@@ -284,8 +284,16 @@ export default function Sidebar() {
 
         {canSee("online-admissions") && (
           <li style={styles.navItem}>
-            <Link href="/dashboard/admin/online-admissions" style={styles.navLink(pathname?.startsWith("/dashboard/admin/online-admissions"))}>
+            <Link href="/dashboard/admin/online-admissions" style={styles.navLink(pathname?.startsWith("/dashboard/admin/online-admissions") && !pathname?.startsWith("/dashboard/admin/online-admissions/settings"))}>
               <MdSchool style={{ marginRight: "8px" }} size={18} /> Online Admissions
+            </Link>
+          </li>
+        )}
+
+        {isSuperAdmin && (
+          <li style={styles.navItem}>
+            <Link href="/dashboard/admin/online-admissions/settings" style={styles.navLink(pathname?.startsWith("/dashboard/admin/online-admissions/settings"))}>
+              <MdSchool style={{ marginRight: "8px" }} size={18} /> Admission Pricing
             </Link>
           </li>
         )}

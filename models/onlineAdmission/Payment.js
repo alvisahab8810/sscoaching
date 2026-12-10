@@ -4,6 +4,8 @@ const PaymentSchema = new mongoose.Schema(
   {
     application: { type: mongoose.Schema.Types.ObjectId, ref: "OnlineAdmissionApplication", required: true, index: true },
     amount: { type: Number, required: true },
+    // package = the admission package; toc_fine = late fine for the TOC original marksheet
+    purpose: { type: String, enum: ["package", "toc_fine"], default: "package" },
     status: { type: String, enum: ["created", "paid", "failed"], default: "created" },
     gateway: { type: String, enum: ["razorpay", "offline", "apple"], required: true },
     order_id: { type: String, required: true, unique: true },

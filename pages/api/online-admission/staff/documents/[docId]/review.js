@@ -4,6 +4,7 @@ import Application from "@/models/onlineAdmission/Application";
 import { appSlots } from "@/lib/onlineAdmission/config";
 import { route, fail, requireStaff, claim, addEvent, staffActor, staffView } from "@/lib/onlineAdmission/server";
 import { mailStudent } from "@/lib/onlineAdmission/mail";
+import { canSeeFile } from "@/lib/onlineAdmission/assign";
 
 export default route({
   async POST(req) {
@@ -12,6 +13,7 @@ export default route({
     const d = /^[a-f\d]{24}$/i.test(id) ? await Document.findById(id) : null;
     if (!d) throw fail(404, "Document not found");
     const app = await Application.findById(d.application);
+    if (!app || !(await canSeeFile(staff, app))) throw fail(404, "Document not found");
     if (!["submitted", "verified", "changes_requested", "docs_requested"].includes(app.status)) {
       throw fail(409, "Documents can be reviewed while the application is under verification");
     }

@@ -4,6 +4,7 @@ import Document from "@/models/onlineAdmission/Document";
 import Application from "@/models/onlineAdmission/Application";
 import { requireAdminApi } from "@/lib/requireAdminApi";
 import { route, fail, getApplicant, filePath } from "@/lib/onlineAdmission/server";
+import { canSeeFile } from "@/lib/onlineAdmission/assign";
 
 export default route({
   async GET(req, res) {
@@ -11,7 +12,13 @@ export default route({
     const doc = /^[a-f\d]{24}$/i.test(id) ? await Document.findById(id).lean() : null;
     if (!doc) throw fail(404, "File not found");
 
-    let allowed = !!requireAdminApi(req, "online-admissions");
+    const s = requireAdminApi(req, "online-admissions");
+    let allowed = false;
+    if (s) {
+      // Rotation members only see documents of their own files
+      const owner = await Application.findById(doc.application).select("consultant").lean();
+      allowed = await canSeeFile({ id: String(s.id), isAdmin: s.role === "super" }, owner);
+    }
     if (!allowed) {
       const applicant = await getApplicant(req);
       const app = applicant && (await Application.findById(doc.application).select("applicant").lean());

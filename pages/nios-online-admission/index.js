@@ -81,6 +81,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   );
                 })}
               </div>
+              {/* Stream is not asked at signup; the team sets it on the file.
               {chosen === "12" && (
                 <div className={s.tracks} role="group" aria-label="Choose your stream">
                   <span className={s.tracksLbl}>Your stream</span>
@@ -90,11 +91,10 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                     </button>
                   ))}
                 </div>
-              )}
+              )} */}
               <p className={s.feesLine}><FiInfo size={18} /> Price includes admission fee and examination fee</p>
               {live ? (
-                <Link href={startHref} className={`${s.btn} ${s.lime}`}
-                  onClick={(e) => { if (chosen === "12" && !track) { e.preventDefault(); toast.error("Choose Science or Commerce first"); } }}>
+                <Link href={startHref} className={`${s.btn} ${s.lime}`}>
                   Apply for {pkg.label}
                 </Link>
               ) : (

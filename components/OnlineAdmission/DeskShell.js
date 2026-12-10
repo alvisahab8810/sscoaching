@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { FiGrid, FiFileText, FiMapPin, FiPhone, FiSettings } from "react-icons/fi";
+import { FiGrid, FiFileText, FiMapPin, FiPhone, FiSettings, FiUsers } from "react-icons/fi";
 import AdminOffcanvas from "@/components/dashboard/AdminOffcanvas";
 import Sidebar from "@/components/dashboard/Sidebar";
 import Topbar from "@/components/dashboard/Topbar";
@@ -16,9 +16,12 @@ export const DESK = "/dashboard/admin/online-admissions";
 const SECTIONS = [
   { key: "overview", href: DESK, label: "Overview", icon: FiGrid },
   { key: "applications", href: `${DESK}/applications`, label: "Applications", icon: FiFileText },
-  { key: "centres", href: `${DESK}/centres`, label: "Centre finder", icon: FiMapPin },
-  { key: "leads", href: `${DESK}/leads`, label: "Interested students", icon: FiPhone },
-  { key: "settings", href: `${DESK}/settings`, label: "Settings", icon: FiSettings, adminOnly: true },
+  { key: "team", href: `${DESK}/team`, label: "Team", icon: FiUsers, adminOnly: true },
+  // Centre finder is now inside Edit form; Interested students and Settings are hidden from the tabs
+  // (Settings / pricing opens from the dashboard sidebar).
+  // { key: "centres", href: `${DESK}/centres`, label: "Centre finder", icon: FiMapPin },
+  // { key: "leads", href: `${DESK}/leads`, label: "Interested students", icon: FiPhone },
+  // { key: "settings", href: `${DESK}/settings`, label: "Settings", icon: FiSettings, adminOnly: true },
 ];
 
 /** Desk-wide numbers (queue counts, is_admin). `error` carries the API status for access problems. */
@@ -51,15 +54,17 @@ export default function DeskShell({ active, title, sub, actions, isAdmin, error,
                 <h1>{title}</h1>
                 {sub && <p>{sub}</p>}
               </div>
-              {actions}
+              <div className={d.headRight}>
+                <nav className={d.nav} aria-label="Online admissions sections">
+                  {SECTIONS.filter((s) => !s.adminOnly || isAdmin).map(({ key, href, label, icon: Icon }) => (
+                    <Link key={key} href={href} className={key === active ? d.on : ""} aria-current={key === active ? "page" : undefined}>
+                      <Icon size={14} /> {label}
+                    </Link>
+                  ))}
+                </nav>
+                {actions}
+              </div>
             </div>
-            <nav className={d.nav} aria-label="Online admissions sections">
-              {SECTIONS.filter((s) => !s.adminOnly || isAdmin).map(({ key, href, label, icon: Icon }) => (
-                <Link key={key} href={href} className={key === active ? d.on : ""} aria-current={key === active ? "page" : undefined}>
-                  <Icon size={15} /> {label}
-                </Link>
-              ))}
-            </nav>
             {error ? <DeskError error={error} /> : children}
           </div>
         </div>

@@ -1,8 +1,9 @@
 // All admission files as CSV (opens in Excel thanks to the UTF-8 BOM).
 import Application from "@/models/onlineAdmission/Application";
 import { route, requireStaff } from "@/lib/onlineAdmission/server";
+import { staffScope } from "@/lib/onlineAdmission/assign";
 
-const COLS = ["ref_no", "class", "stream", "block", "status", "name", "mobile", "pincode", "district", "state", "centre", "nios_ref", "enrollment_no", "price"];
+const COLS = ["ref_no", "class", "stream", "block", "status", "name", "mobile", "pincode", "district", "state", "centre", "nios_ref", "enrollment_no", "price", "consultant"];
 // A leading = + - @ would make Excel run the cell as a formula.
 const cell = (v) => {
   let s = String(v ?? "");
@@ -12,15 +13,15 @@ const cell = (v) => {
 
 export default route({
   async GET(req, res) {
-    requireStaff(req);
-    const apps = await Application.find({}).sort({ seq: 1 }).populate("applicant", "mobile").lean();
+    const staff = requireStaff(req);
+    const apps = await Application.find(await staffScope(staff)).sort({ seq: 1 }).populate("applicant", "mobile").lean();
     const rows = apps.map((a) => {
       const ad = a.form?.address || {};
       return {
         ref_no: a.ref_no, class: a.class, stream: a.stream, block: a.block || "", status: a.status,
         name: a.form?.full_name || "", mobile: a.applicant?.mobile || "", pincode: ad.pincode || "",
         district: ad.district || "", state: ad.state || "", centre: a.centre_code || "", nios_ref: a.nios_ref || "",
-        enrollment_no: a.enrollment_no || "", price: a.price,
+        enrollment_no: a.enrollment_no || "", price: a.price, consultant: a.consultant?.name || "",
       };
     });
     const csv = "﻿" + [COLS.join(","), ...rows.map((r) => COLS.map((c) => cell(r[c])).join(","))].join("\r\n");

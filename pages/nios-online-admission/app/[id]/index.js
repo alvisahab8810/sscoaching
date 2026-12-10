@@ -4,7 +4,8 @@ import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { FiAlertCircle, FiCheck, FiClock, FiLock, FiPhone, FiUpload } from "react-icons/fi";
 import StudentShell, { useStudent, toLogin } from "@/components/OnlineAdmission/StudentShell";
-import { api, rupee, when, loadScript } from "@/components/OnlineAdmission/client";
+import { api, rupee, when, dateOnly, loadScript } from "@/components/OnlineAdmission/client";
+import { SUBJECTS } from "@/lib/onlineAdmission/config";
 import { CopyBtn, Pill, Spinner, cx } from "@/components/OnlineAdmission/ui";
 import a from "@/components/OnlineAdmission/App.module.css";
 
@@ -192,7 +193,7 @@ function Overview({ app, reload }) {
             <div>
               {app.slots.map((sl) => (
                 <div key={sl.type} className={a.row} style={{ padding: "8px 0", borderTop: "1px solid var(--line)" }}>
-                  <div className={`${a.grow} ${a.small}`}>{sl.label}</div>
+                  <div className={`${a.grow} ${a.small}`}>{sl.label}{sl.doc?.url && <> <a href={sl.doc.url} target="_blank" rel="noreferrer" className={a.tiny} style={{ marginLeft: 4, textDecoration: "underline" }}>View</a></>}</div>
                   {sl.doc ? (
                     <Pill tone={sl.doc.status === "approved" ? "ok" : sl.doc.status === "rejected" ? "bad" : ""}>
                       {sl.doc.status === "pending" ? "Uploaded" : sl.doc.status === "approved" ? "Verified" : "Rejected"}
@@ -329,7 +330,9 @@ function StepFlow({ app, reload }) {
             </div>
           )}
 
+          {s === "verified" && <FormReview app={app} reload={reload} />}
           {s !== "lead" && <PayCard app={app} reload={reload} />}
+          {app.toc_original && s !== "cancelled" && <TocCard app={app} reload={reload} />}
 
           <section className={a.card}>
             <h3>Your admission steps</h3>
@@ -356,12 +359,12 @@ function StepFlow({ app, reload }) {
               <div>
                 {app.slots.map((sl) => (
                   <div key={sl.type} className={a.row} style={{ padding: "8px 0", borderTop: "1px solid var(--line)" }}>
-                    <div className={`${a.grow} ${a.small}`}>{sl.label}</div>
+                    <div className={`${a.grow} ${a.small}`}>{sl.label}{sl.doc?.url && <> <a href={sl.doc.url} target="_blank" rel="noreferrer" className={a.tiny} style={{ marginLeft: 4, textDecoration: "underline" }}>View</a></>}</div>
                     {sl.doc ? (
                       <Pill tone={sl.doc.status === "approved" ? "ok" : sl.doc.status === "rejected" ? "bad" : ""}>
                         {sl.doc.status === "pending" ? "Uploaded" : sl.doc.status === "approved" ? "Verified" : "Rejected"}
                       </Pill>
-                    ) : <Pill tone="warn">Missing</Pill>}
+                    ) : sl.original ? <Pill>Original at centre</Pill> : <Pill tone="warn">Missing</Pill>}
                   </div>
                 ))}
               </div>
@@ -385,8 +388,8 @@ function StepFlow({ app, reload }) {
 /** Step 2: upload every document the team asked for, then send them for verification. */
 function DocsStep({ app, reload }) {
   const [busy, setBusy] = useState(false);
-  const ready = app.slots.every((x) => x.doc && x.doc.status !== "rejected");
-  const left = app.slots.filter((x) => !x.doc || x.doc.status === "rejected").length;
+  const ready = app.slots.every((x) => x.original || (x.doc && x.doc.status !== "rejected"));
+  const left = app.slots.filter((x) => !x.original && (!x.doc || x.doc.status === "rejected")).length;
 
   const submit = async () => {
     setBusy(true);
@@ -427,6 +430,17 @@ function DocRow({ id, slot, reload }) {
   const [busy, setBusy] = useState(false);
   const doc = slot.doc;
 
+  const choose = async (choice) => {
+    setBusy(true);
+    try {
+      await api("POST", `/my/applications/${id}/toc-choice`, { choice });
+      await reload();
+    } catch (err) {
+      toast.error(err.message);
+    }
+    setBusy(false);
+  };
+
   const upload = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -453,9 +467,24 @@ function DocRow({ id, slot, reload }) {
         <b className={a.small}>{slot.label}</b>
         {slot.hint && <div className={cx(a.tiny, a.muted)}>{slot.hint}</div>}
         {doc?.status === "rejected" && <div className={a.small} style={{ color: "var(--bad)" }}>{doc.remark || "Upload a clearer copy"}</div>}
+        {slot.toc_choice && doc?.status !== "approved" && (
+          <div style={{ marginTop: 8 }}>
+            <label className={a.small} style={{ display: "flex", gap: 8, alignItems: "flex-start", cursor: "pointer", marginBottom: 6 }}>
+              <input type="radio" name={`toc-${slot.type}`} checked={!slot.original} disabled={busy} onChange={() => choose("scanned")} />
+              <span>I will upload a scanned or DigiLocker copy now</span>
+            </label>
+            <label className={a.small} style={{ display: "flex", gap: 8, alignItems: "flex-start", cursor: "pointer" }}>
+              <input type="radio" name={`toc-${slot.type}`} checked={!!slot.original} disabled={busy} onChange={() => choose("original")} />
+              <span>I will give the original marksheet at the study centre within 7 days of the payment
+                <span className={cx(a.tiny, a.muted)} style={{ display: "block" }}>If it does not reach the centre in 7 days, a late fine of Rs 1070 is charged.</span></span>
+            </label>
+          </div>
+        )}
       </div>
       {doc && doc.status !== "rejected" && <Pill tone={doc.status === "approved" ? "ok" : ""}>{doc.status === "approved" ? "Verified" : "Uploaded"}</Pill>}
-      {doc?.status !== "approved" && (
+      {slot.original && !doc && <Pill>Original at centre</Pill>}
+      {doc?.url && <a href={doc.url} target="_blank" rel="noreferrer" className={cx(a.btn, a.sm, a.ghost)}>View</a>}
+      {doc?.status !== "approved" && !slot.original && (
         <button type="button" className={cx(a.btn, a.sm, doc && doc.status !== "rejected" && a.ghost)} disabled={busy} onClick={() => ref.current?.click()}>
           <FiUpload size={15} /> {busy ? "Uploading…" : doc ? (doc.status === "rejected" ? "Upload again" : "Change") : "Upload"}
         </button>
@@ -550,6 +579,17 @@ function PayCard({ app, reload }) {
       </div>
     );
   }
+  if (s === "verified" && app.flow === "v2" && app.form?.student_review?.status !== "approved") {
+    return (
+      <div className={a.paycard}>
+        <div className={a.pic}><FiLock size={22} /></div>
+        <div>
+          <b>Payment {rupee(app.price)}</b>
+          <div className={`${a.small} ${a.muted}`}>The payment opens after you check and approve your admission form above.</div>
+        </div>
+      </div>
+    );
+  }
   if (s === "verified") {
     return (
       <div className={cx(a.paycard, a.payOpen)}>
@@ -576,6 +616,131 @@ function PayCard({ app, reload }) {
         </div>
       </div>
     </div>
+  );
+}
+
+const fullAddress = (x) => (x ? [x.line1, x.city, x.post_office && "PO " + x.post_office, x.district, x.state, x.pincode].filter(Boolean).join(", ") : "");
+
+/** After verification the student checks the form the team filled: approve it, or ask for a correction. */
+function FormReview({ app, reload }) {
+  const f = app.form || {};
+  const r = f.student_review || null;
+  const [busy, setBusy] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const [note, setNote] = useState("");
+  const tocCodes = (f.toc_subjects || []).map((t) => +t.code).filter(Boolean);
+  const subjects = (app.subjects || []).map((c) => {
+    const n = (SUBJECTS[app.class] || []).find((x) => x.code === +c)?.name;
+    return n && (tocCodes.includes(+c) ? `${n} (passed, TOC)` : n);
+  }).filter(Boolean);
+  const send = async (body) => {
+    setBusy(true);
+    try {
+      await api("POST", `/my/applications/${app.id}/review`, body);
+      toast.success(body.approve ? "Form approved. You can pay now" : "Sent to our team");
+      setAsking(false);
+      setNote("");
+      reload();
+    } catch (e) {
+      toast.error(e.message);
+    }
+    setBusy(false);
+  };
+  const rows = [
+    ["Name", f.full_name], ["Father", f.father_name], ["Mother", f.mother_name], ["Date of birth", dateOnly(f.dob)],
+    ["Gender", f.gender], ["Aadhaar", f.aadhaar_masked], ["Email", f.email], ["Medium", f.medium],
+    ["Permanent address", fullAddress(f.address)],
+    ["Correspondence address", f.corr_same ? "Same as the permanent address" : fullAddress(f.corr_address)],
+    ["Course", app.course_label], ["Stream", app.stream_info?.label], ["Subjects", subjects.join(", ")],
+  ];
+  return (
+    <section className={a.card} style={r?.status === "approved" ? { borderColor: "#b7dfc4" } : undefined}>
+      <h3>Check your admission form</h3>
+      <p className={cx(a.small, a.muted)}>Our team filled this form with you. Check every detail before you pay.</p>
+      <dl className={a.kv} style={{ marginTop: 10 }}>
+        {rows.flatMap(([k, v]) => [<dt key={k + "k"}>{k}</dt>, <dd key={k + "v"}>{v || "-"}</dd>])}
+      </dl>
+      {r?.status === "approved" && <p className={cx(a.note)} style={{ marginTop: 10 }}>You approved this form on {when(r.at)}.</p>}
+      {r?.status === "correction" && (
+        <p className={cx(a.note, a.noteWarn)} style={{ marginTop: 10 }}>You asked for a correction: {r.note}. Our team will update the form and call you.</p>
+      )}
+      {r?.status !== "approved" && (asking ? (
+        <div style={{ marginTop: 10 }}>
+          <textarea className={a.input} style={{ minHeight: 70 }} placeholder="What should be corrected?" value={note} onChange={(e) => setNote(e.target.value)} />
+          <div className={a.row} style={{ marginTop: 8 }}>
+            <button type="button" className={cx(a.btn, a.sm)} disabled={busy || !note.trim()} onClick={() => send({ note: note.trim() })}>Send to the team</button>
+            <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={busy} onClick={() => setAsking(false)}>Back</button>
+          </div>
+        </div>
+      ) : (
+        <div className={a.row} style={{ marginTop: 10 }}>
+          <button type="button" className={cx(a.btn, a.sm)} disabled={busy} onClick={() => send({ approve: true })}>
+            <FiCheck size={14} /> The details are correct, approve
+          </button>
+          <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={busy} onClick={() => setAsking(true)}>Ask for a correction</button>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+/** TOC: the original failed marksheet must reach the study centre in time, else a late fine. */
+function TocCard({ app, reload }) {
+  const t = app.toc_original;
+  const fine = t.fine;
+  const [busy, setBusy] = useState(false);
+  const payFine = async () => {
+    setBusy(true);
+    try {
+      const o = await api("POST", `/my/applications/${app.id}/fine-pay`, {});
+      await loadScript("https://checkout.razorpay.com/v1/checkout.js");
+      const rz = new window.Razorpay({
+        key: o.key_id, order_id: o.order_id, amount: o.amount, currency: o.currency,
+        name: o.name, description: o.description, prefill: o.prefill,
+        theme: { color: "#4441E5" },
+        method: { emi: false, cardless_emi: false, paylater: false },
+        handler: async (resp) => {
+          try {
+            await api("POST", `/my/applications/${app.id}/pay-verify`, resp);
+            toast.success("Fine paid");
+          } catch (e) {
+            toast.error(e.message);
+          }
+          setBusy(false);
+          reload();
+        },
+        modal: { ondismiss: () => setBusy(false) },
+      });
+      rz.on?.("payment.failed", (r) => toast.error(r?.error?.description || "Payment failed. Try again."));
+      rz.open();
+    } catch (e) {
+      toast.error(e.message);
+      setBusy(false);
+      if (e.status === 409) reload();
+    }
+  };
+
+  let body;
+  if (fine?.paid_at) body = <p className={cx(a.small, a.muted)}>Late fine of {rupee(fine.amount)} paid on {when(fine.paid_at)}.</p>;
+  else if (fine) {
+    body = (
+      <>
+        <p className={cx(a.note, a.noteBad)}>The original marksheet did not reach the study centre in time. Please pay the late fine of {rupee(fine.amount)}.</p>
+        <button type="button" className={cx(a.btn, a.sm)} style={{ marginTop: 8 }} disabled={busy} onClick={payFine}>
+          {busy ? "Opening payment…" : `Pay fine ${rupee(fine.amount)}`}
+        </button>
+      </>
+    );
+  } else if (t.received_at) body = <p className={cx(a.small, a.muted)}>Received at the study centre on {dateOnly(t.received_at)}. Nothing more to do.</p>;
+  else if (!t.due) body = <p className={cx(a.small, a.muted)}>Give your original failed marksheet at the study centre within {t.days} days of the payment. After that a late fine of {rupee(t.fine_amount)} applies.</p>;
+  else if (t.late) body = <p className={cx(a.note, a.noteBad)}>The last date ({dateOnly(t.due)}) has passed. A late fine of {rupee(t.fine_amount)} applies. Call 098390 65533.</p>;
+  else body = <p className={cx(a.note, a.noteWarn)}>Give your original failed marksheet at the study centre by <b>{dateOnly(t.due)}</b>. After that a late fine of {rupee(t.fine_amount)} applies.</p>;
+
+  return (
+    <section className={a.card}>
+      <h3>Original marksheet (TOC)</h3>
+      {body}
+    </section>
   );
 }
 

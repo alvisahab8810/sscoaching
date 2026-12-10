@@ -8,7 +8,7 @@ export default route({
   async GET(req, res) {
     requireStaff(req);
     const app = await staffApplication(req);
-    const pay = await Payment.findOne({ application: app._id, status: "paid" }).sort({ paid_at: -1 }).lean();
+    const pay = await Payment.findOne({ application: app._id, status: "paid", purpose: { $ne: "toc_fine" } }).sort({ paid_at: -1 }).lean();
     if (!pay) throw fail(404, "No payment on this file");
     const student = await Applicant.findById(app.applicant).select("mobile").lean();
     const pdf = await buildReceipt(plain(app), pay, student?.mobile);
