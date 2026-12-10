@@ -54,7 +54,7 @@ export default function NiosOnlineAdmissionLogin() {
         if (!/^[6-9]\d{9}$/.test(mobile)) throw new Error("Enter a valid 10-digit mobile number");
         await sendOtp();
       } else {
-        if (!/^\d{4,6}$/.test(otp)) throw new Error("Enter the 6-digit OTP");
+        if (!/^\d{4,6}$/.test(otp)) throw new Error("Enter the OTP sent by SMS");
         await api("POST", "/auth/verify-otp", { mobile, otp, name });
         router.replace(next);
         return;
@@ -145,7 +145,7 @@ export default function NiosOnlineAdmissionLogin() {
                       inputMode="numeric"
                       maxLength={6}
                       autoComplete="one-time-code"
-                      placeholder="6-digit OTP"
+                      placeholder={devOtp ? `${devOtp.length}-digit OTP` : "4-digit OTP"}
                       value={otp}
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                     />

@@ -478,14 +478,28 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
         <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>{stream === "2" ? "Up to 4 subjects." : reserveToc ? `Up to ${lowerMax} here, the TOC subjects above make the rest. 1 or 2 languages in all.` : "5 to 7 subjects, with 1 or 2 languages."} Untick one to choose another.</div>
         {lowerCount > lowerMax && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{lowerCount - lowerMax} too many. Untick {lowerCount - lowerMax === 1 ? "one" : "some"} so only {lowerMax} stay here.</div>}
         {err.subjects && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{err.subjects}</div>}
-        <div className={a.grid2}>
-          {list.map((s) => (
-            <label key={s.code} className={d.check}>
-              <input type="checkbox" checked={subjects.includes(s.code)} disabled={tocCodes.includes(s.code) || blocked(s)} onChange={() => toggleSubject(s.code)} />
-              <span>{s.code} {s.name}<small>{tocCodes.includes(s.code) ? "TOC subject (added above)" : s.group === "A" ? "Language" : "Subject"}{s.practical ? ", has practical" : ""}</small></span>
-            </label>
-          ))}
-        </div>
+        {app.class === "12" && stream !== "2" && <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>For 12th, one subject from each of Groups C to F avoids exam-date clashes.</div>}
+        {[...new Set(list.map((s) => s.group))].map((g) => {
+          const items = list.filter((s) => s.group === g);
+          const n = items.filter((s) => subjects.includes(s.code)).length;
+          const title = g === "A" ? "Languages (Group A)" : g === "B" && stream === "2" ? "Other subjects" : `Group ${g}`;
+          return (
+            <div key={g} style={{ marginTop: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0", borderBottom: "1px solid var(--line)", marginBottom: 4 }}>
+                <b style={{ fontSize: ".72rem", letterSpacing: ".05em", textTransform: "uppercase", color: "var(--deep)" }}>{title}</b>
+                {n > 0 && <span className={cx(a.tiny, a.muted)}>{n} selected</span>}
+              </div>
+              <div className={a.grid2}>
+                {items.map((s) => (
+                  <label key={s.code} className={d.check}>
+                    <input type="checkbox" checked={subjects.includes(s.code)} disabled={tocCodes.includes(s.code) || blocked(s)} onChange={() => toggleSubject(s.code)} />
+                    <span>{s.code} {s.name}<small>{tocCodes.includes(s.code) ? "TOC subject (added above)" : g === "A" ? "Language" : "Subject"}{s.practical ? ", has practical" : ""}</small></span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <div className={d.sheet}>

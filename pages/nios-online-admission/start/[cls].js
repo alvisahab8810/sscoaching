@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import StudentShell, { useStudent, toLogin } from "@/components/OnlineAdmission/StudentShell";
 import { api } from "@/components/OnlineAdmission/client";
 import { Field, Spinner, cx } from "@/components/OnlineAdmission/ui";
+import PlacePick from "@/components/OnlineAdmission/PlacePick";
 import a from "@/components/OnlineAdmission/App.module.css";
 
 // Step 1 of the admission: basic details only. The file then reaches our team,
@@ -22,6 +23,9 @@ export default function StartAdmission() {
   const [block, setBlock] = useState("1");
   const [f, setF] = useState({ full_name: "", father_name: "", mother_name: "", email: "", dob: "", address: {} });
   const [track, setTrack] = useState("");
+  // Address dropdowns: states -> districts -> places (from the pincode list)
+  const [opts, setOpts] = useState({ states: [], districts: [], places: [] });
+  const [optBusy, setOptBusy] = useState("");
 
   useEffect(() => {
     if (!me) return;
@@ -54,6 +58,45 @@ export default function StartAdmission() {
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me, cls]);
+
+  const st = f.address.state || "";
+  const dist = f.address.district || "";
+  useEffect(() => {
+    if (!ready || opts.states.length) return;
+    api("GET", "/places").then((r) => setOpts((o) => ({ ...o, states: r.states || [] }))).catch(() => {});
+  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!opts.states.includes(st)) { setOpts((o) => ({ ...o, districts: [], places: [] })); return; }
+    setOptBusy("district");
+    api("GET", `/places?state=${encodeURIComponent(st)}`)
+      .then((r) => setOpts((o) => ({ ...o, districts: r.districts || [] }))).catch(() => {}).finally(() => setOptBusy(""));
+  }, [st, opts.states]);
+  useEffect(() => {
+    if (!opts.districts.includes(dist)) { setOpts((o) => ({ ...o, places: [] })); return; }
+    setOptBusy("city");
+    api("GET", `/places?state=${encodeURIComponent(st)}&district=${encodeURIComponent(dist)}`)
+      .then((r) => setOpts((o) => ({ ...o, places: r.places || [] }))).catch(() => {}).finally(() => setOptBusy(""));
+  }, [dist, opts.districts]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Changing the state clears the district and city; changing the district clears the city
+  const setPlace = (k) => (v) => {
+    const next = { ...f.address, [k]: v };
+    if (k === "state" && v !== f.address.state) { next.district = ""; next.city = ""; }
+    if (k === "district" && v !== f.address.district) next.city = "";
+    setF({ ...f, address: next });
+    setErrs({ ...errs, [`address.${k}`]: "" });
+  };
+  // A full pincode fills an empty state / district
+  const setPin = (e) => {
+    const pin = e.target.value.replace(/D/g, "").slice(0, 6);
+    setF((x) => ({ ...x, address: { ...x.address, pincode: pin } }));
+    setErrs({ ...errs, "address.pincode": "" });
+    if (pin.length === 6 && !f.address.state) {
+      api("GET", `/pincode/${pin}`).then((r) => {
+        if (r.state) setF((x) => (x.address.state ? x : { ...x, address: { ...x.address, state: r.state, district: r.district || "" } }));
+      }).catch(() => {});
+    }
+  };
 
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); setErrs({ ...errs, [k]: "" }); };
   const setAd = (k) => (e) => { setF({ ...f, address: { ...f.address, [k]: e.target.value } }); setErrs({ ...errs, [`address.${k}`]: "" }); };
@@ -137,12 +180,22 @@ export default function StartAdmission() {
           <h4 style={{ margin: "14px 0 6px" }}>Your permanent address</h4>
           {ad("line1", "House no. / street / area", { autoComplete: "street-address" })}
           <div className={a.grid2}>
-            {ad("city", "Village / town / city")}
-            {ad("district", "District")}
+            <Field label="State" err={errs["address.state"]}>
+              <PlacePick value={st} options={opts.states} onChange={setPlace("state")} placeholder="Choose or type state" loading={!opts.states.length} />
+            </Field>
+            <Field label="District" err={errs["address.district"]}>
+              <PlacePick value={dist} options={opts.districts} onChange={setPlace("district")}
+                placeholder={st ? "Choose or type district" : "Choose the state first"} loading={optBusy === "district"} />
+            </Field>
           </div>
           <div className={a.grid2}>
-            {ad("state", "State")}
-            {ad("pincode", "Pincode", { inputMode: "numeric", maxLength: 6, autoComplete: "postal-code" })}
+            <Field label="Village / town / city" err={errs["address.city"]}>
+              <PlacePick value={f.address.city || ""} options={opts.places} onChange={setPlace("city")}
+                placeholder={dist ? "Choose or type your place" : "Type your village / town"} loading={optBusy === "city"} />
+            </Field>
+            <Field label="Pincode" err={errs["address.pincode"]}>
+              <input className={a.input} value={f.address.pincode || ""} onChange={setPin} inputMode="numeric" maxLength={6} autoComplete="postal-code" />
+            </Field>
           </div>
           <Field label="Mobile number" help="Your login number">
             <input className={a.input} value={me?.mobile || ""} readOnly />
