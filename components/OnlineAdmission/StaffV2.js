@@ -286,7 +286,9 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
   const toc = stream === "2" || f.toc_wanted;
   const list = SUBJECTS[app.class] || [];
   // NIOS limits: Stream 1 = at most 7 subjects with at most 2 languages; Stream 2 = at most 4.
-  const maxSubjects = stream === "2" ? 4 : 7;
+  // const maxSubjects = stream === "2" ? 4 : 7;
+  // Stream 1 or Stream 2: 7 subjects in all, TOC included
+  const maxSubjects = 7;
   const maxLangs = stream === "2" ? Infinity : 2;
   const langCount = subjects.filter((c) => list.find((x) => x.code === c)?.group === "A").length;
   const toggleSubject = (code) => setSubjects((s) => (s.includes(code) ? s.filter((c) => c !== code) : [...s, code]));
@@ -295,10 +297,13 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
   // are kept free for them, so the list below allows only maxSubjects - maxToc (7 - 2 = 5).
   const maxToc = STREAMS[stream === "2" ? "2" : `1-${block || "1"}`]?.maxToc || 2;
   const tocCodes = toc ? f.toc_subjects.map((t) => t.code).filter(Boolean) : [];
-  const reserveToc = stream !== "2" && f.toc_wanted;
+  // const reserveToc = stream !== "2" && f.toc_wanted;
+  const reserveToc = stream === "2" || f.toc_wanted;
   // const lowerMax = reserveToc ? maxSubjects - maxToc : maxSubjects;
   // Places kept for TOC = TOC subjects already chosen above (1 TOC -> 6 below), or maxToc while none is chosen yet
-  const tocSlots = tocCodes.length || maxToc;
+  // const tocSlots = tocCodes.length || maxToc;
+  // Stream 2 keeps no places before a TOC subject is chosen (its maxToc is 4)
+  const tocSlots = tocCodes.length || (stream === "2" ? 0 : maxToc);
   const lowerMax = reserveToc ? maxSubjects - tocSlots : maxSubjects;
   const lowerCount = reserveToc ? subjects.filter((c) => !tocCodes.includes(c)).length : subjects.length;
   // NIOS needs at least 1 language: with none chosen (TOC included), the last free place is kept for one
@@ -308,6 +313,17 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
   // Why an unticked subject can't be picked (shown under its name)
   const tocLangs = tocCodes.filter((c) => list.find((x) => x.code === c)?.group === "A").length;
   const blockedWhy = (s) => (!blocked(s) ? "" : lowerCount >= lowerMax ? "" : langHold(s) ? "Last place kept for a language (at least 1 needed)" : tocLangs ? `Max 2 languages (TOC language counts)` : "Max 2 languages");
+  // Live subject check: total = ticked below + TOC above (TOC codes are kept in `subjects`)
+  const totalPicked = subjects.filter((c) => list.some((x) => x.code === c)).length;
+  const liveSubjectErr = stream === "2"
+    ? (totalPicked < 1 ? "Select the subject(s) to appear in" : totalPicked > 7 ? "At most 7 subjects in all" : "")
+    : [
+        totalPicked < 5 && (reserveToc && tocCodes.length
+          ? `Select at least ${5 - tocCodes.length} here (5 in all with the ${tocCodes.length} TOC subject${tocCodes.length === 1 ? "" : "s"})`
+          : "Select at least 5 subjects (needed for the pass certificate)"),
+        totalPicked > 7 && "At most 7 subjects in all",
+        langCount < 1 && "Select at least one language (Group A)",
+      ].filter(Boolean).join(". ");
   const setTocName = (i, hit) => {
     const old = f.toc_subjects[i]?.code;
     if (!hit || hit.code === old) return;
@@ -490,10 +506,12 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
 
       <div className={d.sheet}>
         <h4>Subjects ({lowerCount} of {lowerMax} chosen{reserveToc && tocCodes.length ? `, plus ${tocCodes.length} TOC` : !reserveToc && tocCodes.length ? `, ${tocCodes.length} TOC` : ""})</h4>
-        <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>{stream === "2" ? "Up to 4 subjects." : reserveToc ? `Choose up to ${lowerMax} here. With the ${tocCodes.length || "TOC"} TOC subject${tocCodes.length === 1 ? "" : "s"} above that makes ${lowerMax + tocSlots} in all.${needLang ? " Pick at least 1 language." : ""}` : "5 to 7 subjects, with 1 or 2 languages."} Untick one to choose another.</div>
+        <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>{stream === "2" && !tocCodes.length ? "Up to 7 subjects." : reserveToc ? `Choose up to ${lowerMax} here. With the ${tocCodes.length || "TOC"} TOC subject${tocCodes.length === 1 ? "" : "s"} above that makes ${lowerMax + tocSlots} in all.${needLang ? " Pick at least 1 language." : ""}` : "5 to 7 subjects, with 1 or 2 languages."} Untick one to choose another.</div>
         {stream !== "2" && <div className={a.small} style={{ marginBottom: 6 }}>Languages: <b>{langCount} of 2</b>{tocLangs ? ` (${tocLangs} taken as TOC above)` : ""}. NIOS allows at most 2 languages in the whole scheme, TOC included.</div>}
         {lowerCount > lowerMax && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{lowerCount - lowerMax} too many. Untick {lowerCount - lowerMax === 1 ? "one" : "some"} so only {lowerMax} stay here.</div>}
-        {err.subjects && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{err.subjects}</div>}
+        {/* {err.subjects && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{err.subjects}</div>} */}
+        {/* Checked live on what is ticked now (TOC included), not the last saved form */}
+        {liveSubjectErr && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{liveSubjectErr}</div>}
         {app.class === "12" && stream !== "2" && <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>For 12th, one subject from each of Groups C to F avoids exam-date clashes.</div>}
         {[...new Set(list.map((s) => s.group))].map((g) => {
           const items = list.filter((s) => s.group === g);
