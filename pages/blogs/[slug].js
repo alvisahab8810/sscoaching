@@ -353,6 +353,12 @@ export default function BlogDetail({ blog, relatedBlogs = [] }) {
 // received was just "Loading..." — no title, description, h1 or body.
 // Fetching here means the full article ships in the initial HTML.
 export async function getStaticPaths() {
+  // Blogs are not pre-built during `next build` any more: one slow DB call there
+  // (>60s) was failing the whole build. Each post renders on its first visit
+  // (fallback "blocking", full HTML for Google too) and is then cached and
+  // refreshed every 60s by getStaticProps' revalidate.
+  return { paths: [], fallback: "blocking" };
+  // eslint-disable-next-line no-unreachable
   try {
     const { default: dbConnect } = await import("@/lib/dbConnect");
     const { default: Blog } = await import("@/models/Blog");
