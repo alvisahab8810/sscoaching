@@ -31,7 +31,15 @@ export default function NiosOnlineAdmissionLogin() {
 
   useEffect(() => {
     if (!router.isReady) return;
-    api("GET", "/auth/me").then((r) => { if (r.user) router.replace(next); }).catch(() => {});
+    // api("GET", "/auth/me").then((r) => { if (r.user) router.replace(next); }).catch(() => {});
+    // Already logged in here, or signed in on the main website (then no OTP is needed)
+    api("GET", "/auth/me").then(async (r) => {
+      if (r.user) return router.replace(next);
+      const t = localStorage.getItem("studentToken");
+      if (!t) return;
+      const res = await fetch("/api/online-admission/auth/from-site", { method: "POST", headers: { Authorization: `Bearer ${t}` } });
+      if (res.ok) router.replace(next);
+    }).catch(() => {});
     api("GET", "/config").then((c) => setPackages(c.packages)).catch(() => {});
     mobileRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps

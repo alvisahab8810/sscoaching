@@ -11,6 +11,9 @@ const ApplicantSchema = new mongoose.Schema(
     name: { type: String, default: null },
     active: { type: Boolean, default: true },
     lastLoginAt: { type: Date, default: null },
+    // Main website account (StudentUser) this login came from, when the student
+    // was already signed in on the site and skipped the OTP
+    studentUser: { type: mongoose.Schema.Types.ObjectId, default: null },
   },
   { timestamps: true }
 );

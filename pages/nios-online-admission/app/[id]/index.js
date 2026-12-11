@@ -652,6 +652,7 @@ function FormReview({ app, reload }) {
     ["Permanent address", fullAddress(f.address)],
     ["Correspondence address", f.corr_same ? "Same as the permanent address" : fullAddress(f.corr_address)],
     ["Course", app.course_label], ["Stream", app.stream_info?.label], ["Subjects", subjects.join(", ")],
+    ["Study centre", app.centre && [`${app.centre.name} (AI code ${app.centre.code})`, app.centre.address, app.centre.district, app.centre.state, app.centre.pincode].filter(Boolean).join(", ")],
   ];
   return (
     <section className={a.card} style={r?.status === "approved" ? { borderColor: "#b7dfc4" } : undefined}>

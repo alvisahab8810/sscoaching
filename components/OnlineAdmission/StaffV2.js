@@ -104,7 +104,7 @@ export function DocRequest({ app, act, busy }) {
   const save = () => {
     if (tocOn && !TOC_DOCS.some((t) => picked.has(t))) return toast.error("TOC is on: tick the failed marksheet for TOC");
     const docs = [
-      ...DOC_CATALOG.filter((c) => picked.has(c.type) && (tocOn || !TOC_DOCS.includes(c.type))).map((c) => ({ type: c.type })),
+      ...DOC_CATALOG.filter((c) => picked.has(c.type)).map((c) => ({ type: c.type })),
       ...custom.map((label) => ({ label })),
     ];
     if (!docs.length) return toast.error("Choose at least one document");
@@ -114,11 +114,17 @@ export function DocRequest({ app, act, busy }) {
 
   return (
     <div>
-      {DOC_CATALOG.filter((x) => (tocOn || !TOC_DOCS.includes(x.type)) && (!x.legacy || picked.has(x.type))).map((x) => catalogDoc(x, app.class)).map((c) => (
-        <label key={c.type} className={d.check}>
-          <input type="checkbox" checked={picked.has(c.type)} onChange={() => toggle(c.type)} />
-          <span>{c.label}{c.hint && <small>{c.hint}</small>}</span>
-        </label>
+      {/* Every document shows as a checkbox; TOC only makes the failed marksheet required */}
+      {DOC_CATALOG.filter((x) => !x.legacy || picked.has(x.type)).map((x) => catalogDoc(x, app.class)).map((c, i, arr) => (
+        <div key={c.type}>
+          {c.section && c.section !== arr[i - 1]?.section && (
+            <div style={{ fontSize: ".68rem", fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", color: "var(--faint, #94a3b8)", margin: "12px 0 2px" }}>{c.section}</div>
+          )}
+          <label className={d.check}>
+            <input type="checkbox" checked={picked.has(c.type)} onChange={() => toggle(c.type)} />
+            <span>{c.label}{c.hint && <small>{c.hint}</small>}</span>
+          </label>
+        </div>
       ))}
       {custom.map((c) => (
         <label key={c} className={d.check}>
@@ -290,9 +296,18 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
   const maxToc = STREAMS[stream === "2" ? "2" : `1-${block || "1"}`]?.maxToc || 2;
   const tocCodes = toc ? f.toc_subjects.map((t) => t.code).filter(Boolean) : [];
   const reserveToc = stream !== "2" && f.toc_wanted;
-  const lowerMax = reserveToc ? maxSubjects - maxToc : maxSubjects;
+  // const lowerMax = reserveToc ? maxSubjects - maxToc : maxSubjects;
+  // Places kept for TOC = TOC subjects already chosen above (1 TOC -> 6 below), or maxToc while none is chosen yet
+  const tocSlots = tocCodes.length || maxToc;
+  const lowerMax = reserveToc ? maxSubjects - tocSlots : maxSubjects;
   const lowerCount = reserveToc ? subjects.filter((c) => !tocCodes.includes(c)).length : subjects.length;
-  const blocked = (s) => !subjects.includes(s.code) && (lowerCount >= lowerMax || (s.group === "A" && langCount >= maxLangs));
+  // NIOS needs at least 1 language: with none chosen (TOC included), the last free place is kept for one
+  const needLang = stream !== "2" && langCount === 0;
+  const langHold = (s) => needLang && s.group !== "A" && lowerCount >= lowerMax - 1;
+  const blocked = (s) => !subjects.includes(s.code) && (lowerCount >= lowerMax || (s.group === "A" && langCount >= maxLangs) || langHold(s));
+  // Why an unticked subject can't be picked (shown under its name)
+  const tocLangs = tocCodes.filter((c) => list.find((x) => x.code === c)?.group === "A").length;
+  const blockedWhy = (s) => (!blocked(s) ? "" : lowerCount >= lowerMax ? "" : langHold(s) ? "Last place kept for a language (at least 1 needed)" : tocLangs ? `Max 2 languages (TOC language counts)` : "Max 2 languages");
   const setTocName = (i, hit) => {
     const old = f.toc_subjects[i]?.code;
     if (!hit || hit.code === old) return;
@@ -453,7 +468,7 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
           <div ...>Failed marksheet required as</div> radios: original at centre / scanned copy */}
           <p className={cx(a.tiny, a.muted)} style={{ margin: "6px 0 8px" }}>Saving adds "Failed marksheet ({app.class}th) for TOC" to the documents list. The student uploads a copy or chooses to give the original at the centre in 7 days.</p>
           <div className={cx(a.small, a.muted)} style={{ margin: "10px 0 6px" }}>
-            TOC subjects (1 or {maxToc}): ask the student, choose the subject, then enter the marks. {reserveToc ? `These take ${maxToc} of the ${maxSubjects} subjects, so ${lowerMax} can be chosen below.` : `These count in the ${maxSubjects} subjects.`} They are locked in the list below.
+            TOC subjects (1 or {maxToc}): ask the student, choose the subject, then enter the marks. {reserveToc ? `These take ${tocSlots} of the ${maxSubjects} subjects, so ${lowerMax} can be chosen below.` : `These count in the ${maxSubjects} subjects.`} They are locked in the list below.
             {err.toc_subjects && <span style={{ color: "var(--bad)" }}> {err.toc_subjects}</span>}
           </div>
           {f.toc_subjects.map((t, i) => (
@@ -475,25 +490,28 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
 
       <div className={d.sheet}>
         <h4>Subjects ({lowerCount} of {lowerMax} chosen{reserveToc && tocCodes.length ? `, plus ${tocCodes.length} TOC` : !reserveToc && tocCodes.length ? `, ${tocCodes.length} TOC` : ""})</h4>
-        <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>{stream === "2" ? "Up to 4 subjects." : reserveToc ? `Up to ${lowerMax} here, the TOC subjects above make the rest. 1 or 2 languages in all.` : "5 to 7 subjects, with 1 or 2 languages."} Untick one to choose another.</div>
+        <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>{stream === "2" ? "Up to 4 subjects." : reserveToc ? `Choose up to ${lowerMax} here. With the ${tocCodes.length || "TOC"} TOC subject${tocCodes.length === 1 ? "" : "s"} above that makes ${lowerMax + tocSlots} in all.${needLang ? " Pick at least 1 language." : ""}` : "5 to 7 subjects, with 1 or 2 languages."} Untick one to choose another.</div>
+        {stream !== "2" && <div className={a.small} style={{ marginBottom: 6 }}>Languages: <b>{langCount} of 2</b>{tocLangs ? ` (${tocLangs} taken as TOC above)` : ""}. NIOS allows at most 2 languages in the whole scheme, TOC included.</div>}
         {lowerCount > lowerMax && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{lowerCount - lowerMax} too many. Untick {lowerCount - lowerMax === 1 ? "one" : "some"} so only {lowerMax} stay here.</div>}
         {err.subjects && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{err.subjects}</div>}
         {app.class === "12" && stream !== "2" && <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>For 12th, one subject from each of Groups C to F avoids exam-date clashes.</div>}
         {[...new Set(list.map((s) => s.group))].map((g) => {
           const items = list.filter((s) => s.group === g);
-          const n = items.filter((s) => subjects.includes(s.code)).length;
+          const n = items.filter((s) => subjects.includes(s.code) && !tocCodes.includes(s.code)).length;
+          const nToc = items.filter((s) => tocCodes.includes(s.code)).length;
           const title = g === "A" ? "Languages (Group A)" : g === "B" && stream === "2" ? "Other subjects" : `Group ${g}`;
           return (
             <div key={g} style={{ marginTop: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0", borderBottom: "1px solid var(--line)", marginBottom: 4 }}>
                 <b style={{ fontSize: ".72rem", letterSpacing: ".05em", textTransform: "uppercase", color: "var(--deep)" }}>{title}</b>
                 {n > 0 && <span className={cx(a.tiny, a.muted)}>{n} selected</span>}
+                {nToc > 0 && <span className={cx(a.tiny, a.muted)}>{n > 0 ? "+ " : ""}{nToc} TOC (above)</span>}
               </div>
               <div className={a.grid2}>
                 {items.map((s) => (
                   <label key={s.code} className={d.check}>
-                    <input type="checkbox" checked={subjects.includes(s.code)} disabled={tocCodes.includes(s.code) || blocked(s)} onChange={() => toggleSubject(s.code)} />
-                    <span>{s.code} {s.name}<small>{tocCodes.includes(s.code) ? "TOC subject (added above)" : g === "A" ? "Language" : "Subject"}{s.practical ? ", has practical" : ""}</small></span>
+                    <input type="checkbox" checked={subjects.includes(s.code) && !tocCodes.includes(s.code)} disabled={tocCodes.includes(s.code) || blocked(s)} onChange={() => toggleSubject(s.code)} />
+                    <span style={tocCodes.includes(s.code) ? { opacity: 0.6 } : undefined}>{s.code} {s.name}<small>{tocCodes.includes(s.code) ? "Taken as TOC above, not counted here" : blockedWhy(s) || (g === "A" ? "Language" : "Subject")}{s.practical && !tocCodes.includes(s.code) ? ", has practical" : ""}</small></span>
                   </label>
                 ))}
               </div>

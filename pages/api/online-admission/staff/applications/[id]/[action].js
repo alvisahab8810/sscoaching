@@ -274,7 +274,7 @@ const ACTIONS = {
     else if (app.status !== "docs_requested") {
       // A new document was added after the student sent theirs: open the step again
       const docs = await currentDocs(app);
-      const original = app.form?.toc_marksheet === "original";
+      const original = (app.stream === "2" || !!app.form?.toc_wanted) && app.form?.toc_marksheet === "original";
       const missing = list.some((s) => !s.physical && !(s.type === "failed_marksheet" && original) && !docs.some((d) => d.type === s.type && d.status !== "rejected"));
       if (missing) { setStatus(app, "docs_requested"); app.verified_at = null; }
     }
@@ -373,10 +373,13 @@ const ACTIONS = {
           const docs = await currentDocs(app);
           if (!docs.some((x) => x.type === "failed_marksheet" && x.status !== "rejected")) { setStatus(app, "docs_requested"); app.verified_at = null; }
         }
-      } else if (!tocOn && hasToc) {
-        app.requested_docs = had.filter((x) => x && !["failed_marksheet", "failed_marksheet_original"].includes(x.type));
-        app.markModified("requested_docs");
       }
+      // TOC off no longer removes the failed marksheet: it is a normal document now,
+      // the team unticks it in the documents list if it is not needed.
+      // else if (!tocOn && hasToc) {
+      //   app.requested_docs = had.filter((x) => x && !["failed_marksheet", "failed_marksheet_original"].includes(x.type));
+      //   app.markModified("requested_docs");
+      // }
     }
     // Study centre picked in the form (allotted for real; after payment the file moves to "NIOS form")
     let centre = null;

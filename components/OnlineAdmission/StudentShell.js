@@ -21,7 +21,21 @@ export function useStudent({ required = true } = {}) {
   const [me, setMe] = useState(undefined);
   useEffect(() => {
     if (!router.isReady) return;
+    // Not logged in here but signed in on the main website: use that account, no OTP
+    const fromSite = async (r) => {
+      if (r.user) return r;
+      const t = typeof window !== "undefined" && localStorage.getItem("studentToken");
+      if (!t) return r;
+      try {
+        const res = await fetch("/api/online-admission/auth/from-site", { method: "POST", headers: { Authorization: `Bearer ${t}` } });
+        const j = await res.json().catch(() => ({}));
+        return res.ok && j.user ? { user: j.user } : r;
+      } catch {
+        return r;
+      }
+    };
     api("GET", "/auth/me")
+      .then(fromSite)
       .then((r) => {
         setMe(r.user);
         if (!r.user && required) router.replace("/nios-online-admission/login?next=" + encodeURIComponent(router.asPath));

@@ -38,6 +38,7 @@ const RecongnitionMobile = dynamic(
   () => import("@/components/home/RecognitionMobile"),
 );
 const GoogleReview = dynamic(() => import("@/components/home/GoogleReview"));
+// const HomeAdmission = dynamic(() => import("@/components/home/HomeAdmission"), { ssr: false });
 const HomeCourses = dynamic(() => import("@/components/home/HomeCourses"), { ssr: false });
 const AppPromo = dynamic(() => import("@/components/home/AppPromo"));
 const ExploreCareers = dynamic(() => import("@/components/home/ExploreCareers"));
@@ -94,6 +95,7 @@ export default function Home() {
         <BranchContactCanvas />
         <Hero />
         <HeroPeekMobile />
+        {/* <HomeAdmission /> */}
         <ChipSection />
         <QuickInfoMobile />
         {/* <ContactStripe /> */}

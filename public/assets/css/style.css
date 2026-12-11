@@ -11632,3 +11632,93 @@
   color: #302ec9;
   text-decoration: none;
 }
+
+/* ── Home courses: carousel (all courses of the class, Pro batches first) ── */
+.hc-carousel { position: relative; }
+.hc-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 45px) / 4); gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 2px; }
+.hc-track::-webkit-scrollbar { display: none; }
+.hc-track > .hc-card { scroll-snap-align: start; }
+/* arrows sit in the panel's side padding, outside the cards, both at the same height */
+.hc-arrow { position: absolute; top: calc(50% - 17px); width: 34px; height: 34px; margin: 0; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .18); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; transition: background .15s, color .15s; transform: none; }
+.hc-arrow:hover, .hc-arrow:focus-visible { background: #fff; color: #4441e5; border-color: #fff; outline: none; }
+.hc-arrow svg { display: block; }
+.hc-arrow--prev { left: -37px; }
+.hc-arrow--next { right: -37px; }
+@media only screen and (max-width: 1024px) { .hc-track { grid-auto-columns: calc((100% - 16px) / 2); gap: 16px; } .hc-arrow--prev { left: -18px; } .hc-arrow--next { right: -18px; } .hc-arrow { background: #fff; color: #4441e5; box-shadow: 0 4px 12px rgba(15, 31, 61, .25); } }
+@media only screen and (max-width: 575px) { .hc-track { grid-auto-columns: 85%; } .hc-arrow { display: none; } }
+
+/* ── /nios-courses/[cls]: all courses of a class (public) ── */
+.ncl-page { padding: 40px 0 70px; }
+.ncl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.ncl-head h1 { font-size: 34px; font-weight: 700; margin: 0; color: #0f1f3d; }
+.ncl-head h1 span { color: #4441e5; }
+.ncl-head p { margin: 6px 0 0; color: #5a6785; }
+.ncl-switch { display: inline-flex; background: #f0f1fe; border-radius: 999px; padding: 4px; }
+.ncl-switch a { padding: 8px 18px; border-radius: 999px; font-weight: 600; color: #4441e5; text-decoration: none; }
+.ncl-switch a.on { background: #4441e5; color: #fff; }
+.ncl-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.ncl-tabs button { border: 1px solid #e0e4ef; background: #fff; border-radius: 999px; padding: 7px 16px; font-weight: 500; color: #0f1f3d; cursor: pointer; }
+.ncl-tabs button.on { border-color: #4441e5; background: #4441e5; color: #fff; }
+.ncl-tabs small { opacity: .75; margin-left: 4px; }
+.ncl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.ncl-grid .hc-card { border: 1px solid #e0e4ef; }
+.ncl-empty { padding: 40px; text-align: center; color: #5a6785; background: #f5f7fb; border-radius: 16px; }
+@media only screen and (max-width: 1024px) { .ncl-grid { grid-template-columns: repeat(2, 1fr); } }
+@media only screen and (max-width: 575px) { .ncl-grid { grid-template-columns: 1fr; } .ncl-head h1 { font-size: 24px; } }
+/* the arrow must stay put on hover / click (global button styles move buttons) */
+.hc-carousel .hc-arrow,
+.hc-carousel .hc-arrow:hover,
+.hc-carousel .hc-arrow:focus,
+.hc-carousel .hc-arrow:active { transform: none !important; top: calc(50% - 17px) !important; margin: 0 !important; animation: none !important; }
+@media only screen and (min-width: 1025px) { .hc-carousel .hc-arrow:hover { box-shadow: none; } }
+
+/* ---------- Homepage: NIOS online admission band (under hero) ---------- */
+/* .ha-band { padding: 56px 0; background: linear-gradient(135deg, #6a5fff 0%, #4441e5 100%); color: #fff; } */
+.ha-band { padding: 28px 0 8px; background: transparent; }
+.ha-wrap { display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; align-items: center; color: #fff; padding: 36px 40px; border-radius: 20px; background: linear-gradient(135deg, #6a5fff 0%, #4441e5 100%); box-shadow: 0 14px 34px rgba(68,65,229,.22); }
+.ha-kicker { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
+.ha-title { color: #fff; font-size: 34px; font-weight: 700; line-height: 1.2; margin: 14px 0 10px; }
+.ha-sub { color: rgba(255,255,255,.85); font-size: 16px; line-height: 1.6; margin: 0 0 22px; max-width: 440px; }
+.ha-steps { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.ha-steps li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #fff; }
+.ha-steps li span { flex: 0 0 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #fff; color: #4441e5; }
+.ha-more { color: #fff; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.ha-more:hover { color: #fff; opacity: .85; }
+.ha-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ha-card { background: #fff; color: #1d1d35; border-radius: 16px; padding: 26px 24px; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(20,16,90,.25); }
+.ha-level { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6a5fff; }
+.ha-label { font-size: 24px; font-weight: 700; color: #1d1d35; margin: 6px 0 4px; }
+.ha-price { font-size: 30px; font-weight: 800; color: #1d1d35; line-height: 1.2; min-height: 36px; }
+.ha-note { font-size: 13px; color: #6b6b85; margin-bottom: 16px; }
+.ha-list { list-style: none; padding: 16px 0 0; margin: 0 0 22px; border-top: 1px solid #ececf6; flex: 1; }
+.ha-list li { position: relative; padding-left: 24px; font-size: 14px; color: #3a3a55; margin-bottom: 9px; }
+.ha-list li::before { content: ""; position: absolute; left: 3px; top: 4px; width: 6px; height: 11px; border: solid #4441e5; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ha-list li.ha-batch { font-weight: 600; color: #1d1d35; }
+.ha-cta { display: block; text-align: center; background: #4441e5; color: #fff; font-weight: 600; font-size: 15px; padding: 12px 16px; border-radius: 10px; text-decoration: none; transition: background .2s; }
+.ha-cta:hover, .ha-cta:focus { background: #3532c4; color: #fff; }
+@media only screen and (max-width: 991px) {
+  .ha-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .ha-sub { max-width: none; }
+  .ha-wrap { padding: 30px 26px; }
+}
+@media only screen and (max-width: 575px) {
+  .ha-band { padding: 20px 0 4px; }
+  .ha-wrap { padding: 22px 14px; border-radius: 16px; }
+  .ha-title { font-size: 26px; }
+  .ha-steps { display: none; }
+  /* .ha-cards { grid-template-columns: 1fr; gap: 16px; } */
+  .ha-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ha-wrap { gap: 18px; }
+  .ha-title { margin: 10px 0 6px; }
+  .ha-sub { font-size: 14px; margin-bottom: 10px; }
+  .ha-more { font-size: 14px; }
+  .ha-card { padding: 14px 12px; border-radius: 12px; }
+  .ha-level { font-size: 9px; letter-spacing: .03em; }
+  .ha-label { font-size: 17px; margin: 4px 0 2px; }
+  .ha-price { font-size: 21px; min-height: 26px; }
+  .ha-note { font-size: 11px; margin-bottom: 10px; }
+  .ha-list { padding-top: 10px; margin-bottom: 12px; }
+  .ha-list li { font-size: 12px; padding-left: 16px; margin-bottom: 6px; }
+  .ha-list li::before { left: 2px; top: 3px; width: 4px; height: 8px; }
+  .ha-cta { font-size: 12px; padding: 9px 6px; border-radius: 8px; }
+}

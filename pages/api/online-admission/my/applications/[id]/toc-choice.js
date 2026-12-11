@@ -9,6 +9,7 @@ export default route({
     if (app.flow !== "v2") throw fail(409, "Not needed for this file");
     if (!["docs_requested", "changes_requested"].includes(app.status)) throw fail(409, "The documents can't be changed now");
     if (!(app.requested_docs || []).some((d) => d && d.type === "failed_marksheet")) throw fail(409, "The failed marksheet is not asked for");
+    if (!(app.stream === "2" || app.form?.toc_wanted)) throw fail(409, "This choice is only for transfer of credit (TOC)");
     const choice = req.body?.choice === "original" ? "original" : "scanned";
     app.form = { ...(app.form || {}), toc_marksheet: choice };
     app.markModified("form");

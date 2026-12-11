@@ -60,6 +60,40 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
               </div>
             </div>
 
+            {/* 10th and 12th as two separate products, each with its own Apply button */}
+            <div className={s.prods}>
+              {["12", "10", ...(packages.test ? ["test"] : [])].map((id) => {
+                const p = packages[id];
+                return (
+                  <div key={id} className={`${s.prod} ${id === "test" ? s.prodTest : ""}`}>
+                    <span className={s.prodLevel}>NIOS {p.course || p.level}</span>
+                    <h3>{p.label}</h3>
+                    <span className={s.prodPrice}>{rupee(p.price)}</span>
+                    <span className={s.prodTag}>{p.tagline}</span>
+                    {id !== "test" && (
+                      <ul className={s.prodList}>
+                        {/* {inclusions.slice(0, 4).map((i) => <li key={i.key}><FiCheck size={14} strokeWidth={3} /> {i.title}</li>)} */}
+                        {inclusions.map((i) => <li key={i.key}><FiCheck size={14} strokeWidth={3} /> {i.title}</li>)}
+                      </ul>
+                    )}
+                    {live ? (
+                      <Link href={`/nios-online-admission/start/${id}`} className={`${s.btn} ${s.lime}`}>
+                        Apply for {p.label}
+                      </Link>
+                    ) : (
+                      <button type="button" className={`${s.btn} ${s.lime}`} onClick={() => { setChosen(id); setAsking(true); }}>
+                        Notify me
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+              <p className={s.prodNote}>
+                <FiInfo size={16} /> Price includes admission fee and examination fee.{" "}
+                {live ? "You pay only after our team checks your documents." : "Online admissions open soon."}
+              </p>
+            </div>
+            {/* Old single card with a class selector (replaced by the two product cards above)
             <div className={s.pkgCard}>
               <h3>Choose your class</h3>
               <div className={s.pkgs}>
@@ -81,7 +115,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   );
                 })}
               </div>
-              {/* Stream is not asked at signup; the team sets it on the file.
+              {/ * Stream is not asked at signup; the team sets it on the file.
               {chosen === "12" && (
                 <div className={s.tracks} role="group" aria-label="Choose your stream">
                   <span className={s.tracksLbl}>Your stream</span>
@@ -91,7 +125,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                     </button>
                   ))}
                 </div>
-              )} */}
+              )} * /}
               <p className={s.feesLine}><FiInfo size={18} /> Price includes admission fee and examination fee</p>
               {live ? (
                 <Link href={startHref} className={`${s.btn} ${s.lime}`}>
@@ -108,7 +142,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   ? "Send your basic details now. Our team calls you, and you pay only after your documents are verified."
                   : "Online admissions open soon. Leave your number and we will call you."}
               </p>
-              {/* Hidden: the team now fills the form after the call (step-wise flow).
+              {/ * Hidden: the team now fills the form after the call (step-wise flow).
               <a className={s.waShort} href={`https://wa.me/919839065533?text=${encodeURIComponent("Hello, I want NIOS admission. I am sending my documents here, please fill my form.")}`} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp size={22} />
                 <span>
@@ -116,14 +150,15 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   Send your documents on WhatsApp 098390 65533. Our team will fill the form for you.
                 </span>
               </a>
-              */}
+              * /}
             </div>
+            */}
           </div>
         </section>
 
         <div className={`${s.wrap} ${s.body}`}>
           <section className={s.card}>
-            <h2>What you get in {pkg.label}</h2>
+            <h2>What every package includes</h2>
             <p className={s.sub}>Everything you need from admission to your NIOS exam, in one package.</p>
             <div className={s.incl}>
               {inclusions.map((i) => {

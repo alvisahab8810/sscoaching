@@ -119,3 +119,39 @@
 .waShort svg { flex: none; color: #1fa855; margin-top: 1px; }
 .waShort b { display: block; color: #3d2c00; font-size: 14px; margin-bottom: 2px; }
 .waShort:hover { border-color: #e9a93a; }
+
+/* 10th and 12th product cards (hero, right side) */
+.prods { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.prod { background: #fff; color: var(--ink); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; box-shadow: 0 30px 60px -30px rgba(15, 31, 61, .55); }
+.prod h3 { font-size: 22px; font-weight: 800; color: var(--ink); margin: 4px 0 8px; }
+.prodLevel { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+.prodPrice { font-size: 32px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.prodTag { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.prodList { list-style: none; padding: 14px 0 0; margin: 14px 0 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13.5px; color: var(--ink); flex: 1; }
+.prodList li { display: flex; align-items: center; gap: 8px; }
+.prodList svg { flex: none; color: var(--lime); }
+.prod .btn { width: 100%; margin-top: auto; }
+.prodTest { grid-column: 1 / -1; border: 2px dashed var(--line-strong); box-shadow: none; }
+.prodTest .btn { margin-top: 14px; }
+.prodNote { grid-column: 1 / -1; margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: #e6e5ff; max-width: none; }
+.prodNote svg { flex: none; margin-top: 3px; }
+@media (max-width: 560px) { .prods { grid-template-columns: 1fr; } .prod { padding: 20px; } }
+
+/* all inclusions, two columns inside each product card */
+.prodList { grid-template-columns: 1fr 1fr; column-gap: 14px; align-content: start; }
+.prodList li { align-items: flex-start; line-height: 1.35; }
+.prodList svg { margin-top: 2px; }
+@media (max-width: 380px) { .prodList { grid-template-columns: 1fr; } }
+
+/* wider product cards on desktop so the two-column list reads cleanly */
+@media (min-width: 992px) {
+  .heroGrid { grid-template-columns: minmax(0, .75fr) minmax(0, 1.45fr); gap: 36px; }
+  .hero h1 { font-size: 48px; }
+  .prods { gap: 18px; }
+  .prod { padding: 24px 24px 22px; }
+  .prodList { column-gap: 16px; font-size: 13.5px; }
+}
+@media (min-width: 992px) and (max-width: 1140px) {
+  .heroGrid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr); }
+  .hero h1 { font-size: 42px; }
+}

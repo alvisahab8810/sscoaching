@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const ICON_BASE = "/assets/images/courses/icons";
 
@@ -17,19 +18,30 @@ const FEATURES = [
 // mirrors the aggregate Google rating used elsewhere on the site.
 const RATING = { score: "4.7", count: "101K" };
 
-const SECTIONS = [
-  { batch: "Class 10", prefix: "10th NIOS", suffix: "Online Courses" },
-  { batch: "Class 12", prefix: "12th NIOS", suffix: "Online Courses" },
+// slug: the public "View all" page, /nios-courses/<slug>
+export const SECTIONS = [
+  { batch: "Class 10", prefix: "10th NIOS", suffix: "Online Courses", slug: "10th" },
+  { batch: "Class 12", prefix: "12th NIOS", suffix: "Online Courses", slug: "12th" },
 ];
 
-const CARDS_PER_SECTION = 4;
+// const CARDS_PER_SECTION = 4; // all courses of the class now scroll in a carousel
+
+// Pro batches first, then other bundles, then single-subject courses (newest first inside each)
+const rank = (c) => (c.courseType === "bundle" ? (/\bpro\b/i.test(c.title || "") ? 0 : 1) : 2);
+export const sortCourses = (list) => [...list].sort((a, b) => rank(a) - rank(b));
+
+// Card click: the dashboard when signed in, otherwise the login page
+export const openCourse = (router) => {
+  const token = typeof window !== "undefined" && localStorage.getItem("studentToken");
+  router.push(token ? "/student/dashboard" : "/student/login");
+};
 
 // Courses store the batch as "Class 10" / "Class 12"; the cards show it ordinal.
 function formatBatch(batch) {
   return (batch || "").replace(/(\d+)\s*$/, "$1th");
 }
 
-function CourseCard({ course, onClick }) {
+export function CourseCard({ course, onClick }) {
   const isBundle = course.courseType === "bundle";
   const chapters = course.chapters?.length || 0;
   const topics =
@@ -94,6 +106,30 @@ function CourseCard({ course, onClick }) {
   );
 }
 
+/** Horizontal strip of cards with previous / next buttons (buttons hide when everything fits). */
+function Carousel({ children }) {
+  const track = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: true });
+  const update = () => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  };
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [children]);
+  const go = (dir) => track.current?.scrollBy({ left: dir * track.current.clientWidth, behavior: "smooth" });
+  return (
+    <div className="hc-carousel">
+      <div className="hc-track" ref={track} onScroll={update}>{children}</div>
+      {!edge.start && <button type="button" className="hc-arrow hc-arrow--prev" aria-label="Previous courses" onClick={() => go(-1)}><FiChevronLeft size={20} strokeWidth={2.5} /></button>}
+      {!edge.end && <button type="button" className="hc-arrow hc-arrow--next" aria-label="More courses" onClick={() => go(1)}><FiChevronRight size={20} strokeWidth={2.5} /></button>}
+    </div>
+  );
+}
+
 export default function HomeCourses() {
   const router = useRouter();
   const [courses, setCourses] = useState([]);
@@ -109,11 +145,7 @@ export default function HomeCourses() {
       .finally(() => setLoading(false));
   }, []);
 
-  const handleClick = () => {
-    const token =
-      typeof window !== "undefined" && localStorage.getItem("studentToken");
-    router.push(token ? "/student/dashboard" : "/student/login");
-  };
+  const handleClick = () => openCourse(router);
 
   if (loading || !courses.length) return null;
 
@@ -121,9 +153,7 @@ export default function HomeCourses() {
     <section className="hc-section">
       <div className="container">
         {SECTIONS.map((section) => {
-          const list = courses
-            .filter((c) => c.batch === section.batch)
-            .slice(0, CARDS_PER_SECTION);
+          const list = sortCourses(courses.filter((c) => c.batch === section.batch));
 
           if (!list.length) return null;
 
@@ -133,13 +163,13 @@ export default function HomeCourses() {
                 <h2 className="hc-head-title">
                   <span>{section.prefix}</span> {section.suffix}
                 </h2>
-                <a href="/student/login" className="hc-view-all">
+                <a href={`/nios-courses/${section.slug}`} className="hc-view-all">
                   View all 
                 </a>
               </div>
 
               <div className="hc-panel">
-                <div className="hc-grid">
+                <Carousel>
                   {list.map((course) => (
                     <CourseCard
                       key={course._id}
@@ -147,10 +177,10 @@ export default function HomeCourses() {
                       onClick={handleClick}
                     />
                   ))}
-                </div>
+                </Carousel>
 
                 {/* On phones the "View all" link sits inside the panel, under the cards */}
-                <a href="/student/login" className="hc-view-all hc-view-all--mobile">
+                <a href={`/nios-courses/${section.slug}`} className="hc-view-all hc-view-all--mobile">
                   View all 
                 </a>
 
