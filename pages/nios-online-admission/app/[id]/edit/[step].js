@@ -9,6 +9,7 @@ import { api, rupee, dateOnly } from "@/components/OnlineAdmission/client";
 import { Field, PinBoxes, Pill, Spinner, cx } from "@/components/OnlineAdmission/ui";
 import { validateForSubmit } from "@/lib/onlineAdmission/validate";
 import a from "@/components/OnlineAdmission/App.module.css";
+import YearSelect from "@/components/OnlineAdmission/YearSelect";
 
 const STEPS = ["Course", "Personal details", "Address", "Education", "Subjects", "Documents", "Review"];
 const STEP_OF = {
@@ -256,7 +257,8 @@ function Wizard({ id, step, cfg, app, setApp, d, setD, errors, tried, markTried,
                 <h4 style={{ margin: "6px 0 10px" }}>Class 10th details</h4>
                 <Field label="Board" err={E("board_10")}>{sel("board_10", BOARDS_10)}</Field>
                 <div className={a.grid2}>
-                  <Field label="Year of passing" err={E("year_10")}>{inp("year_10", { inputMode: "numeric", maxLength: 4 })}</Field>
+                  {/* <Field label="Year of passing" err={E("year_10")}>{inp("year_10", { inputMode: "numeric", maxLength: 4 })}</Field> */}
+                  <Field label="Year of passing" err={E("year_10")}><YearSelect className={a.input} value={val("year_10")} onChange={(v) => setForm("year_10", v)} /></Field>
                   <Field label="Roll number" err={E("roll_10")}>{inp("roll_10")}</Field>
                 </div>
               </>
@@ -266,7 +268,8 @@ function Wizard({ id, step, cfg, app, setApp, d, setD, errors, tried, markTried,
                 <h4 style={{ margin: "12px 0 10px" }}>The Class {app.class}th exam you did not clear</h4>
                 <Field label="Board" err={E("failed_board")}>{sel("failed_board", BOARDS_FAILED)}</Field>
                 <div className={a.grid2}>
-                  <Field label="Year of exam" err={E("failed_year")}>{inp("failed_year", { inputMode: "numeric", maxLength: 4 })}</Field>
+                  {/* <Field label="Year of exam" err={E("failed_year")}>{inp("failed_year", { inputMode: "numeric", maxLength: 4 })}</Field> */}
+                  <Field label="Year of exam" err={E("failed_year")}><YearSelect className={a.input} value={val("failed_year")} onChange={(v) => setForm("failed_year", v)} /></Field>
                   <Field label="Roll number" err={E("failed_roll")}>{inp("failed_roll")}</Field>
                 </div>
                 <TocList list={f.toc_subjects || []} max={S.maxToc} err={E("toc_subjects")} onChange={(v) => setForm("toc_subjects", v)} />

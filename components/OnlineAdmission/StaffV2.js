@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { FiPhone } from "react-icons/fi";
 import { DOC_CATALOG, catalogDoc, TRACKS, SUBJECTS, STREAMS, SCIENCE_CODES } from "@/lib/onlineAdmission/config";
 import CentreFinder from "./CentreFinder";
+import YearSelect from "./YearSelect";
 import { CopyBtn, Field, cx } from "./ui";
 import a from "./App.module.css";
 import d from "./Desk.module.css";
@@ -303,7 +304,9 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
   // Places kept for TOC = TOC subjects already chosen above (1 TOC -> 6 below), or maxToc while none is chosen yet
   // const tocSlots = tocCodes.length || maxToc;
   // Stream 2 keeps no places before a TOC subject is chosen (its maxToc is 4)
-  const tocSlots = tocCodes.length || (stream === "2" ? 0 : maxToc);
+  // const tocSlots = tocCodes.length || (stream === "2" ? 0 : maxToc);
+  // No places are held back: until a TOC subject is added all 7 can be ticked below (0 TOC -> 7, 1 -> 6, 2 -> 5)
+  const tocSlots = tocCodes.length;
   const lowerMax = reserveToc ? maxSubjects - tocSlots : maxSubjects;
   const lowerCount = reserveToc ? subjects.filter((c) => !tocCodes.includes(c)).length : subjects.length;
   // NIOS needs at least 1 language: with none chosen (TOC included), the last free place is kept for one
@@ -331,6 +334,16 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
     // Stream 2 has no reserved slots: TOC subjects share the 4
     if (!reserveToc && !subjects.includes(hit.code) && subjects.filter((c) => c !== old).length >= maxSubjects) {
       return toast.error(`Already ${maxSubjects} subjects. Untick one below first`);
+    }
+    // Stream 1/2 with TOC: 7 in all, so 1 TOC leaves 6 below and 2 TOC leave 5.
+    // Don't let a TOC subject push the list below past that.
+    if (reserveToc) {
+      const nextToc = [...tocCodes.filter((c) => c !== old), hit.code];
+      const below = subjects.filter((c) => c !== old && !nextToc.includes(c)).length;
+      const room = maxSubjects - nextToc.length;
+      if (below > room) {
+        return toast.error(`With ${nextToc.length} TOC subject${nextToc.length === 1 ? "" : "s"} only ${room} can be ticked below. ${below} are ticked now, untick ${below - room} first`);
+      }
     }
     setF((x) => ({ ...x, toc_subjects: x.toc_subjects.map((t, j) => (j === i ? { code: hit.code, name: hit.name, marks: t.marks } : t)) }));
     setSubjects((s) => {
@@ -459,7 +472,8 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
           <>
             <Field label="10th board" err={err.board_10}>{sel("board_10", BOARDS_10)}</Field>
             <div className={a.grid2}>
-              <Field label="10th year of passing" err={err.year_10}>{inp("year_10", { inputMode: "numeric", maxLength: 4 })}</Field>
+              {/* <Field label="10th year of passing" err={err.year_10}>{inp("year_10", { inputMode: "numeric", maxLength: 4 })}</Field> */}
+              <Field label="10th year of passing" err={err.year_10}><YearSelect className={a.input} value={f.year_10} onChange={(v) => set("year_10", v)} /></Field>
               <Field label="10th roll number" err={err.roll_10}>{inp("roll_10")}</Field>
             </div>
           </>
@@ -477,14 +491,15 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
           <h4>The Class {app.class}th exam the student did not clear</h4>
           <Field label="Board" err={err.failed_board}>{sel("failed_board", BOARDS_FAILED)}</Field>
           <div className={a.grid2}>
-            <Field label="Year of exam" err={err.failed_year}>{inp("failed_year", { inputMode: "numeric", maxLength: 4 })}</Field>
+            {/* <Field label="Year of exam" err={err.failed_year}>{inp("failed_year", { inputMode: "numeric", maxLength: 4 })}</Field> */}
+            <Field label="Year of exam" err={err.failed_year}><YearSelect className={a.input} value={f.failed_year} onChange={(v) => set("failed_year", v)} /></Field>
             <Field label="Roll number" err={err.failed_roll}>{inp("failed_roll")}</Field>
           </div>
           {/* Failed marksheet original/scanned is now chosen in the Documents checkboxes on the right
           <div ...>Failed marksheet required as</div> radios: original at centre / scanned copy */}
           <p className={cx(a.tiny, a.muted)} style={{ margin: "6px 0 8px" }}>Saving adds "Failed marksheet ({app.class}th) for TOC" to the documents list. The student uploads a copy or chooses to give the original at the centre in 7 days.</p>
           <div className={cx(a.small, a.muted)} style={{ margin: "10px 0 6px" }}>
-            TOC subjects (1 or {maxToc}): ask the student, choose the subject, then enter the marks. {reserveToc ? `These take ${tocSlots} of the ${maxSubjects} subjects, so ${lowerMax} can be chosen below.` : `These count in the ${maxSubjects} subjects.`} They are locked in the list below.
+            TOC subjects (up to {maxToc}): ask the student, choose the subject, then enter the marks. {reserveToc ? (tocSlots ? `These take ${tocSlots} of the ${maxSubjects} subjects, so ${lowerMax} can be chosen below.` : `Each TOC subject takes 1 of the ${maxSubjects} subjects.`) : `These count in the ${maxSubjects} subjects.`} They are locked in the list below.
             {err.toc_subjects && <span style={{ color: "var(--bad)" }}> {err.toc_subjects}</span>}
           </div>
           {f.toc_subjects.map((t, i) => (
@@ -506,7 +521,7 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
 
       <div className={d.sheet}>
         <h4>Subjects ({lowerCount} of {lowerMax} chosen{reserveToc && tocCodes.length ? `, plus ${tocCodes.length} TOC` : !reserveToc && tocCodes.length ? `, ${tocCodes.length} TOC` : ""})</h4>
-        <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>{stream === "2" && !tocCodes.length ? "Up to 7 subjects." : reserveToc ? `Choose up to ${lowerMax} here. With the ${tocCodes.length || "TOC"} TOC subject${tocCodes.length === 1 ? "" : "s"} above that makes ${lowerMax + tocSlots} in all.${needLang ? " Pick at least 1 language." : ""}` : "5 to 7 subjects, with 1 or 2 languages."} Untick one to choose another.</div>
+        <div className={cx(a.small, a.muted)} style={{ marginBottom: 6 }}>{reserveToc && tocCodes.length ? `Choose up to ${lowerMax} here. With the ${tocCodes.length} TOC subject${tocCodes.length === 1 ? "" : "s"} above that makes ${maxSubjects} in all.${needLang ? " Pick at least 1 language." : ""}` : stream === "2" ? "Up to 7 subjects." : `5 to 7 subjects in all${reserveToc ? " (TOC included)" : ""}, at least 1 language.`} Untick one to choose another.</div>
         {stream !== "2" && <div className={a.small} style={{ marginBottom: 6 }}>Languages: <b>{langCount} of 2</b>{tocLangs ? ` (${tocLangs} taken as TOC above)` : ""}. NIOS allows at most 2 languages in the whole scheme, TOC included.</div>}
         {lowerCount > lowerMax && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{lowerCount - lowerMax} too many. Untick {lowerCount - lowerMax === 1 ? "one" : "some"} so only {lowerMax} stay here.</div>}
         {/* {err.subjects && <div className={a.small} style={{ color: "var(--bad)", marginBottom: 6 }}>{err.subjects}</div>} */}
