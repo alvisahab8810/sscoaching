@@ -16,7 +16,7 @@ export default route({
     const scope = await staffScope(staff);
     const apps = await Application.find({ ...scope, "form.student_review.status": "approved" })
       .sort({ "form.student_review.at": -1 }).lean();
-    if (!apps.length) return { items: [] };
+    if (!apps.length) return { items: [], is_admin: staff.isAdmin };
 
     const ids = apps.map((x) => x._id);
     const [students, events] = await Promise.all([
@@ -44,6 +44,7 @@ export default route({
         name: x.form?.full_name || st?.name || "",
         mobile: st?.mobile || x.form?.mobile || "",
         consultant: x.consultant?.name || "",
+        consultant_id: x.consultant?.id ? String(x.consultant.id) : "",
         created_at: x.created_at,
         form_first_filled_at: filled[0]?.created_at || null,
         form_first_filled_by: filled[0]?.actor_name || "",
@@ -55,6 +56,9 @@ export default route({
         paid_at: x.paid_at || null,
       };
     });
-    return { items };
+    // A sub-admin sees only their own files: assigned to them, or filled / sent by them
+    const mine = staff.isAdmin ? items : items.filter((i) => i.consultant_id === staff.id
+      || [i.form_first_filled_by, i.form_last_updated_by, i.sent_by].includes(staff.name));
+    return { items: mine, is_admin: staff.isAdmin };
   },
 });

@@ -5,6 +5,7 @@ import Sidebar from "@/components/dashboard/Sidebar";
 import Topbar from "@/components/dashboard/Topbar";
 import React, { useEffect, useState } from "react";
 import SalesDashboard from "@/components/dashboard/sales/SalesDashboard";
+import OaDashboard from "@/components/dashboard/OaDashboard";
 
 export default function Dashboard() {
   const emptyCounts = { total: 0, published: 0, draft: 0 };
@@ -62,6 +63,9 @@ export default function Dashboard() {
 
             {session?.isSales && <SalesDashboard />}
 
+            {/* Sub-admins with Online Admissions access: their own files and work */}
+            {session?.role === "sub" && canSee("online-admissions") && <OaDashboard />}
+
             {/* Only show stats the sub-admin has permission for */}
             {(canSee("blogs") || canSee("faqs")) && (
               <div className="stats-cards">
@@ -111,7 +115,8 @@ export default function Dashboard() {
 
             {/* No accessible stats message for sub-admins with no matching permissions */}
             {!session && null}
-            {session && !session.isSales && !canSee("blogs") && !canSee("faqs") && (
+            {/* {session && !session.isSales && !canSee("blogs") && !canSee("faqs") && ( */}
+            {session && !session.isSales && !canSee("blogs") && !canSee("faqs") && !(session.role === "sub" && canSee("online-admissions")) && (
               <div style={{ color: "#9ca3af", fontSize: "0.9rem", marginTop: "1rem" }}>
                 No dashboard stats available for your account.
               </div>

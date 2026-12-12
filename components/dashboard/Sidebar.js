@@ -290,8 +290,10 @@ export default function Sidebar() {
           </li>
         )}
 
-        {/* Read-only list of admission forms approved by the student */}
-        {canSee("online-admissions") && (
+        {/* Read-only list of admission forms approved by the student (main admin only;
+            sub-admins see their own in the "Approved forms" tab of Online Admissions) */}
+        {/* {canSee("online-admissions") && ( */}
+        {isSuperAdmin && (
           <li style={styles.navItem}>
             <Link href="/dashboard/admin/approved-forms" style={styles.navLink(pathname?.startsWith("/dashboard/admin/approved-forms"))}>
               <FiFileText style={{ marginRight: "8px", fontSize: "16px" }} /> Approved Forms

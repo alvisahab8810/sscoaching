@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { FiGrid, FiFileText, FiMapPin, FiPhone, FiSettings, FiUsers } from "react-icons/fi";
+import { FiCheckSquare, FiGrid, FiFileText, FiMapPin, FiPhone, FiSettings, FiUsers } from "react-icons/fi";
 import AdminOffcanvas from "@/components/dashboard/AdminOffcanvas";
 import Sidebar from "@/components/dashboard/Sidebar";
 import Topbar from "@/components/dashboard/Topbar";
@@ -16,6 +16,8 @@ export const DESK = "/dashboard/admin/online-admissions";
 const SECTIONS = [
   { key: "overview", href: DESK, label: "Overview", icon: FiGrid },
   { key: "applications", href: `${DESK}/applications`, label: "Applications", icon: FiFileText },
+  // Forms approved by the student (sub-admins see only their own)
+  { key: "approved", href: `${DESK}/approved`, label: "Approved forms", icon: FiCheckSquare },
   { key: "team", href: `${DESK}/team`, label: "Team", icon: FiUsers, adminOnly: true },
   // Centre finder is now inside Edit form; Interested students and Settings are hidden from the tabs
   // (Settings / pricing opens from the dashboard sidebar).

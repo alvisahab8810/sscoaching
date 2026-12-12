@@ -6,11 +6,8 @@ import Topbar from "@/components/dashboard/Topbar";
 
 export const fmtDT = (s) => (s ? new Date(s).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) : "-");
 
-export default function ApprovedShell({ title, children }) {
-  return (
-    <div className="af-root">
-      <Head><title>{`${title} | Approved forms`}</title></Head>
-      <style>{`
+// Shared styles of the approved-forms list and form view
+export const AF_CSS = `
         .af-wrap { background: #f6f7fb; min-height: 100vh; }
         .af-card { background: #fff; border: 1px solid #e6e8f0; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
         .af-title { font-size: 24px; font-weight: 700; color: #1d1d2b; margin: 0; }
@@ -38,7 +35,13 @@ export default function ApprovedShell({ title, children }) {
           .af-print-p { padding: 0 !important; }
           body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
-      `}</style>
+      `;
+
+export default function ApprovedShell({ title, children }) {
+  return (
+    <div className="af-root">
+      <Head><title>{`${title} | Approved forms`}</title></Head>
+      <style>{AF_CSS}</style>
       {/* Same structure as the other admin pages (Sidebar must be a direct child of the flex row) */}
       <Topbar />
       <AdminOffcanvas />
