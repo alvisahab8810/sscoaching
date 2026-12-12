@@ -87,6 +87,37 @@ export default function AdminInvoicesPage({ admin }) {
     } catch { toast.error("Download failed"); }
   };
 
+  /* ── Bulk download: all invoices matching the filters, as PDFs in one ZIP ── */
+  const [zipping, setZipping] = useState(false);
+  const downloadAllZip = async () => {
+    setZipping(true);
+    const tid = toast.loading(`Preparing ${pagination.total || ""} invoices... this can take a minute`);
+    try {
+      const params = new URLSearchParams({
+        ...(status !== "all" && { status }),
+        ...(search   && { search }),
+        ...(fromDate && { from: fromDate }),
+        ...(toDate   && { to: toDate }),
+      });
+      const res = await fetch(`/api/invoices/bulk-zip?${params}`);
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        toast.error(d.error || "Bulk download failed", { id: tid });
+        return;
+      }
+      const count = res.headers.get("X-Invoice-Count");
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href     = url;
+      link.download = `Invoices-${new Date().toISOString().slice(0, 10)}.zip`;
+      link.click();
+      URL.revokeObjectURL(url);
+      toast.success(`${count || "All"} invoices downloaded`, { id: tid });
+    } catch { toast.error("Download failed", { id: tid }); }
+    finally { setZipping(false); }
+  };
+
   /* ── Resend email ── */
   const resendEmail = async (invoice) => {
     if (!invoice.studentEmail) { toast.error("No student email on record"); return; }
@@ -143,9 +174,14 @@ export default function AdminInvoicesPage({ admin }) {
                   <h4 className="inv-page-title"><BsReceipt size={22} /> Invoices</h4>
                   <p className="inv-page-sub">All course purchase invoices</p>
                 </div>
-                <button className="inv-refresh-btn" onClick={() => fetchInvoices(1)} disabled={loading}>
-                  <MdRefresh size={16} /> Refresh
-                </button>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <button className="inv-refresh-btn" onClick={downloadAllZip} disabled={zipping || loading || !pagination.total} title="Downloads every invoice that matches the filters below">
+                    {zipping ? "Preparing ZIP..." : `Download all (${pagination.total || 0}) as ZIP`}
+                  </button>
+                  <button className="inv-refresh-btn" onClick={() => fetchInvoices(1)} disabled={loading}>
+                    <MdRefresh size={16} /> Refresh
+                  </button>
+                </div>
               </div>
 
               {/* STATS ROW */}
