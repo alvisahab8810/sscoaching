@@ -118,6 +118,37 @@ export default function AdminInvoicesPage({ admin }) {
     finally { setZipping(false); }
   };
 
+  /* ── Excel report: all invoices matching the filters ── */
+  const [exporting, setExporting] = useState(false);
+  const exportExcel = async () => {
+    setExporting(true);
+    const tid = toast.loading("Preparing the Excel report...");
+    try {
+      const params = new URLSearchParams({
+        ...(status !== "all" && { status }),
+        ...(search   && { search }),
+        ...(fromDate && { from: fromDate }),
+        ...(toDate   && { to: toDate }),
+      });
+      const res = await fetch(`/api/invoices/export-excel?${params}`);
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        toast.error(d.error || "Excel export failed", { id: tid });
+        return;
+      }
+      const count = res.headers.get("X-Invoice-Count");
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href     = url;
+      link.download = `Invoices-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      link.click();
+      URL.revokeObjectURL(url);
+      toast.success(`Excel report of ${count || "all"} invoices downloaded`, { id: tid });
+    } catch { toast.error("Export failed", { id: tid }); }
+    finally { setExporting(false); }
+  };
+
   /* ── Resend email ── */
   const resendEmail = async (invoice) => {
     if (!invoice.studentEmail) { toast.error("No student email on record"); return; }
@@ -175,6 +206,9 @@ export default function AdminInvoicesPage({ admin }) {
                   <p className="inv-page-sub">All course purchase invoices</p>
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
+                  <button className="inv-refresh-btn" onClick={exportExcel} disabled={exporting || loading || !pagination.total} title="Excel report of every invoice that matches the filters below">
+                    {exporting ? "Preparing Excel..." : "Export to Excel"}
+                  </button>
                   <button className="inv-refresh-btn" onClick={downloadAllZip} disabled={zipping || loading || !pagination.total} title="Downloads every invoice that matches the filters below">
                     {zipping ? "Preparing ZIP..." : `Download all (${pagination.total || 0}) as ZIP`}
                   </button>

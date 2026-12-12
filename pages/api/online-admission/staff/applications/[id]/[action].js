@@ -120,6 +120,12 @@ const ACTIONS = {
   // goes to verification by itself.
   async "upload-doc"(app, staff, b, file) {
     if (app.status === "cancelled") throw fail(409, "This application is cancelled");
+    // Correspondence address proof can be uploaded from the form: it is added to the documents list first
+    if (text(b.type) === "corr_address_proof" && !(app.requested_docs || []).some((x) => x && x.type === "corr_address_proof")) {
+      const cat = DOC_CATALOG.find((c) => c.type === "corr_address_proof");
+      app.requested_docs = [...(app.requested_docs || []), { type: cat.type, label: cat.label, hint: cat.hint, accept: cat.accept }];
+      app.markModified("requested_docs");
+    }
     const slot = appSlots(plain(app)).find((s) => s.type === text(b.type));
     if (!slot) throw fail(400, app.flow === "v2" ? "Ask for this document first" : "Unknown document type");
     if (!file) throw fail(400, "Choose a file");
@@ -372,6 +378,17 @@ const ACTIONS = {
           // Reopen the documents step so the student uploads it or chooses the original
           const docs = await currentDocs(app);
           if (!docs.some((x) => x.type === "failed_marksheet" && x.status !== "rejected")) { setStatus(app, "docs_requested"); app.verified_at = null; }
+        }
+      }
+      // Correspondence address not the same as the permanent one: ask for its proof too
+      const hasCorr = (app.requested_docs || []).some((x) => x && x.type === "corr_address_proof");
+      if (form.corr_same !== true && !hasCorr) {
+        const cc = DOC_CATALOG.find((c) => c.type === "corr_address_proof");
+        app.requested_docs = [...(app.requested_docs || []), { type: cc.type, label: cc.label, hint: cc.hint, accept: cc.accept }];
+        app.markModified("requested_docs");
+        if (app.status !== "docs_requested") {
+          const docs = await currentDocs(app);
+          if (!docs.some((x) => x.type === "corr_address_proof" && x.status !== "rejected")) { setStatus(app, "docs_requested"); app.verified_at = null; }
         }
       }
       // TOC off no longer removes the failed marksheet: it is a normal document now,

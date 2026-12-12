@@ -66,6 +66,8 @@ function defaultDocs(app) {
   else base.push("class8_or_birth");
   // TOC: one item; the student uploads it or chooses to give the original at the centre
   if (app.stream === "2" || app.form?.toc_wanted) base.push("failed_marksheet");
+  // Correspondence address different from the permanent one: ask for its proof
+  if (app.form?.corr_same === false && app.form?.corr_address?.line1) base.push("corr_address_proof");
   return base;
 }
 
@@ -229,6 +231,36 @@ function SubjectSearch({ list, value, exclude = [], onPick }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** Correspondence address proof: the team uploads it here, or the student uploads it in the documents step. */
+function CorrProof({ app, act, busy }) {
+  const ref = useRef(null);
+  const slot = (app.slots || []).find((s) => s.type === "corr_address_proof");
+  const doc = slot?.doc;
+  const pick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) return toast.error("The file is larger than 5 MB");
+    const fd = new FormData();
+    fd.append("type", "corr_address_proof");
+    fd.append("file", file);
+    await act(`/staff/applications/${app.id}/upload-doc`, fd, "Correspondence address proof uploaded");
+  };
+  return (
+    <Field label="Correspondence address proof">
+      <input ref={ref} type="file" hidden accept="image/*,application/pdf" onChange={pick} />
+      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <button type="button" className={cx(a.btn, a.sm, a.ghost)} disabled={busy} onClick={() => ref.current?.click()}>
+          {doc ? "Replace the file" : "Upload proof"}
+        </button>
+        <span className={cx(a.tiny, a.muted)}>
+          {doc ? `Uploaded${doc.status ? ` (${doc.status})` : ""}` : "Electricity bill, rent agreement, bank passbook etc. PDF or photo, up to 5 MB. If not uploaded here, saving the form asks the student for it in the documents list."}
+        </span>
+      </div>
+    </Field>
   );
 }
 
@@ -461,6 +493,7 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
               Copy the permanent address
             </button>
             {addressFields("corr_address")}
+            <CorrProof app={app} act={act} busy={busy} />
           </>
         )}
       </div>
