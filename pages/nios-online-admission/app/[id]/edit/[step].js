@@ -463,30 +463,34 @@ function StepSubjects({ cfg, app, d, setD, E }) {
   const chosen = d.subjects.map(Number);
   const selected = chosen.map((c) => list.find((x) => x.code === c)).filter(Boolean);
   const langs = selected.filter((x) => x.group === "A").length;
+  // With TOC on: 6 subjects in all; without TOC: 7
+  const tocOn = !!d.form?.toc_wanted || (s2 && (d.form?.toc_subjects || []).some((t) => t.code));
+  const maxAll = tocOn ? 6 : 7;
   const msgs = [];
   if (s2) {
     if (!selected.length) msgs.push("Pick the subjects you want to appear in");
     // if (selected.length > 4) msgs.push("Up to 4 subjects in Stream 2");
-    if (selected.length > 7) msgs.push("Maximum 7");
+    if (selected.length > maxAll) msgs.push(`Maximum ${maxAll}`);
   } else {
     if (selected.length < 5) msgs.push(`${5 - selected.length} more to reach 5`);
-    if (selected.length > 7) msgs.push("Maximum 7");
-    if (langs < 1) msgs.push("Add a language");
+    if (selected.length > maxAll) msgs.push(`Maximum ${maxAll}`);
+    // if (langs < 1) msgs.push("Add a language");
     if (langs > 2) msgs.push("At most 2 languages");
   }
   const toggle = (code, on) => setD((x) => ({ ...x, subjects: on ? [...x.subjects.map(Number), code] : x.subjects.map(Number).filter((c) => c !== code) }));
   // Once the limit is reached, unticked subjects cannot be picked:
   // Stream 2 takes up to 4 subjects, Stream 1 up to 7 with at most 2 languages.
   // const full = selected.length >= (s2 ? 4 : 7);
-  const full = selected.length >= 7;
+  // const full = selected.length >= 7;
+  const full = selected.length >= maxAll;
   const langsFull = !s2 && langs >= 2;
-  const blockedWhy = (x) => full ? "Maximum 7 subjects"
+  const blockedWhy = (x) => full ? `Maximum ${maxAll} subjects${tocOn ? " with TOC" : ""}`
     : (langsFull && x.group === "A") ? "At most 2 languages" : "";
 
   return (
     <>
       <p className={`${a.small} ${a.muted}`}>
-        {s2 ? "Choose only the subjects you need to clear (up to 7)." : "Pick 5 subjects, with one or two languages. You can add up to 2 more."}
+        {s2 ? `Choose only the subjects you need to clear (up to ${maxAll}).` : `Pick 5 subjects (at most 2 languages). You can add up to ${maxAll - 5} more.`}
       </p>
       {app.class === "12" && !s2 && (
         <p className={`${a.small} ${a.muted}`}>For 12th, pick one subject from each of Groups C to F to avoid exam-date clashes.</p>

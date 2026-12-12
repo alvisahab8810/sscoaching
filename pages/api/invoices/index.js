@@ -4,8 +4,11 @@
 import dbConnect from "@/lib/dbConnect";
 import Invoice from "@/models/Invoice";
 import { withAdminAuth } from "@/lib/withAdminAuth";
+import { requireAdminApi } from "@/lib/requireAdminApi";
 
 export default async function handler(req, res) {
+  // Admin / sub-admin with Invoices permission only (was open before)
+  if (!requireAdminApi(req, "invoices")) return res.status(401).json({ error: "Unauthorized" });
   await dbConnect();
 
   if (req.method === "GET") {

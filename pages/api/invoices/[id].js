@@ -6,6 +6,7 @@
 
 import dbConnect from "@/lib/dbConnect";
 import Invoice from "@/models/Invoice";
+import { requireAdminApi } from "@/lib/requireAdminApi";
 
 // Auth helper — works for both admin and student
 function getAuth(req) {
@@ -17,6 +18,8 @@ function getAuth(req) {
 }
 
 export default async function handler(req, res) {
+  // Admin / sub-admin with Invoices permission only (students and the app use /api/invoices/my)
+  if (!requireAdminApi(req, "invoices")) return res.status(401).json({ error: "Unauthorized" });
   await dbConnect();
   const { id } = req.query;
 
