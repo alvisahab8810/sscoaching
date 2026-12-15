@@ -10,7 +10,7 @@
 //
 // Visual design mirrors lib/invoicePdf.js (the emailed/downloaded PDF) and
 // lib/sendInvoiceEmail.js so the invoice looks identical everywhere:
-// logo.svg + signature.svg, #6247FD purple, #F5F5FF stripe, Inter font.
+// logo.svg + signature.png, #6247FD purple, #F5F5FF stripe, Inter font.
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
@@ -278,7 +278,7 @@ export default function InvoicePrintPage() {
             </div>
             <div style={{ textAlign:"center" }}>
               <div style={{ fontSize:11, color:C.gray, marginBottom:6 }}>For {BUSINESS.name}</div>
-              <img src="/assets/invoice/signature.svg" alt="Signature" style={{ height:47, width:"auto", display:"block", margin:"0 auto" }} />
+              <img src="/assets/invoice/signature.png" alt="Signature" style={{ height:22, width:"auto", display:"block", margin:"0 auto" }} />
               <div style={{ fontSize:11, fontWeight:600, color:C.dark, marginTop:6, borderTop:`1px solid ${C.border}`, paddingTop:4 }}>Director</div>
             </div>
           </div>

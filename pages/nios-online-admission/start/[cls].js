@@ -88,7 +88,7 @@ export default function StartAdmission() {
   };
   // A full pincode fills an empty state / district
   const setPin = (e) => {
-    const pin = e.target.value.replace(/D/g, "").slice(0, 6);
+    const pin = e.target.value.replace(/\D/g, "").slice(0, 6);
     setF((x) => ({ ...x, address: { ...x.address, pincode: pin } }));
     setErrs({ ...errs, "address.pincode": "" });
     if (pin.length === 6 && !f.address.state) {

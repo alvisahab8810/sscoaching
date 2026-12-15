@@ -31,7 +31,11 @@ export default route({
     applicant.lastLoginAt = new Date();
     await applicant.save();
 
-    startApplicantSession(res, applicant);
-    return { ok: true, user: { id: String(applicant._id), name: applicant.name, mobile: applicant.mobile } };
+    const token = startApplicantSession(res, applicant);
+    return {
+      ok: true, user: { id: String(applicant._id), name: applicant.name, mobile: applicant.mobile },
+      // The mobile app has no cookie jar and keeps the token itself (same as verify-otp)
+      ...(req.headers["x-source"] === "app" ? { token } : {}),
+    };
   },
 });
