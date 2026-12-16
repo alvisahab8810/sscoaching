@@ -10,6 +10,7 @@ import Offcanvas from "@/components/header/Offcanvas";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 import Footer from "@/components/footer/Footer";
 import { JOURNEY } from "@/components/OnlineAdmission/data";
+import { PackageCards } from "@/components/home/HomeAdmission";
 import { INCLUSION_ICONS } from "@/components/OnlineAdmission/Icons";
 import { api, rupee } from "@/components/OnlineAdmission/client";
 import { Dialog, Field } from "@/components/OnlineAdmission/ui";
@@ -62,7 +63,17 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
 
             {/* 10th and 12th as two separate products, each with its own Apply button */}
             <div className={s.prods}>
-              {["12", "10", ...(packages.test ? ["test"] : [])].map((id) => {
+              {/* Same cards as the home page */}
+              <div className={s.prodCards}>
+                <PackageCards
+                  packages={packages}
+                  points={inclusions.map((i) => i.title)}
+                  live={live}
+                  onNotify={(id) => { setChosen(id); setAsking(true); }}
+                />
+              </div>
+              {/* {["12", "10", ...(packages.test ? ["test"] : [])].map((id) => { */}
+              {(packages.test ? ["test"] : []).map((id) => {
                 const p = packages[id];
                 return (
                   <div key={id} className={`${s.prod} ${id === "test" ? s.prodTest : ""}`}>

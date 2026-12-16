@@ -155,3 +155,6 @@
   .heroGrid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr); }
   .hero h1 { font-size: 42px; }
 }
+
+/* package cards shared with the home page */
+.prodCards { grid-column: 1 / -1; min-width: 0; }
