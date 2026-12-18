@@ -19,7 +19,7 @@ const BANNERS = [
     title: "Join 1 Lakh+ Students On SS Coaching App Today",
   },
   {
-    src: "/assets/images/home/b2-mobile.png",
+    src: "/assets/images/home/b1.webp",
     href: "/nios-admission",
     external: false,
     alt: "SS Coaching faculty team offering expert support for NIOS students in Lucknow",
