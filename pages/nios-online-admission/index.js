@@ -70,6 +70,9 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   points={inclusions.map((i) => i.title)}
                   live={live}
                   onNotify={(id) => { setChosen(id); setAsking(true); }}
+                  // linkTo={(id) => `/nios-online-admission/login?next=${encodeURIComponent(`/nios-online-admission/start/${id}`)}`}
+                  // Straight to the steps + form, no login; the OTP is asked on "Send my details"
+                  linkTo={(id) => `/nios-online-admission/start/${id}`}
                 />
               </div>
               {/* {["12", "10", ...(packages.test ? ["test"] : [])].map((id) => { */}

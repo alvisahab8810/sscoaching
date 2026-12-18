@@ -34,6 +34,8 @@
 }
 .points li { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-family: "DM Sans", sans-serif; font-size: 16px; line-height: 24px; color: #6f6c78; }
 .points svg { width: 20px; height: 20px; margin-top: 2px; flex: none; color: #4caf50; }
+/* The first point ("Admission & Examination fee") is the longest: it takes the full first row */
+.points li:first-child { grid-column: 1 / -1; grid-row: 1; }
 
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid #cfcbda; }
 .price { font-family: "DM Sans", sans-serif; font-size: 32px; font-weight: 600; line-height: 1.25; color: #4f3df0; }

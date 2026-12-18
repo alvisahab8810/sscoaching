@@ -78,7 +78,7 @@ export default function NiosCourses() {
               </div>
               {shown.length ? (
                 <div className="ncl-grid">
-                  {shown.map((c) => <CourseCard key={c._id} course={c} onClick={() => openCourse(router)} />)}
+                  {shown.map((c) => <CourseCard key={c._id} course={c} onClick={() => openCourse(router, c)} />)}
                 </div>
               ) : (
                 <div className="ncl-empty">No courses here yet.</div>

@@ -50,7 +50,8 @@ export function toLogin(router) {
   router.replace("/nios-online-admission/login?next=" + encodeURIComponent(router.asPath));
 }
 
-export default function StudentShell({ title, me, loading, children }) {
+// guest: the page also works without a login (the start page asks for the OTP only on send)
+export default function StudentShell({ title, me, loading, guest, children }) {
   const router = useRouter();
   const logout = async () => {
     await api("POST", "/auth/logout").catch(() => {});
@@ -77,7 +78,7 @@ export default function StudentShell({ title, me, loading, children }) {
             )}
           </div>
         </div>
-        <div className={a.shell}>{loading || !me ? <Spinner /> : children}</div>
+        <div className={a.shell}>{loading || me === undefined || (!me && !guest) ? <Spinner /> : children}</div>
       </main>
       <Footer />
     </>

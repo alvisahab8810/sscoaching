@@ -663,7 +663,8 @@ export default function Header() {
     {/* {!pathname.startsWith("/dashboard") && <ResultsAnnouncementStrip />} */}
 
     {/* ── Breadcrumb ── */}
-    {pathname !== "/" && !pathname.startsWith("/dashboard") && (
+    {/* Public course page has its own "Back to Courses"; its breadcrumb would show the raw course id */}
+    {pathname !== "/" && !pathname.startsWith("/dashboard") && !pathname.startsWith("/nios-courses/course") && (
       <div className="container" style={{ padding: "10px 0 0" }}>
         <Breadcrumb />
       </div>

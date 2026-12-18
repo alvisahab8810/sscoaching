@@ -7,12 +7,15 @@ import { api } from "@/components/OnlineAdmission/client";
 import { Field, Spinner, cx } from "@/components/OnlineAdmission/ui";
 import PlacePick from "@/components/OnlineAdmission/PlacePick";
 import a from "@/components/OnlineAdmission/App.module.css";
+import { StartSteps, CourseInside, FormTrust } from "@/components/OnlineAdmission/StartInfo";
+import x from "@/components/OnlineAdmission/StartInfo.module.css";
 
 // Step 1 of the admission: basic details only. The file then reaches our team,
 // who call the student, fill the full form and open the documents step.
 export default function StartAdmission() {
   const router = useRouter();
-  const me = useStudent();
+  // The details can be filled without a login; the OTP is asked only when they are sent
+  const me = useStudent({ required: false });
   const cls = String(router.query.cls || "");
   const isTest = cls === "test";
   const klass = isTest ? "10" : cls;
@@ -21,6 +24,7 @@ export default function StartAdmission() {
   const [busy, setBusy] = useState(false);
   const [errs, setErrs] = useState({});
   const [block, setBlock] = useState("1");
+  const [pkg, setPkg] = useState({ price: 0, inclusions: [] }); // for the steps and the course panel
   const [f, setF] = useState({ full_name: "", father_name: "", mother_name: "", email: "", dob: "", address: {} });
   const [track, setTrack] = useState("");
   // Address dropdowns: states -> districts -> places (from the pincode list)
@@ -28,7 +32,7 @@ export default function StartAdmission() {
   const [optBusy, setOptBusy] = useState("");
 
   useEffect(() => {
-    if (!me) return;
+    if (me === undefined || !router.isReady) return;
     if (!["10", "12", "test"].includes(cls)) {
       router.replace("/nios-online-admission");
       return;
@@ -36,21 +40,27 @@ export default function StartAdmission() {
     if (["science", "commerce"].includes(router.query.track)) setTrack(router.query.track);
     (async () => {
       try {
-        const [cfg, mine] = await Promise.all([api("GET", "/config"), api("GET", "/my/applications")]);
+        const [cfg, mine] = await Promise.all([api("GET", "/config"), me ? api("GET", "/my/applications") : { applications: [] }]);
         setBlock(cfg.current_block || "1");
+        setPkg({ price: cfg.packages?.[klass]?.price || 0, inclusions: (cfg.inclusions || []).map((i) => i.title) });
         // A file already sent for this class: go straight to it
         const open = (mine.applications || []).find((x) => x.class === klass && x.status !== "cancelled" && !!x.is_test === isTest);
         if (open && open.status !== "draft") {
+          dropDraft();
           router.replace(`/nios-online-admission/app/${open.id}`);
           return;
         }
         const pre = open?.form || {};
-        setF({
-          full_name: pre.full_name || me.name || "", father_name: pre.father_name || "",
+        const saved = readDraft();
+        const form = saved || {
+          full_name: pre.full_name || me?.name || "", father_name: pre.father_name || "",
           mother_name: pre.mother_name || "", email: pre.email || "",
           dob: pre.dob || "", address: { ...(pre.address || {}) },
-        });
+        };
+        setF(form);
         setReady(true);
+        // Back from the OTP with the details filled before it: send them now
+        if (me && saved && router.query.send === "1") submit(form, cfg.current_block || "1");
       } catch (e) {
         if (e.status === 401) toLogin(router);
         else setError(e.message);
@@ -106,6 +116,31 @@ export default function StartAdmission() {
     </Field>
   );
 
+  // Details typed before the OTP, kept for this tab only
+  const draftKey = `oa_start_${cls}`;
+  function readDraft() {
+    try { return JSON.parse(sessionStorage.getItem(draftKey) || "null"); } catch { return null; }
+  }
+  function dropDraft() {
+    try { sessionStorage.removeItem(draftKey); } catch {}
+  }
+
+  async function submit(data, blk) {
+    setBusy(true);
+    try {
+      const body = { class: klass, stream: "1", block: blk, basic: data, ...(klass === "12" ? { track } : {}), ...(isTest ? { test: true } : {}) };
+      const r = await api("POST", "/my/applications", body);
+      dropDraft();
+      toast.success("Details sent. Our team will call you soon.");
+      router.replace(`/nios-online-admission/app/${r.id}`);
+    } catch (err) {
+      if (err.status === 401) return toLogin(router);
+      if (err.errors) setErrs(err.errors);
+      toast.error(err.message);
+      setBusy(false);
+    }
+  }
+
   const send = async (e) => {
     e.preventDefault();
     const local = {};
@@ -119,22 +154,17 @@ export default function StartAdmission() {
     if (!/^[1-9]\d{5}$/.test(f.address.pincode || "")) local["address.pincode"] = "Enter the 6-digit pincode";
     // if (klass === "12" && !track) local.track = "Choose Science or Commerce";
     if (Object.keys(local).length) { setErrs(local); return toast.error("Please fill the highlighted fields"); }
-    setBusy(true);
-    try {
-      const body = { class: klass, stream: "1", block, basic: f, ...(klass === "12" ? { track } : {}), ...(isTest ? { test: true } : {}) };
-      const r = await api("POST", "/my/applications", body);
-      toast.success("Details sent. Our team will call you soon.");
-      router.replace(`/nios-online-admission/app/${r.id}`);
-    } catch (err) {
-      if (err.status === 401) return toLogin(router);
-      if (err.errors) setErrs(err.errors);
-      toast.error(err.message);
-      setBusy(false);
+    // Not logged in: keep the details, verify the mobile number, then come back and send
+    if (!me) {
+      try { sessionStorage.setItem(draftKey, JSON.stringify(f)); } catch {}
+      router.push("/nios-online-admission/login?next=" + encodeURIComponent(`/nios-online-admission/start/${cls}?send=1`));
+      return;
     }
+    submit(f, block);
   };
 
   return (
-    <StudentShell title="Start admission" me={me}>
+    <StudentShell title="Start admission" me={me} guest>
       {error ? (
         <div className={a.card}>
           <h3>Could not start the admission</h3>
@@ -144,11 +174,16 @@ export default function StartAdmission() {
       ) : !ready ? (
         <Spinner />
       ) : (
+        <div className={x.layout}>
+        <StartSteps klass={klass} price={pkg.price} />
+        <div className={x.cols}>
+        <div className={x.formCol}>
         <form className={a.card} onSubmit={send} style={{ maxWidth: 560, margin: "0 auto" }}>
-          <span className={cx(a.tiny, a.muted)}>Step 1 of 4</span>
+          {/* <span className={cx(a.tiny, a.muted)}>Step 1 of 4</span> */}
+          <span className={cx(a.tiny, a.muted)}>Step 1 of 6</span>
           <h2 style={{ margin: "4px 0 6px" }}>Class {klass}th admission: your basic details</h2>
           <p className={cx(a.small, a.muted)} style={{ marginBottom: 14 }}>
-            Our team will call you on {me?.mobile}, fill the rest of your form with you and tell you which documents to upload.
+            Our team will call you on {me?.mobile || "your mobile number"}, fill the rest of your form with you and tell you which documents to upload.
           </p>
 
           {/* Stream is not asked at signup; the team sets it on the file.
@@ -197,9 +232,15 @@ export default function StartAdmission() {
               <input className={a.input} value={f.address.pincode || ""} onChange={setPin} inputMode="numeric" maxLength={6} autoComplete="postal-code" />
             </Field>
           </div>
-          <Field label="Mobile number" help="Your login number">
-            <input className={a.input} value={me?.mobile || ""} readOnly />
-          </Field>
+          {me ? (
+            <Field label="Mobile number" help="Your login number">
+              <input className={a.input} value={me.mobile || ""} readOnly />
+            </Field>
+          ) : (
+            <p className={cx(a.small, a.muted)} style={{ margin: "4px 0 12px" }}>
+              When you send your details, we verify your mobile number with an OTP.
+            </p>
+          )}
           <Field label="Email" optional err={errs.email} help="We send updates and your receipt here">
             <input className={a.input} type="email" autoComplete="email" value={f.email} onChange={set("email")} />
           </Field>
@@ -209,6 +250,11 @@ export default function StartAdmission() {
           </button>
           <p className={cx(a.tiny, a.muted)} style={{ marginTop: 8 }}>No payment now. You pay only after your documents are verified.</p>
         </form>
+        <FormTrust />
+        </div>
+        <CourseInside klass={klass} inclusions={pkg.inclusions} />
+        </div>
+        </div>
       )}
     </StudentShell>
   );

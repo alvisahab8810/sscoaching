@@ -15,6 +15,8 @@ const NiosNotificationSchema = new mongoose.Schema(
     isNew:       { type: Boolean, default: false },           // NIOS "new" badge
     isHidden:    { type: Boolean, default: false },           // manual override
     pinned:      { type: Boolean, default: false },           // force to the top
+    // When the app push for this row went out (or was skipped); null = not yet
+    pushedAt:    { type: Date, default: null },
   },
   { timestamps: true }
 );

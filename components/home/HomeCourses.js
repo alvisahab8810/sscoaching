@@ -30,10 +30,16 @@ export const SECTIONS = [
 const rank = (c) => (c.courseType === "bundle" ? (/\bpro\b/i.test(c.title || "") ? 0 : 1) : 2);
 export const sortCourses = (list) => [...list].sort((a, b) => rank(a) - rank(b));
 
-// Card click: the dashboard when signed in, otherwise the login page
-export const openCourse = (router) => {
+// Card click: the course detail. Signed-in students see it inside the dashboard;
+// guests get the public detail page and are asked to sign in only on Buy Now.
+// export const openCourse = (router) => {
+//   const token = typeof window !== "undefined" && localStorage.getItem("studentToken");
+//   router.push(token ? "/student/dashboard" : "/student/login");
+// };
+export const openCourse = (router, course) => {
   const token = typeof window !== "undefined" && localStorage.getItem("studentToken");
-  router.push(token ? "/student/dashboard" : "/student/login");
+  if (!course?._id) return router.push(token ? "/student/dashboard" : "/student/login");
+  router.push(token ? `/student/dashboard?tab=courses&detailId=${course._id}` : `/nios-courses/course/${course._id}`);
 };
 
 // Courses store the batch as "Class 10" / "Class 12"; the cards show it ordinal.
@@ -145,7 +151,7 @@ export default function HomeCourses() {
       .finally(() => setLoading(false));
   }, []);
 
-  const handleClick = () => openCourse(router);
+  const handleClick = (course) => openCourse(router, course);
 
   if (loading || !courses.length) return null;
 

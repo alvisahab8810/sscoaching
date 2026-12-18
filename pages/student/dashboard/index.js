@@ -1093,7 +1093,7 @@ function CourseCard({ course, onEnrolled, onOpen, openDetail }) {
 /* ════════════════════════════════════════
    COURSE DETAIL PAGE (pre-purchase)
 ════════════════════════════════════════ */
-function CourseDetailPage({ courseId, onEnrolled, onBack, onOpenPlayer }) {
+export function CourseDetailPage({ courseId, onEnrolled, onBack, onOpenPlayer }) {
   const router = useRouter();
   const [course, setCourse]         = useState(null);
   const [loading, setLoading]       = useState(true);
@@ -1204,10 +1204,17 @@ function CourseDetailPage({ courseId, onEnrolled, onBack, onOpenPlayer }) {
   const handleBuyNow = (e) => {
     e.stopPropagation();
     localStorage.setItem("ss_checkout_cart", JSON.stringify([course]));
+    // Guest (public course page): sign in first, then straight to checkout
+    if (!localStorage.getItem("studentToken")) { router.push("/student/login?next=" + encodeURIComponent("/student/checkout")); return; }
     router.push("/student/checkout");
   };
 
   const handleFreeEnroll = async () => {
+    // Guest (public course page): sign in first, then back to this course in the dashboard
+    if (!localStorage.getItem("studentToken")) {
+      router.push("/student/login?next=" + encodeURIComponent(`/student/dashboard?tab=courses&detailId=${course._id}`));
+      return;
+    }
     setEnrolling(true);
     try {
       const token = localStorage.getItem("studentToken");

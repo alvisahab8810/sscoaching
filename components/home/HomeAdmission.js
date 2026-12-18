@@ -14,7 +14,7 @@ const PRODUCTS = [
 ];
 // Shown until the config has loaded
 const POINTS = [
-  "Admission", "TMA support", "Practical support", "Live classes", "Recorded classes",
+  "Admission & Examination fee", "TMA support", "Practical support", "Live classes", "Recorded classes",
   "Study material in PDF", "Important question banks", "Previous question papers", "Doubt clearing sessions",
 ];
 const BUNNY_LIBRARY = "687989";
@@ -104,7 +104,8 @@ function DemoModal({ courseId, title, onClose }) {
  * onNotify: while admissions are not live, the arrow calls this with the class
  * instead of opening a page.
  */
-export function PackageCards({ packages, points, live, onNotify }) {
+// linkTo(id): where the card arrow goes (default: the start page)
+export function PackageCards({ packages, points, live, onNotify, linkTo }) {
   const [courses, setCourses] = useState([]);
   const [demo, setDemo] = useState(null);
 
@@ -145,7 +146,7 @@ export function PackageCards({ packages, points, live, onNotify }) {
 
                 <h3 className={s.title}>{title}</h3>
 
-                <ul className={s.points} style={{ "--rows": Math.ceil(points.length / 2) }}>
+                <ul className={s.points} style={{ "--rows": 1 + Math.ceil((points.length - 1) / 2) }}>
                   {points.map((t) => (
                     <li key={t}><MdCheckCircle aria-hidden="true" /><span>{t}</span></li>
                   ))}
@@ -160,7 +161,8 @@ export function PackageCards({ packages, points, live, onNotify }) {
                     </button>
                   ) : (
                     <Link
-                      href={live ? `/nios-online-admission/start/${id}` : "/nios-online-admission"}
+                      // href={live ? `/nios-online-admission/start/${id}` : "/nios-online-admission"}
+                      href={linkTo ? linkTo(id) : live ? `/nios-online-admission/start/${id}` : "/nios-online-admission"}
                       className={s.go}
                       aria-label={`Take admission: ${title}`}
                     >
@@ -197,6 +199,7 @@ export default function HomeAdmission() {
           packages={cfg?.packages}
           points={cfg?.inclusions?.length ? cfg.inclusions.map((i) => i.title) : POINTS}
           live={cfg?.launch_mode === "live"}
+          linkTo={(id) => `/nios-online-admission?c=${id}`}
         />
       </div>
     </section>

@@ -10,6 +10,10 @@ const NiosSyncStateSchema = new mongoose.Schema(
     lastTryAt:  { type: Date, default: null },   // last attempt, success or not
     lastError:  { type: String, default: "" },
     lastCount:  { type: Number, default: 0 },
+    // App push of new NIOS notifications (lib/niosPush.js)
+    pushStartedAt: { type: Date, default: null },  // first run: older rows marked as sent
+    lastPushAt:    { type: Date, default: null },
+    lastPushCount: { type: Number, default: 0 },
   },
   { timestamps: true }
 );

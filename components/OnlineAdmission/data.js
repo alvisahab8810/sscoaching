@@ -7,7 +7,7 @@ export const PACKAGES = {
 };
 
 export const INCLUSIONS = [
-  { key: "admission", title: "Admission", text: "" },
+  { key: "admission", title: "Admission & Examination fee", text: "" },
   { key: "tma", title: "TMA support", text: "" },
   { key: "practical", title: "Practical support", text: "" },
   { key: "live", title: "Live classes", text: "" },
