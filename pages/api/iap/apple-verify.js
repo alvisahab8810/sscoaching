@@ -13,6 +13,8 @@ import Course from "@/models/CourseModel";
 import Enrollment from "@/models/EnrollmentModel";
 import jwt from "jsonwebtoken";
 import { rewardReferral } from "@/lib/referral";
+import StudentUser from "@/models/StudentUser";
+import { tryGenerateAndSendInvoice } from "@/lib/completeEnrollment";
 import {
   BUNDLE_ID,
   accountTokenForStudent,
@@ -43,13 +45,15 @@ async function enrolFromTransaction(jws, studentId) {
   if (String(tx.appAccountToken || "").toLowerCase() !== accountTokenForStudent(studentId))
     return { ...base, success: false, otherAccount: true, error: "This purchase belongs to another SS Coaching account" };
 
-  const course = await Course.findById(courseId).select("_id isFree").lean();
+  // const course = await Course.findById(courseId).select("_id isFree").lean();
+  const course = await Course.findById(courseId).select("_id isFree title subject batch").lean();
   if (!course) return { ...base, success: false, error: "Course not found" };
 
   // Apple reports price in milli-units of the storefront currency
   const amountPaid = tx.currency === "INR" && tx.price ? Math.round(tx.price / 1000) : 0;
   try {
-    await Enrollment.create({
+    // await Enrollment.create({
+    const enrollment = await Enrollment.create({
       student:   studentId,
       course:    courseId,
       type:      "paid",
@@ -57,11 +61,24 @@ async function enrolFromTransaction(jws, studentId) {
       paymentId: String(tx.transactionId),
       amountPaid,
       source:    "app",
+      iapEnv:    tx.environment || "",
     });
     await Course.findByIdAndUpdate(courseId, { $inc: { enrolledCount: 1 } });
     // Sandbox (TestFlight) purchases are not real money, so they earn no referral reward.
     if (tx.environment !== "Sandbox") {
       await rewardReferral(studentId, tx.price ? Math.round(tx.price / 1000) : 0, `apple:${tx.transactionId}`);
+      // Invoice (and email) for real purchases, like Razorpay ones
+      const s = await StudentUser.findById(studentId).select("name phone email").lean();
+      await tryGenerateAndSendInvoice({
+        enrollment,
+        course,
+        student: { id: studentId, name: s?.name || "", phone: s?.phone || "", email: s?.email || "" },
+        invoiceData: {
+          orderId: enrollment.orderId, paymentId: enrollment.paymentId,
+          subtotal: amountPaid, discount: 0, couponCode: "", walletUsed: 0,
+          total: amountPaid, paymentMethod: "Apple In-App Purchase",
+        },
+      });
     }
     return { ...base, success: true, environment: tx.environment };
   } catch (err) {

@@ -33,13 +33,17 @@ function fmtTime(d) {
 const KIND = {
   real:  { label: "Paid (Razorpay)", counted: true },
   test:  { label: "₹1 test payment", counted: false },
-  apple: { label: "Apple in-app (iPhone)", counted: false },
+  // apple: { label: "Apple in-app (iPhone)", counted: false },
+  apple: { label: "Apple in-app (iPhone)", counted: true },
+  appleTest: { label: "iPhone TestFlight test", counted: false },
   free:  { label: "Free", counted: false },
 };
 const KIND_NOTE = {
   real:  "Money received through Razorpay on the website and the Android app.",
   test:  "₹1 payments made by the team to test the payment page. Not real sales.",
-  apple: "Bought inside the iPhone app. The iOS app is not live on the App Store yet, so these are TestFlight test purchases (no real money). Once it is live, Apple pays this money out separately after its commission.",
+  // apple: "Bought inside the iPhone app. The iOS app is not live on the App Store yet, so these are TestFlight test purchases (no real money). Once it is live, Apple pays this money out separately after its commission.",
+  apple: "Bought inside the iPhone app from the App Store. Amount is the price the student paid; Apple pays it out separately after its commission.",
+  appleTest: "Purchases made by the team in the TestFlight test app. No real money.",
   free:  "Free courses, or a coupon that made the course free.",
 };
 
@@ -108,7 +112,7 @@ const TABS = [
 function OverviewTab({ data }) {
   const o = data.overview;
   const rows = [
-    ["Revenue collected", "Real money received through Razorpay. Test payments are not included.", "revenue", inr],
+    ["Revenue collected", "Real money received through Razorpay and iPhone App Store purchases. Test payments are not included.", "revenue", inr],
     ["Successful payments", "Number of real course purchases.", "payments", num],
     ["Students who paid", "Different students who bought at least one course.", "payingStudents", num],
     ["Free enrollments", "Students who joined a free course.", "freeEnrollments", num],
@@ -256,13 +260,21 @@ function RevenueTab({ data }) {
       data.enrollments.filter(
         (r) =>
           r.kind !== "free" &&
-          (show === "all" || (show === "real" ? r.kind === "real" : r.kind !== "real")) &&
+          // (show === "all" || (show === "real" ? r.kind === "real" : r.kind !== "real")) &&
+          (show === "all" || (show === "real" ? KIND[r.kind]?.counted : !KIND[r.kind]?.counted)) &&
           matches(term, [r.studentName, r.studentPhone, r.studentEmail, r.courseTitle, r.invoice, r.coupon])
       ),
     [data.enrollments, show, term]
   );
   const paymentsTotal = payments.reduce((a, r) => a + r.amount, 0);
-  const realType = data.paymentTypes.find((t) => t.kind === "real") || { count: 0, amount: 0, students: 0 };
+  // const realType = data.paymentTypes.find((t) => t.kind === "real") || { count: 0, amount: 0, students: 0 };
+  // Razorpay + real App Store purchases
+  const counted = data.paymentTypes.filter((t) => KIND[t.kind]?.counted);
+  const realType = {
+    count: counted.reduce((a, t) => a + t.count, 0),
+    amount: counted.reduce((a, t) => a + t.amount, 0),
+    students: data.overview?.all?.payingStudents ?? counted.reduce((a, t) => a + t.students, 0),
+  };
 
   const totals = data.monthly.reduce(
     (a, m) => ({
@@ -318,7 +330,7 @@ function RevenueTab({ data }) {
         </div>
       </Section>
 
-      <Section title="Month-wise revenue" desc="Real Razorpay payments only, split by where the student paid.">
+      <Section title="Month-wise revenue" desc="Real payments only (Razorpay and App Store), split by where the student paid. App = Android and iPhone.">
         <div className="an-table-wrap">
           <table className="an-table">
             <thead>
@@ -594,7 +606,7 @@ function StudentsTab({ data }) {
     ["Signed up on the website", s.web, "Account created on sscoaching.in."],
     ["Enrolled in at least one course", s.enrolled, "Paid, free or test enrollment."],
     ["Not enrolled in any course", s.notEnrolled, "Registered but have not joined a course yet."],
-    ["Paid for a course", s.paying, "Made at least one real Razorpay payment."],
+    ["Paid for a course", s.paying, "Made at least one real payment (Razorpay or App Store)."],
   ];
 
   return (
@@ -752,7 +764,7 @@ function CoursesTab({ data }) {
   return (
     <Section
       title="Course-wise enrollments and revenue"
-      desc="Counted from the actual enrollments, highest revenue first. Revenue is real Razorpay payments only."
+      desc="Counted from the actual enrollments, highest revenue first. Revenue is real payments only (Razorpay and App Store)."
       right={
         <CsvButton
           onClick={() =>

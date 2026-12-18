@@ -29,6 +29,9 @@ const nextConfig = {
         destination: "/nios-hall-ticket",
         permanent: true,
       },
+      // Admission start page moved to course-style URLs (lib/onlineAdmission/startUrl.js); /start/test stays
+      { source: "/nios-online-admission/start/10", destination: "/nios-online-courses/class10th/complete-package", permanent: true },
+      { source: "/nios-online-admission/start/12", destination: "/nios-online-courses/class12th/complete-package", permanent: true },
     ];
   },
 };

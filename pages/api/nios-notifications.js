@@ -5,7 +5,8 @@ import {
   getLatestNotifications,
   REFRESH_INTERVAL_MS,
 } from "@/lib/niosNotifications";
-import { pushNewNiosNotifications } from "@/lib/niosPush";
+// NIOS push to the app removed (2026-12-18)
+// import { pushNewNiosNotifications } from "@/lib/niosPush";
 
 // A failed scrape should not be retried on every single page view.
 const RETRY_AFTER_FAILURE_MS = 10 * 60 * 1000; // 10 minutes
@@ -29,7 +30,7 @@ async function runSync() {
         { $set: { lastSyncAt: new Date(), lastError: "", lastCount: stats.total } }
       );
       // New ones go to the students' phones (production server only)
-      await pushNewNiosNotifications().catch((e) => console.error("nios push:", e.message));
+      // await pushNewNiosNotifications().catch((e) => console.error("nios push:", e.message));
       return stats;
     } catch (err) {
       // The previously stored notifications stay untouched, so the section

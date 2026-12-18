@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { courseUrl } from "@/lib/courseUrl";
 import { toast } from "sonner";
 import { useRouter } from "next/router";
 import Head from "next/head";
@@ -475,7 +476,11 @@ export default function StudentDashboard() {
                 }}
                 openDetail={(id) => {
                   setDetailCourseId(id);
-                  router.replace({ pathname: router.pathname, query: { tab:"courses", detailId:id } }, undefined, { shallow:true });
+                  // router.replace({ pathname: router.pathname, query: { tab:"courses", detailId:id } }, undefined, { shallow:true });
+                  // Address bar shows /nios-online-courses/class10th/yash-pro-batch; that page opens this view again on refresh
+                  const c = courses.find((x) => String(x._id) === String(id));
+                  const pretty = c ? courseUrl(c) : "";
+                  router.replace({ pathname: router.pathname, query: { tab:"courses", detailId:id } }, pretty.startsWith("/nios-online-courses/") ? pretty : undefined, { shallow:true });
                 }}
               />
             )}

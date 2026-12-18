@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { courseUrl } from "@/lib/courseUrl";
 import { useRouter } from "next/router";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
@@ -39,7 +40,11 @@ export const sortCourses = (list) => [...list].sort((a, b) => rank(a) - rank(b))
 export const openCourse = (router, course) => {
   const token = typeof window !== "undefined" && localStorage.getItem("studentToken");
   if (!course?._id) return router.push(token ? "/student/dashboard" : "/student/login");
-  router.push(token ? `/student/dashboard?tab=courses&detailId=${course._id}` : `/nios-courses/course/${course._id}`);
+  // router.push(token ? `/student/dashboard?tab=courses&detailId=${course._id}` : `/nios-courses/course/${course._id}`);
+  // Readable URL (/nios-online-courses/class10th/yash-pro-batch); signed in, it opens in the dashboard with that URL shown
+  const pretty = courseUrl(course);
+  if (token) router.push(`/student/dashboard?tab=courses&detailId=${course._id}`, pretty.startsWith("/nios-online-courses/") ? pretty : undefined);
+  else router.push(pretty);
 };
 
 // Courses store the batch as "Class 10" / "Class 12"; the cards show it ordinal.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { startUrl, clsFromKlass } from "@/lib/onlineAdmission/startUrl";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
@@ -16,7 +17,9 @@ export default function StartAdmission() {
   const router = useRouter();
   // The details can be filled without a login; the OTP is asked only when they are sent
   const me = useStudent({ required: false });
-  const cls = String(router.query.cls || "");
+  // const cls = String(router.query.cls || "");
+  // Opened as /nios-online-courses/class10th/complete-package (klass) or the old /start/test (cls)
+  const cls = String(router.query.cls || clsFromKlass(router.query.klass) || "");
   const isTest = cls === "test";
   const klass = isTest ? "10" : cls;
   const [ready, setReady] = useState(false);
@@ -157,7 +160,8 @@ export default function StartAdmission() {
     // Not logged in: keep the details, verify the mobile number, then come back and send
     if (!me) {
       try { sessionStorage.setItem(draftKey, JSON.stringify(f)); } catch {}
-      router.push("/nios-online-admission/login?next=" + encodeURIComponent(`/nios-online-admission/start/${cls}?send=1`));
+      // router.push("/nios-online-admission/login?next=" + encodeURIComponent(`/nios-online-admission/start/${cls}?send=1`));
+      router.push("/nios-online-admission/login?next=" + encodeURIComponent(startUrl(cls, "send=1")));
       return;
     }
     submit(f, block);

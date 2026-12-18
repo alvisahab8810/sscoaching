@@ -61,8 +61,15 @@ InvoiceSchema.pre("save", async function (next) {
   if (this.invoiceNumber) return next();
   try {
     const year  = new Date().getFullYear();
-    const count = await mongoose.model("Invoice").countDocuments();
-    const seq   = String(count + 1).padStart(4, "0");
+    // const count = await mongoose.model("Invoice").countDocuments();
+    // const seq   = String(count + 1).padStart(4, "0");
+    // Count + 1 repeated an existing number once any invoice was deleted
+    // (duplicate key, so the invoice was never made). Next after the highest.
+    const last = await mongoose.model("Invoice")
+      .find({ invoiceNumber: { $regex: `^SS-${year}-\\d+$` } })
+      .select("invoiceNumber").lean();
+    const max = last.reduce((m, x) => Math.max(m, Number(String(x.invoiceNumber).split("-").pop()) || 0), 0);
+    const seq   = String(max + 1).padStart(4, "0");
     this.invoiceNumber = `SS-${year}-${seq}`;
     next();
   } catch (err) { next(err); }

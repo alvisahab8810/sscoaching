@@ -1,54 +1,25 @@
-// Public course detail (/nios-courses/course/<id>), opened from the course cards
-// for visitors who are not signed in. Same detail view as the student dashboard;
-// sign-in is asked only on Buy Now / Enroll.
-import { useEffect } from "react";
-import Head from "next/head";
-import { useRouter } from "next/router";
-import Header from "@/components/header/Header";
-import Offcanvas from "@/components/header/Offcanvas";
-import BranchContactCanvas from "@/components/header/BranchContactCanvas";
-import Footer from "@/components/footer/Footer";
-import { CourseDetailPage } from "@/pages/student/dashboard";
+// Old public course URL (/nios-courses/course/<id>): sends a course with a readable
+// URL there; otherwise shows the same view (components/PublicCourse.js).
+import PublicCourse from "@/components/PublicCourse";
+import { courseUrl } from "@/lib/courseUrl";
+import dbConnect from "@/lib/dbConnect";
+import Course from "@/models/CourseModel";
 
-export default function PublicCourse() {
-  const router = useRouter();
-  const { id } = router.query;
-
-  // Already signed in: show it inside the dashboard, where Start Learning works
-  useEffect(() => {
-    if (id && localStorage.getItem("studentToken")) {
-      router.replace(`/student/dashboard?tab=courses&detailId=${id}`);
-    }
-  }, [id, router]);
-
-  const back = () => (window.history.length > 1 ? router.back() : router.push("/"));
-
-  return (
-    <>
-      <Head>
-        <title>NIOS Online Course | SS Coaching</title>
-      </Head>
-      <Header />
-      <Offcanvas />
-      <BranchContactCanvas />
-      <main style={{ background: "#f6f7fb", padding: "24px 0 48px" }}>
-        <div className="container">
-          {id && (
-            <CourseDetailPage
-              courseId={id}
-              onBack={back}
-              onEnrolled={() => router.push(`/student/dashboard?tab=courses&detailId=${id}`)}
-              onOpenPlayer={(cid) => router.push(`/student/dashboard?tab=courses&courseId=${cid}`)}
-            />
-          )}
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
+export default function OldPublicCourse() {
+  return <PublicCourse />;
 }
 
-// Rendered per request: the site header reads the path
-export async function getServerSideProps() {
+// Rendered per request: the site header reads the path.
+// A course with a readable URL is sent there (/nios-online-courses/class10th/yash-pro-batch).
+export async function getServerSideProps({ params }) {
+  try {
+    const id = String(params?.id || "");
+    if (/^[a-f0-9]{24}$/i.test(id)) {
+      await dbConnect();
+      const c = await Course.findOne({ _id: id, status: "published" }).select("title batch className").lean();
+      const url = c ? courseUrl(c) : "";
+      if (url.startsWith("/nios-online-courses/")) return { redirect: { destination: url, permanent: true } };
+    }
+  } catch {}
   return { props: {} };
 }

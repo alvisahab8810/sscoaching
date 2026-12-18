@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { startUrl, clsFromKlass } from "@/lib/onlineAdmission/startUrl";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
@@ -103,7 +104,7 @@ function Overview({ app, reload }) {
                 <h3>Send your basic details</h3>
                 <p className={`${a.muted} ${a.small}`} style={{ marginTop: 6 }}>Tell us your name and your parents' names. Our team will call you and fill the rest of the form with you.</p>
                 {/* Old flow: <Link href={`${base}/edit/1`}>Continue the form</Link> */}
-                <Link href={`/nios-online-admission/start/${app.is_test ? "test" : app.class}`} className={`${a.btn} ${a.lime} ${a.block}`}>Continue</Link>
+                <Link href={startUrl(app.is_test ? "test" : app.class)} className={`${a.btn} ${a.lime} ${a.block}`}>Continue</Link>
               </div>
             )}
             {s === "changes_requested" && (

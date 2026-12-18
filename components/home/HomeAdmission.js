@@ -2,6 +2,7 @@
 // the stats row. Prices and the included points come from the public admission
 // config, the banner and free demos from the Pro batch that goes with the package.
 import { useEffect, useState } from "react";
+import { startUrl, clsFromKlass } from "@/lib/onlineAdmission/startUrl";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { FiArrowRight, FiX } from "react-icons/fi";
@@ -162,7 +163,7 @@ export function PackageCards({ packages, points, live, onNotify, linkTo }) {
                   ) : (
                     <Link
                       // href={live ? `/nios-online-admission/start/${id}` : "/nios-online-admission"}
-                      href={linkTo ? linkTo(id) : live ? `/nios-online-admission/start/${id}` : "/nios-online-admission"}
+                      href={linkTo ? linkTo(id) : live ? startUrl(id) : "/nios-online-admission"}
                       className={s.go}
                       aria-label={`Take admission: ${title}`}
                     >
@@ -199,7 +200,8 @@ export default function HomeAdmission() {
           packages={cfg?.packages}
           points={cfg?.inclusions?.length ? cfg.inclusions.map((i) => i.title) : POINTS}
           live={cfg?.launch_mode === "live"}
-          linkTo={(id) => `/nios-online-admission?c=${id}`}
+          // Cards open the class start page directly (default of PackageCards)
+          // linkTo={(id) => `/nios-online-admission?c=${id}`}
         />
       </div>
     </section>

@@ -37,6 +37,8 @@ export default function AdminInvoicesPage({ admin }) {
   // Filters
   const [search, setSearch]     = useState("");
   const [status, setStatus]     = useState("all");
+  // Payment method: Razorpay, Apple In-App Purchase, Free ...
+  const [method, setMethod]     = useState("all");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate]     = useState("");
 
@@ -53,6 +55,7 @@ export default function AdminInvoicesPage({ admin }) {
       const params = new URLSearchParams({
         page, limit: 20,
         ...(status !== "all" && { status }),
+        ...(method !== "all" && { method }),
         ...(search   && { search }),
         ...(fromDate && { from: fromDate }),
         ...(toDate   && { to: toDate }),
@@ -66,7 +69,7 @@ export default function AdminInvoicesPage({ admin }) {
       } else { toast.error("Failed to load invoices"); }
     } catch { toast.error("Network error"); }
     finally   { setLoading(false); }
-  }, [status, search, fromDate, toDate]);
+  }, [status, method, search, fromDate, toDate]);
 
   useEffect(() => { fetchInvoices(1); }, [fetchInvoices]);
 
@@ -95,6 +98,7 @@ export default function AdminInvoicesPage({ admin }) {
     try {
       const params = new URLSearchParams({
         ...(status !== "all" && { status }),
+        ...(method !== "all" && { method }),
         ...(search   && { search }),
         ...(fromDate && { from: fromDate }),
         ...(toDate   && { to: toDate }),
@@ -126,6 +130,7 @@ export default function AdminInvoicesPage({ admin }) {
     try {
       const params = new URLSearchParams({
         ...(status !== "all" && { status }),
+        ...(method !== "all" && { method }),
         ...(search   && { search }),
         ...(fromDate && { from: fromDate }),
         ...(toDate   && { to: toDate }),
@@ -184,9 +189,9 @@ export default function AdminInvoicesPage({ admin }) {
     finally   { setUpdatingStatus(false); }
   };
 
-  const clearFilters = () => { setSearch(""); setStatus("all"); setFromDate(""); setToDate(""); };
+  const clearFilters = () => { setSearch(""); setStatus("all"); setMethod("all"); setFromDate(""); setToDate(""); };
 
-  const hasFilters = search || status !== "all" || fromDate || toDate;
+  const hasFilters = search || status !== "all" || method !== "all" || fromDate || toDate;
 
   return (
     <>
@@ -250,6 +255,14 @@ export default function AdminInvoicesPage({ admin }) {
                     <option value="paid">Paid</option>
                     <option value="refunded">Refunded</option>
                     <option value="cancelled">Cancelled</option>
+                  </select>
+                  <select className="inv-select" value={method} onChange={(e) => setMethod(e.target.value)}>
+                    <option value="all">All Payments</option>
+                    <option value="Razorpay">Razorpay</option>
+                    <option value="Apple In-App Purchase">Apple In-App Purchase</option>
+                    <option value="Wallet">Wallet</option>
+                    <option value="free">Free / Coupon</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
                   </select>
                   <input type="date" className="inv-date-input" value={fromDate} onChange={(e) => setFromDate(e.target.value)} title="From date" />
                   <input type="date" className="inv-date-input" value={toDate}   onChange={(e) => setToDate(e.target.value)}   title="To date" />

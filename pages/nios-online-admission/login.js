@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { startUrl, clsFromKlass } from "@/lib/onlineAdmission/startUrl";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { FiCheckCircle } from "react-icons/fi";
@@ -11,12 +12,13 @@ import { api, rupee } from "@/components/OnlineAdmission/client";
 import s from "@/components/OnlineAdmission/OnlineAdmission.module.css";
 
 // Only same-site paths inside the admission app are accepted as `next`.
-const safeNext = (n) => (typeof n === "string" && n.startsWith("/nios-online-admission") && !n.startsWith("//") ? n : "/nios-online-admission/my");
+// const safeNext = (n) => (typeof n === "string" && n.startsWith("/nios-online-admission") && !n.startsWith("//") ? n : "/nios-online-admission/my");
+const safeNext = (n) => (typeof n === "string" && (n.startsWith("/nios-online-admission") || n.startsWith("/nios-online-courses/")) && !n.startsWith("//") ? n : "/nios-online-admission/my");
 
 export default function NiosOnlineAdmissionLogin() {
   const router = useRouter();
   const next = safeNext(router.query.next);
-  const cls = router.query.c || (next.match(/\/start\/(10|12|test)/) || [])[1];
+  const cls = router.query.c || (next.match(/\/start\/(10|12|test)/) || [])[1] || clsFromKlass((next.match(/\/nios-online-courses\/(class1[02]th)\//) || [])[1]) || undefined;
   const [packages, setPackages] = useState(PACKAGES);
   const pkg = packages[cls] || null;
   const [step, setStep] = useState("mobile"); // mobile -> otp

@@ -17,6 +17,7 @@ export default async function handler(req, res) {
         page     = 1,
         limit    = 20,
         status,
+        method,
         search,
         from,
         to,
@@ -26,6 +27,12 @@ export default async function handler(req, res) {
 
       // Filter by status
       if (status && status !== "all") query.status = status;
+      // Payment method filter ("free" = Free Course + 100% coupon)
+      if (method && method !== "all") {
+        if (method === "free") query.paymentMethod = { $in: ["Free Course", "Coupon (100% Discount)"] };
+        else if (method === "Razorpay") query.paymentMethod = { $in: ["Razorpay", null, ""] };
+        else query.paymentMethod = method;
+      }
 
       // Filter by date range
       if (from || to) {

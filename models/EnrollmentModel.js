@@ -12,6 +12,8 @@ const EnrollmentSchema = new mongoose.Schema({
   discount:  { type: Number, default: 0 },
   status:    { type: String, enum: ["active", "expired", "refunded"], default: "active" },
   source:    { type: String, enum: ["web", "app"], default: "web" },
+  // Apple purchases: "Production" or "Sandbox" (TestFlight, no real money)
+  iapEnv:    { type: String, default: "" },
 
   deliveryInfo: {
   fullName: String, phone: String, email: String,

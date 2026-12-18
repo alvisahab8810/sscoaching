@@ -15,11 +15,17 @@ export default async function handler(req, res) {
   if (!requireAdminApi(req, "invoices")) return res.status(401).json({ error: "Unauthorized" });
 
   await dbConnect();
-  const { status, search, from, to } = req.query;
+  const { status, method, search, from, to } = req.query;
 
   // Same filters as GET /api/invoices
   const query = {};
   if (status && status !== "all") query.status = status;
+  // Payment method filter ("free" = Free Course + 100% coupon)
+  if (method && method !== "all") {
+    if (method === "free") query.paymentMethod = { $in: ["Free Course", "Coupon (100% Discount)"] };
+    else if (method === "Razorpay") query.paymentMethod = { $in: ["Razorpay", null, ""] };
+    else query.paymentMethod = method;
+  }
   if (from || to) {
     query.issuedAt = {};
     if (from) query.issuedAt.$gte = new Date(from);

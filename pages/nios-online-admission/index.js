@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { startUrl, clsFromKlass } from "@/lib/onlineAdmission/startUrl";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -24,7 +25,8 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
   // Class 12: Science or Commerce decides the Pro batch unlocked after payment
   const [track, setTrack] = useState("");
   const pkg = packages[chosen];
-  const startHref = chosen === "12" ? `/nios-online-admission/start/12${track ? `?track=${track}` : ""}` : `/nios-online-admission/start/${chosen}`;
+  // const startHref = chosen === "12" ? `/nios-online-admission/start/12${track ? `?track=${track}` : ""}` : `/nios-online-admission/start/${chosen}`;
+  const startHref = startUrl(chosen, chosen === "12" && track ? `track=${track}` : "");
 
   useEffect(() => {
     if (["10", "12"].includes(router.query.c)) setChosen(router.query.c);
@@ -72,7 +74,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                   onNotify={(id) => { setChosen(id); setAsking(true); }}
                   // linkTo={(id) => `/nios-online-admission/login?next=${encodeURIComponent(`/nios-online-admission/start/${id}`)}`}
                   // Straight to the steps + form, no login; the OTP is asked on "Send my details"
-                  linkTo={(id) => `/nios-online-admission/start/${id}`}
+                  linkTo={(id) => startUrl(id)}
                 />
               </div>
               {/* {["12", "10", ...(packages.test ? ["test"] : [])].map((id) => { */}
@@ -91,7 +93,7 @@ export default function NiosOnlineAdmission({ live, packages, inclusions }) {
                       </ul>
                     )}
                     {live ? (
-                      <Link href={`/nios-online-admission/start/${id}`} className={`${s.btn} ${s.lime}`}>
+                      <Link href={startUrl(id)} className={`${s.btn} ${s.lime}`}>
                         Apply for {p.label}
                       </Link>
                     ) : (

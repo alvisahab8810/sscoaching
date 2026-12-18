@@ -53,18 +53,28 @@ const monthLabel = (ym) => {
  *
  *   real   paid through Razorpay (website or Android app)
  *   test   ₹1 Razorpay payments made while testing the payment flow
- *   apple  bought inside the iPhone app. Apple collects that money and pays
- *          it out later, so it is never part of the Razorpay figure. Until
- *          the iOS app is live on the App Store these are TestFlight
- *          purchases, which are not real money.
+ *   apple  bought inside the iPhone app (App Store, real money). Apple collects
+ *          it and pays it out later after its commission. Counted in revenue.
+ *   appleTest  iPhone TestFlight (Apple sandbox) purchase, no real money.
  *   free   free course or 100% coupon
  */
 function paymentKind(e) {
   if (e.type !== "paid" || !(e.amountPaid > 0)) return "free";
-  if (String(e.orderId || "").startsWith("apple:")) return "apple";
+  // if (String(e.orderId || "").startsWith("apple:")) return "apple";
+  if (String(e.orderId || "").startsWith("apple:")) return isAppleSandbox(e) ? "appleTest" : "apple";
   if (e.amountPaid <= 1) return "test";
   return "real";
 }
+
+// TestFlight purchase: stored by apple-verify (iapEnv); older ones are told
+// apart by Apple's sandbox transaction ids (2000001...).
+function isAppleSandbox(e) {
+  if (e.iapEnv) return e.iapEnv === "Sandbox";
+  return /^2000001/.test(String(e.paymentId || ""));
+}
+// Money that counts as revenue: Razorpay and real App Store purchases.
+const isRevenue = (r) => r.kind === "real" || r.kind === "apple";
+const isTestKind = (r) => r.kind === "test" || r.kind === "appleTest";
 
 function platformOf(e) {
   if (String(e.orderId || "").startsWith("apple:")) return "iPhone app";
@@ -152,12 +162,12 @@ export default async function handler(req, res) {
 
   // Refunded enrollments are listed but never counted as money or students.
   const counted = rows.filter((r) => r.status !== "refunded");
-  const real = counted.filter((r) => r.kind === "real");
+  const real = counted.filter(isRevenue);
   const sum = (list) => list.reduce((a, r) => a + r.amount, 0);
   const inMonth = (list, m) => list.filter((r) => r.month === m);
 
   /* ── Payment types ──────────────────────────────────────────────────── */
-  const kinds = ["real", "test", "apple", "free"];
+  const kinds = ["real", "apple", "test", "appleTest", "free"];
   const paymentTypes = kinds.map((k) => {
     const list = counted.filter((r) => r.kind === k);
     return { kind: k, count: list.length, amount: sum(list), students: new Set(list.map((r) => r.studentId)).size };
@@ -179,7 +189,7 @@ export default async function handler(req, res) {
 
   const monthly = tableMonths.map((m) => {
     const list = inMonth(counted, m);
-    const realList = list.filter((r) => r.kind === "real");
+    const realList = list.filter(isRevenue);
     const signups = signupsBy.get(m) || { web: 0, app: 0 };
     return {
       month: m,
@@ -189,7 +199,7 @@ export default async function handler(req, res) {
       newStudentsApp: signups.app,
       paidEnrollments: realList.length,
       freeEnrollments: list.filter((r) => r.kind === "free").length,
-      testEnrollments: list.filter((r) => r.kind === "test" || r.kind === "apple").length,
+      testEnrollments: list.filter(isTestKind).length,
       revenue: sum(realList),
       revenueWeb: sum(realList.filter((r) => r.platform === "Website")),
       revenueApp: sum(realList.filter((r) => r.platform !== "Website")),
@@ -202,11 +212,11 @@ export default async function handler(req, res) {
     const list = counted.filter((r) => r.platform === p);
     return {
       platform: p,
-      paid: list.filter((r) => r.kind === "real").length,
+      paid: list.filter(isRevenue).length,
       free: list.filter((r) => r.kind === "free").length,
-      test: list.filter((r) => r.kind === "test" || r.kind === "apple").length,
+      test: list.filter(isTestKind).length,
       total: list.length,
-      revenue: sum(list.filter((r) => r.kind === "real")),
+      revenue: sum(list.filter(isRevenue)),
     };
   });
 
@@ -234,7 +244,7 @@ export default async function handler(req, res) {
     }
     const c = courseMap.get(r.courseId);
     c.enrolled++;
-    if (r.kind === "real") { c.paid++; c.revenue += r.amount; }
+    if (isRevenue(r)) { c.paid++; c.revenue += r.amount; }
     else if (r.kind === "free") c.free++;
     else c.test++;
   }
@@ -264,14 +274,14 @@ export default async function handler(req, res) {
   /* ── Overview (all time / this month / last month) ──────────────────── */
   const forMonth = (m) => {
     const list = m ? inMonth(counted, m) : counted;
-    const realList = list.filter((r) => r.kind === "real");
+    const realList = list.filter(isRevenue);
     const signups = m ? signupsBy.get(m) || { web: 0, app: 0 } : null;
     return {
       revenue: sum(realList),
       payments: realList.length,
       payingStudents: new Set(realList.map((r) => r.studentId)).size,
       freeEnrollments: list.filter((r) => r.kind === "free").length,
-      testEntries: list.filter((r) => r.kind === "test" || r.kind === "apple").length,
+      testEntries: list.filter(isTestKind).length,
       newStudents: signups ? signups.web + signups.app : totalStudents,
     };
   };
