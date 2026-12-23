@@ -3,6 +3,7 @@ import PopupForm from "@/models/PopupForm";
 import SubAdmin from "@/models/SubAdmin";
 import { requireAdminApi } from "@/lib/requireAdminApi";
 import { logActivity } from "@/lib/logActivity";
+import { trackLeadStatus } from "@/lib/serverTracking";
 import { leadAccess, clearSubAdminCookie } from "@/lib/salesAccess";
 import {
   LEAD_STATUSES,
@@ -121,6 +122,9 @@ async function updateLead(req, res, lead) {
   if (body.nextFollowUpAt !== undefined) lead.nextFollowUpAt = toDate(body.nextFollowUpAt);
 
   await lead.save();
+
+  // Qualified / Converted go to Meta through server GTM (never throws)
+  await trackLeadStatus(lead, before.status);
 
   await logActivity(req, {
     feature: "leads",

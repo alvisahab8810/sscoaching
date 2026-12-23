@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Toaster, toast } from "sonner";
 import { getLeadAttribution } from "@/lib/leadSource";
+import { getMetaIds } from "@/lib/metaIds";
 
 export default function Popup() {
   const [showPopup, setShowPopup] = useState(false);
@@ -43,7 +44,7 @@ export default function Popup() {
     };
   }, []);
 
-  const fireConversionEvents = () => {
+  const fireConversionEvents = (eventId) => {
     try {
       // ── GTM dataLayer push (primary) ──────────────────────────────
       // GTM picks this up and fires all configured conversion tags
@@ -54,6 +55,10 @@ export default function Popup() {
           form_type: "popup",
           page_url: window.location.href,
         });
+
+        // Server tracking: website GTM sends generate_lead to server GTM.
+        // Same event_id as the Pixel Lead below, so Meta counts it once.
+        window.dataLayer.push({ event: "form_success", event_id: eventId });
       }
 
       // ── Google Analytics 4 ────────────────────────────────────────
@@ -80,10 +85,16 @@ export default function Popup() {
 
       // ── Meta Pixel (if loaded via GTM or script tag) ──────────────
       if (window.fbq) {
-        window.fbq("track", "Lead", {
-          content_name: "Popup Form",
-          content_category: "NIOS Admission",
-        });
+        // window.fbq("track", "Lead", {
+        //   content_name: "Popup Form",
+        //   content_category: "NIOS Admission",
+        // });
+        window.fbq(
+          "track",
+          "Lead",
+          { content_name: "Popup Form", content_category: "NIOS Admission" },
+          { eventID: eventId }
+        );
       }
     } catch (trackingErr) {
       // Never let a tracking error break the UX
@@ -101,6 +112,9 @@ export default function Popup() {
 
     setLoading(true);
 
+    // fbc / fbp / GA id / event_id for server tracking (Meta CAPI)
+    const metaIds = getMetaIds();
+
     const payload = {
       fullName: form.fullName,
       email: "",
@@ -109,6 +123,7 @@ export default function Popup() {
       city: form.city,
       formType: form.formType,
       attribution: getLeadAttribution(),
+      tracking: metaIds,
     };
 
     try {
@@ -120,7 +135,7 @@ export default function Popup() {
       const data = await response.json();
 
       if (data.success) {
-        fireConversionEvents();
+        fireConversionEvents(metaIds.eventId);
         toast.success("Form Submitted Successfully!");
         setShowPopup(false);
         setForm({

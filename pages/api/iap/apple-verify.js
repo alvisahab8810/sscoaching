@@ -15,6 +15,7 @@ import jwt from "jsonwebtoken";
 import { rewardReferral } from "@/lib/referral";
 import StudentUser from "@/models/StudentUser";
 import { tryGenerateAndSendInvoice } from "@/lib/completeEnrollment";
+import { trackCoursePurchase } from "@/lib/serverTracking";
 import {
   BUNDLE_ID,
   accountTokenForStudent,
@@ -78,6 +79,13 @@ async function enrolFromTransaction(jws, studentId) {
           subtotal: amountPaid, discount: 0, couponCode: "", walletUsed: 0,
           total: amountPaid, paymentMethod: "Apple In-App Purchase",
         },
+      });
+      // Meta purchase event through server GTM
+      await trackCoursePurchase({
+        orderId: enrollment.orderId,
+        student: { id: studentId, phone: s?.phone || "", email: s?.email || "" },
+        amount: amountPaid,
+        source: "ios",
       });
     }
     return { ...base, success: true, environment: tx.environment };

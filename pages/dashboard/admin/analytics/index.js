@@ -117,7 +117,7 @@ function OverviewTab({ data }) {
     ["Students who paid", "Different students who bought at least one course.", "payingStudents", num],
     ["Free enrollments", "Students who joined a free course.", "freeEnrollments", num],
     ["New students registered", "Sign-ups on the website and the app. All time = total registered today.", "newStudents", num],
-    ["Test entries (not counted)", "₹1 test payments and iPhone TestFlight purchases. Kept out of every figure above.", "testEntries", num],
+    ["Test entries (not counted)", "₹1 test payments. Kept out of every figure above.", "testEntries", num],
   ];
 
   return (
@@ -290,7 +290,7 @@ function RevenueTab({ data }) {
     <>
       <Section
         title="Revenue by payment type"
-        desc="Every enrollment falls in one of these four types. Only the first one is real money."
+        desc="Every enrollment falls in one of these four types. Razorpay and Apple in-app are real money."
       >
         <div className="an-table-wrap">
           <table className="an-table">
@@ -455,7 +455,7 @@ function EnrollmentsTab({ data }) {
 
   return (
     <>
-      <Section title="Enrollments by platform" desc="Where the student joined the course. Test = ₹1 test payments and iPhone TestFlight purchases.">
+      <Section title="Enrollments by platform" desc="Where the student joined the course. Test = ₹1 test payments.">
         <div className="an-table-wrap">
           <table className="an-table">
             <thead>

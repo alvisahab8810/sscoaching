@@ -161,13 +161,16 @@ export default async function handler(req, res) {
   }));
 
   // Refunded enrollments are listed but never counted as money or students.
-  const counted = rows.filter((r) => r.status !== "refunded");
+  // const counted = rows.filter((r) => r.status !== "refunded");
+  // TestFlight purchases are left out of analytics completely.
+  const counted = rows.filter((r) => r.status !== "refunded" && r.kind !== "appleTest");
   const real = counted.filter(isRevenue);
   const sum = (list) => list.reduce((a, r) => a + r.amount, 0);
   const inMonth = (list, m) => list.filter((r) => r.month === m);
 
   /* ── Payment types ──────────────────────────────────────────────────── */
-  const kinds = ["real", "apple", "test", "appleTest", "free"];
+  // const kinds = ["real", "apple", "test", "appleTest", "free"];
+  const kinds = ["real", "apple", "test", "free"];
   const paymentTypes = kinds.map((k) => {
     const list = counted.filter((r) => r.kind === k);
     return { kind: k, count: list.length, amount: sum(list), students: new Set(list.map((r) => r.studentId)).size };
@@ -317,6 +320,7 @@ export default async function handler(req, res) {
     },
     payers,
     courses: courseRows,
-    enrollments: rows,
+    // enrollments: rows,
+    enrollments: rows.filter((r) => r.kind !== "appleTest"),
   });
 }

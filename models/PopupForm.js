@@ -40,6 +40,21 @@ const PopupFormSchema = new mongoose.Schema(
     referrer:    { type: String, default: "" },
     landingPage: { type: String, default: "" },
 
+    // ── Server tracking (Meta CAPI via server GTM) ────────────────────────
+    // Saved at form submit so a later status change can be sent to Meta
+    // and matched to the ad click.
+    fbc:        { type: String, default: "" },
+    fbp:        { type: String, default: "" },
+    gaClientId: { type: String, default: "" },
+    eventId:    { type: String, default: "" },
+    pageUrl:    { type: String, default: "" },
+    clientIp:   { type: String, default: "" },
+    userAgent:  { type: String, default: "" },
+    // When the status last changed (set by the hook below).
+    statusChangedAt: { type: Date, default: null },
+    // Admission amount in INR, sent with the purchase event.
+    admissionAmount: { type: Number, default: 0, min: 0 },
+
     // ── Pipeline ──────────────────────────────────────────────────────────
     status: { type: String, enum: LEAD_STATUSES, default: "New" },
 
@@ -77,6 +92,13 @@ const PopupFormSchema = new mongoose.Schema(
 );
 
 PopupFormSchema.index({ status: 1, createdAt: -1 });
+
+// Every status write goes through save(), so this one hook covers the PATCH
+// and the follow-up ladder alike.
+PopupFormSchema.pre("save", function (next) {
+  if (this.isNew || this.isModified("status")) this.statusChangedAt = new Date();
+  next();
+});
 PopupFormSchema.index({ assignedTo: 1, createdAt: -1 });
 
 export default mongoose.models.PopupForm ||

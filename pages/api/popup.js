@@ -16,6 +16,17 @@ export default async function handler(req, res) {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const attr = body.attribution || {};
 
+    // Server tracking (Meta CAPI): browser IDs from the form, IP and browser
+    // from this request. Short strings only.
+    const trk = body.tracking || {};
+    const clip = (v, n = 300) => String(v || "").trim().slice(0, n);
+    const clientIp = clip(
+      String(req.headers["x-forwarded-for"] || "").split(",")[0] ||
+        req.headers["x-real-ip"] ||
+        req.socket?.remoteAddress,
+      64
+    );
+
     // Only the known fields are stored; anything else the client sends is
     // ignored so a crafted request cannot set arbitrary document fields.
     const saved = await PopupForm.create({
@@ -34,6 +45,13 @@ export default async function handler(req, res) {
       fbclid: attr.fbclid || "",
       referrer: attr.referrer || "",
       landingPage: attr.landingPage || "",
+      fbc: clip(trk.fbc),
+      fbp: clip(trk.fbp),
+      gaClientId: clip(trk.gaClientId, 80),
+      eventId: clip(trk.eventId, 80),
+      pageUrl: clip(trk.pageUrl, 1000),
+      clientIp,
+      userAgent: clip(req.headers["user-agent"], 500),
     });
 
     // Hand the lead to whoever's turn it is in the sales rotation.
