@@ -20,8 +20,12 @@ export default async function handler(req, res) {
     // from this request. Short strings only.
     const trk = body.tracking || {};
     const clip = (v, n = 300) => String(v || "").trim().slice(0, n);
+    // The site is behind Cloudflare: its header carries the visitor's real IP,
+    // x-forwarded-for may only hold Cloudflare's own address.
     const clientIp = clip(
-      String(req.headers["x-forwarded-for"] || "").split(",")[0] ||
+      req.headers["cf-connecting-ip"] ||
+        req.headers["true-client-ip"] ||
+        String(req.headers["x-forwarded-for"] || "").split(",")[0] ||
         req.headers["x-real-ip"] ||
         req.socket?.remoteAddress,
       64
