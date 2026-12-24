@@ -54,11 +54,13 @@ export default function Popup() {
           event: "popup_form_submit",
           form_type: "popup",
           page_url: window.location.href,
+          // Server tracking: GTM's fb-lead tag and GA4 - generate_lead both
+          // read this, so Meta counts each lead once.
+          event_id: eventId,
         });
 
-        // Server tracking: website GTM sends generate_lead to server GTM.
-        // Same event_id as the Pixel Lead below, so Meta counts it once.
-        window.dataLayer.push({ event: "form_success", event_id: eventId });
+        // Not needed: the guide now uses the push above instead
+        // window.dataLayer.push({ event: "form_success", event_id: eventId });
       }
 
       // ── Google Analytics 4 ────────────────────────────────────────
