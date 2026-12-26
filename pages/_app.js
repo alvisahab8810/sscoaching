@@ -60,8 +60,7 @@ function MyApp({ Component, pageProps }) {
          {/* <meta name="google-site-verification" content="u4uLVEr7luIqu3vdMVQ_ef5jVyiotOBcVuImXZCthCE" />
          <meta name="google-site-verification" content="QoOhqK5CHWXyjbIZF-iesLPbhUupUkgFqNLc7LgiTvk" /> */}
 
-          <meta name="google-site-verification" content="u4uLVEr7luIqu3vdMVQ_ef5jVyiotOBcVuImXZCthCE" />
-          <meta name="google-site-verification" content="QoOhqK5CHWXyjbIZF-iesLPbhUupUkgFqNLc7LgiTvk" />
+         
           {/* <meta name="google-site-verification" content="Qo0HqK5CHWXyjbiZF-iesLPbhUupUkgFqNLc7LgiTVk" /> */}
           {router.pathname.startsWith('/faq/') && (
             <script
@@ -112,43 +111,12 @@ function MyApp({ Component, pageProps }) {
 
 
 
-     {/* ========================= */}
-    {/* ✅ Google Analytics + Ads */}
-    {/* ========================= */}
-    <Script
-      src="https://www.googletagmanager.com/gtag/js?id=G-C161K5LKC7"
-      strategy="afterInteractive"
-    />
-
-    <Script id="ga-ads-script" strategy="afterInteractive">
-      {`
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-C161K5LKC7');
-        gtag('config', 'AW-11087287759');
-        gtag('config', 'AW-11159082776');
-        gtag('config', 'AW-16913091466');
-        gtag('config', 'AW-17044419719');
-        gtag('config', 'AW-17094613051');
-      `}
-    </Script>
 
    
 
      
-    {/* ========================= */}
-    {/* ✅ GTM Noscript */}
-    {/* ========================= */}
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NRB9MG28"
-        height="0"
-        width="0"
-        style={{ display: "none", visibility: "hidden" }}
-      />
-    </noscript>
+
+   
 
   
       {/* ✅ Fonts applied globally without blocking */}
