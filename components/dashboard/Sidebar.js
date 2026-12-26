@@ -274,6 +274,14 @@ export default function Sidebar() {
           </li>
         )}
 
+        {isSuperAdmin && (
+          <li style={styles.navItem}>
+            <Link href="/dashboard/admin/festive" style={styles.navLink(pathname?.startsWith("/dashboard/admin/festive"))}>
+              <FiGift style={{ marginRight: "8px" }} size={16} /> App Festival
+            </Link>
+          </li>
+        )}
+
         {canSee("admissions") && (
           <li style={styles.navItem}>
             <Link href="/dashboard/admin/admissions" style={styles.navLink(pathname?.startsWith("/dashboard/admin/admissions"))}>
