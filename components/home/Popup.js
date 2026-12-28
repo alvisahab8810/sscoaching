@@ -44,12 +44,27 @@ export default function Popup() {
     };
   }, []);
 
-  const fireConversionEvents = (eventId) => {
+  // SHA-256 hex of "91" + 10-digit phone, same rule as the CRM server events
+  // (lib/serverTracking.js). Empty string if the browser can't hash.
+  const hashPhone = async (phone) => {
+    try {
+      const digits = String(phone || "").replace(/\D/g, "").slice(-10);
+      if (digits.length !== 10 || !window.crypto?.subtle) return "";
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("91" + digits));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    } catch {
+      return "";
+    }
+  };
+
+  // const fireConversionEvents = (eventId) => {
+  const fireConversionEvents = async (eventId, lead = {}) => {
     try {
       // ── GTM dataLayer push (primary) ──────────────────────────────
       // GTM picks this up and fires all configured conversion tags
       // (Google Ads, Meta Pixel, etc.) set up in the GTM container.
       if (window.dataLayer) {
+        const phHash = await hashPhone(lead.phone);
         window.dataLayer.push({
           event: "popup_form_submit",
           form_type: "popup",
@@ -57,6 +72,11 @@ export default function Popup() {
           // Server tracking: GTM's fb-lead tag and GA4 - generate_lead both
           // read this, so Meta counts each lead once.
           event_id: eventId,
+          // Form details for the fb-lead tag (boss's Step 1)
+          phone: lead.phone || "",
+          full_name: lead.fullName || "",
+          city: lead.city || "",
+          ph_hash: phHash,
         });
 
         // Not needed: the guide now uses the push above instead
@@ -137,7 +157,8 @@ export default function Popup() {
       const data = await response.json();
 
       if (data.success) {
-        fireConversionEvents(metaIds.eventId);
+        // fireConversionEvents(metaIds.eventId);
+        fireConversionEvents(metaIds.eventId, { phone: form.phone, fullName: form.fullName, city: form.city });
         toast.success("Form Submitted Successfully!");
         setShowPopup(false);
         setForm({
