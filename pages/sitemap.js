@@ -50,7 +50,8 @@ const SITEMAP = [
     category: "NIOS Results & Exam Info",
     icon: "🏆",
     pages: [
-      { label: "NIOS 12th Result",                       href: "/nios-results/nios-12th-result" },
+      // { label: "NIOS 12th Result",                       href: "/nios-results/nios-12th-result" }, // redirects to /nios-results
+      { label: "NIOS Results",                           href: "/nios-results" },
       { label: "NIOS 10th Result",                       href: "/nios-results/nios-10th-result" },
       { label: "NIOS Hall Ticket",                       href: "/nios-hall-ticket" },
       { label: "NIOS Hall Ticket 2025 (10th & 12th)",    href: "/nios-hall-ticket-for-class-10th-12th" },
@@ -295,18 +296,44 @@ const SITEMAP = [
   },
 ];
 
-export default function SitemapPage() {
+// Page label from its URL: "/subject/summary-10th/summary-english" -> "Summary English"
+const labelFromPath = (p) =>
+  decodeURIComponent(p.split("/").filter(Boolean).pop() || "Home")
+    .replace(/\.[a-z]+$/i, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase()) +
+  ((p.match(/-(10th|12th)\//) || [])[1] ? ` (${p.match(/-(10th|12th)\//)[1]})` : "");
+
+// Courses, blogs and the pages of sitemap.xml that the list above does not have
+export async function getStaticProps() {
+  const { getStaticPages, getBlogPages, getCoursePages } = await import("@/lib/sitemapData");
+  const [blogs, courses] = await Promise.all([getBlogPages(), getCoursePages()]);
+  const listed = new Set(SITEMAP.flatMap((s) => s.pages.map((p) => p.href)));
+  const more = getStaticPages()
+    .filter((p) => !listed.has(p.path) && !/\.pdf$/i.test(p.path))
+    .map((p) => ({ label: labelFromPath(p.path), href: p.path }));
+  const extra = [
+    { category: "Online Courses", icon: "", pages: courses.map((c) => ({ label: c.title, href: c.path })) },
+    { category: "Blogs", icon: "", pages: blogs.map((b) => ({ label: b.title, href: b.path })) },
+    { category: "More Pages", icon: "", pages: more },
+  ].filter((s) => s.pages.length);
+  return { props: { extra }, revalidate: 3600 };
+}
+
+// export default function SitemapPage() {
+export default function SitemapPage({ extra = [] }) {
+  const SECTIONS = [...SITEMAP, ...extra];
   const [open, setOpen] = useState(
-    SITEMAP.reduce((a, s) => ({ ...a, [s.category]: true }), {})
+    SECTIONS.reduce((a, s) => ({ ...a, [s.category]: true }), {})
   );
   const toggle = (cat) => setOpen((p) => ({ ...p, [cat]: !p[cat] }));
-  const total = SITEMAP.reduce((a, s) => a + s.pages.length, 0);
+  const total = SECTIONS.reduce((a, s) => a + s.pages.length, 0);
 
   return (
     <>
       <Head>
         <title>Sitemap — SS Coaching Lucknow</title>
-        <meta name="description" content={`Complete sitemap of SS Coaching — ${SITEMAP.length} sections, ${total}+ pages.`} />
+        <meta name="description" content={`Complete sitemap of SS Coaching — ${SECTIONS.length} sections, ${total}+ pages.`} />
       </Head>
 
       <Header/>
@@ -325,7 +352,7 @@ export default function SitemapPage() {
                 Website Sitemap
               </span>
               <h1>Complete Page <em>Directory</em></h1>
-              <p>{SITEMAP.length} sections &nbsp;·&nbsp; {total}+ pages &nbsp;·&nbsp; Every URL organized</p>
+              <p>{SECTIONS.length} sections &nbsp;·&nbsp; {total}+ pages &nbsp;·&nbsp; Every URL organized</p>
             </div>
           </div>
         </div>
@@ -339,7 +366,7 @@ export default function SitemapPage() {
               <div className="sp-side-box">
                 <div className="sp-side-hd">Jump to Section</div>
                 <div className="sp-side-body">
-                  {SITEMAP.map((s) => (
+                  {SECTIONS.map((s) => (
                     <a
                       key={s.category}
                       href={`#sec-${s.category.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
@@ -356,7 +383,7 @@ export default function SitemapPage() {
 
             {/* MAIN CONTENT */}
             <main className="sp-content">
-              {SITEMAP.map((section) => {
+              {SECTIONS.map((section) => {
                 const id = `sec-${section.category.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
                 const isOpen = open[section.category];
                 return (
