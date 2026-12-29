@@ -298,7 +298,8 @@ const ACTIONS = {
       if (!TRACKS[b.track]) throw fail(400, "Choose Science or Commerce");
       app.track = b.track;
     }
-    const stream = String(b.stream) === "2" ? "2" : "1";
+    // const stream = String(b.stream) === "2" ? "2" : "1";
+    const stream = ["2", "3", "4"].includes(String(b.stream)) ? String(b.stream) : "1";
     app.stream = stream;
     app.block = stream === "1" ? (["1", "2"].includes(String(b.block)) ? String(b.block) : app.block || currentBlock()) : null;
     app.form = { ...(app.form || {}), course_set: true };
@@ -352,7 +353,8 @@ const ACTIONS = {
     const c = b.course && typeof b.course === "object" ? b.course : null;
     if (c && !PAID_OR_LATER.includes(app.status)) {
       if (app.class === "12" && c.track !== undefined) app.track = TRACKS[c.track] ? c.track : null;
-      if (["1", "2"].includes(String(c.stream))) {
+      // if (["1", "2"].includes(String(c.stream))) {
+      if (["1", "2", "3", "4"].includes(String(c.stream))) {
         if (String(c.stream) === "1" && !["1", "2"].includes(String(c.block))) throw fail(400, "Choose the block");
         app.stream = String(c.stream);
         app.block = app.stream === "1" ? String(c.block) : null;

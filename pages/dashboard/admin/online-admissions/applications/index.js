@@ -120,7 +120,7 @@ export default function AdmissionQueue() {
                       </td>
                       <td>
                         Class {x.class}th{x.track ? `, ${x.track === "science" ? "Science" : "Commerce"}` : ""}
-                        <div className={cx(a.small, a.muted)}>{x.course_set === false ? "Stream not chosen yet" : x.stream === "2" ? "Stream 2" : `Stream 1, Block ${x.block}`}</div>
+                        <div className={cx(a.small, a.muted)}>{x.course_set === false ? "Stream not chosen yet" : ["2", "3", "4"].includes(x.stream) ? `Stream ${x.stream}` : `Stream 1, Block ${x.block}`}</div>
                       </td>
                       <td>
                         {x.district || <span className={a.muted}>-</span>}

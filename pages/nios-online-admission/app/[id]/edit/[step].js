@@ -140,7 +140,8 @@ function Wizard({ id, step, cfg, app, setApp, d, setD, errors, tried, markTried,
       {opts.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return <option key={v} value={v}>{l}</option>; })}
     </select>
   );
-  const streamKey = d.stream === "2" ? "2" : `1-${d.block}`;
+  // const streamKey = d.stream === "2" ? "2" : `1-${d.block}`;
+  const streamKey = ["2", "3", "4"].includes(d.stream) ? d.stream : `1-${d.block}`;
   const S = cfg.streams[streamKey];
 
   const submit = async () => {

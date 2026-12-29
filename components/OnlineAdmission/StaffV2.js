@@ -176,6 +176,8 @@ export function CoursePanel({ app, act, busy }) {
         <select className={a.input} value={stream} onChange={(e) => setStream(e.target.value)}>
           <option value="1">Stream 1: fresh admission</option>
           <option value="2">Stream 2: failed in a board exam</option>
+          <option value="3">Stream 3: On Demand Exam (ODES), 10th</option>
+          <option value="4">Stream 4: On Demand Exam (ODES), 12th</option>
         </select>
       </Field>
       {stream === "1" && (
@@ -331,7 +333,8 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
   // TOC subjects: picked in the TOC section with their marks (up to maxToc). They count in
   // the total subjects and stay locked in the list below. In Stream 1 with TOC, maxToc slots
   // are kept free for them, so the list below allows only maxSubjects - maxToc (7 - 2 = 5).
-  const maxToc = STREAMS[stream === "2" ? "2" : `1-${block || "1"}`]?.maxToc || 2;
+  // const maxToc = STREAMS[stream === "2" ? "2" : `1-${block || "1"}`]?.maxToc || 2;
+  const maxToc = STREAMS[["2", "3", "4"].includes(stream) ? stream : `1-${block || "1"}`]?.maxToc || 2;
   const tocCodes = toc ? f.toc_subjects.map((t) => t.code).filter(Boolean) : [];
   // const reserveToc = stream !== "2" && f.toc_wanted;
   const reserveToc = stream === "2" || f.toc_wanted;
@@ -427,6 +430,8 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
               <option value="">Choose</option>
               <option value="1">Stream 1: fresh admission</option>
               <option value="2">Stream 2: failed in a board exam</option>
+              <option value="3">Stream 3: On Demand Exam (ODES), 10th</option>
+              <option value="4">Stream 4: On Demand Exam (ODES), 12th</option>
             </select>
           </Field>
           {stream === "1" && (
@@ -501,7 +506,7 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
       <div className={d.sheet}>
         <h4>Education</h4>
         <Field label="Last school attended" err={err.last_school}>{inp("last_school")}</Field>
-        {app.class === "10" && stream === "1" && (
+        {app.class === "10" && ["1", "3", "4"].includes(stream) && (
           <Field label="Last class passed" err={err.highest_class}>
             {sel("highest_class", [["8th", "Class 8th pass"], ["9th", "Class 9th pass"], ["9th-fail", "Class 9th, not passed"], ["none", "No formal schooling (self-certificate)"]])}
           </Field>

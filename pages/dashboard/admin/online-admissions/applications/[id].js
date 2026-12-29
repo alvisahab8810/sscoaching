@@ -210,7 +210,7 @@ function DetailsSheet({ app }) {
         <KV k="Course" v={app.class === "10" ? "Secondary (Class 10th)" : "Senior Secondary (Class 12th)"} />
         {app.flow === "v2" && <KV k="Pro batch" v={app.course_label} copy={false} />}
         {/* v2: stream and block show only after the team chooses them in Edit form */}
-        <KV k="Stream" v={!courseSet ? "" : app.stream === "2" ? "Stream 2" : "Stream 1"} />
+        <KV k="Stream" v={!courseSet ? "" : `Stream ${app.stream || "1"}`} />
         {(!courseSet || app.stream === "1") && <KV k="Block" v={courseSet ? `Block ${app.block}` : ""} />}
         <KV k="Exam session" v={courseSet ? S.exam : ""} copy={false} />
         <KV k="Medium" v={f.medium} />
@@ -265,7 +265,7 @@ function DetailsSheet({ app }) {
       <div className={d.sheet}>
         <h4>Education</h4>
         <KV k="Last school" v={f.last_school} />
-        {app.class === "10" && app.stream === "1" && <KV k="Last class passed" v={f.highest_class} copy={false} />}
+        {app.class === "10" && ["1", "3", "4"].includes(app.stream) && <KV k="Last class passed" v={f.highest_class} copy={false} />}
         {app.class === "12" && (
           <>
             <KV k="10th board" v={f.board_10} />

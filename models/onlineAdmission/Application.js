@@ -11,7 +11,8 @@ const ApplicationSchema = new mongoose.Schema(
     ref_no: { type: String, required: true, unique: true },
     applicant: { type: mongoose.Schema.Types.ObjectId, ref: "OnlineAdmissionApplicant", required: true, index: true },
     class: { type: String, enum: ["10", "12"], required: true },
-    stream: { type: String, enum: ["1", "2"], default: "1" },
+    // stream: { type: String, enum: ["1", "2"], default: "1" }
+  stream: { type: String, enum: ["1", "2", "3", "4"], default: "1" },
     block: { type: String, default: null },
     status: { type: String, default: "draft", index: true },
     price: { type: Number, required: true },
