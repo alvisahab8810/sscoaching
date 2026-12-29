@@ -14,8 +14,10 @@ export default function ContactUs() {
     <>
       <Head>
         <title>Contact Us – NIOS Admission Support 2026</title>
-        <meta name="description" content="SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow" />
-        <meta name="keywords" content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow," />
+        {/* old description: SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow */}
+        <meta name="description" content="Contact SS Coaching for NIOS admission support in Lucknow. Call or visit our Alambagh, Indira Nagar and Hazratganj branches for 10th and 12th admission help." />
+        {/* old keywords: NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow, */}
+        <meta name="keywords" content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -37,7 +39,7 @@ export default function ContactUs() {
                   <a href="/nios-coaching-hazratganj-lucknow">
                     <div className="location-title">SS Coaching<br />Hazratganj, Lucknow</div>
                     <div className="location-text mb-2">
-                      S.S. Coaching, IIIrd Floor, Shree Chamber, Naza Computer Market,
+                      SS Coaching, IIIrd Floor, Shree Chamber, Naza Computer Market,
                       Near Basant Cinema, Hazratganj, Lucknow.
                     </div>
                   </a>
@@ -153,12 +155,13 @@ export default function ContactUs() {
         <section className="details-content-area">
           <div className="container">
             <div className="why-nios-section nios-admission-text">
-              <h2 className="faq-title">
+              {/* SEO: was <h2 className="faq-title"> */}
+              <h1 className="faq-title">
                 SS Coaching has Three Excellent Branches in Lucknow, situated in{" "}
                 <span className="highlight">Alambagh, Hazratganj,</span>
                 {" "}and <span className="highlight">Indira Nagar</span> area in the
                 capital city of Lucknow, Uttar Pradesh.
-              </h2>
+              </h1>
 
               <h3>Legacy of Excellence - Oldest NIOS Center in Lucknow Since 2001</h3>
               <p className="why-nios-text">
@@ -202,7 +205,8 @@ export default function ContactUs() {
         <div className="footer-park">
           <div className="container">
             <p>
-              NIOS admission, NIOS admission 2025-26, National institute of open schooling Kanpur, NIOS Varanasi inquiry, NIOS Bareilly how to reach, An open school for all, NIOS Bulandshahr address, NIOS centre Jhansi, NIOS number to dial, Open school Gonda, National open school contact Basti, Failed student CBSE ISC NIOS Faizabad, All NIOS schools in Uttar Pradesh, NIOS regional center north India, NIOS contact number, Reach NIOS open school, NIOS personal contact, NIOS study center place, NIOS contact details, Contact phone number of NIOS, CBSE open school, NIOS contact mobile number, NIOS toll-free number, NIOS Lucknow contact, Contact for NIOS admission, Help for NIOS admission, NIOS admission, NIOS Lucknow, NIOS exam fees, NIOS institute, NIOS office, NIOS fees, Best NIOS institute, NIOS admission, NIOS classes, Best NIOS coaching in Lucknow, nios lucknow, nios in Lucknow, NIOS lucknow, NIOS classes in lUcknow, NIOS Coaching in Lucknow, Admission in nios lucknow, national institute of open schooling lucknow, national institute of open schooling admission in lucknow, NIOS open schooling lucknow, NIOS Schooling in lucknow, Open nios in lucknow, NIOS Office in Lucknow, NIOS Admission in lucknow, nios centre in Lucknow, nios lucknow, nios lucknow centre, nios registration in lucknow, NIOS Helpline Center, NIOS Helpline Center in Lucknow.
+              {/* old keyword list: NIOS admission, NIOS admission 2025-26, National institute of open schooling Kanpur, NIOS Varanasi inquiry, NIOS Bareilly how to reach, An open school for all, NIOS Bulandshahr address, NIOS centre Jhansi, NIOS number to dial, Open school Gonda, National open school contact Basti, Failed student CBSE ISC NIOS Faizabad, All NIOS schools in Uttar Pradesh, NIOS regional center north India, NIOS contact number, Reach NIOS open school, NIOS personal contact, NIOS study center place, NIOS contact details, Contact phone number of NIOS, CBSE open school, NIOS contact mobile number, NIOS toll-free number, NIOS Lucknow contact, Contact for NIOS admission, Help for NIOS admission, NIOS admission, NIOS Lucknow, NIOS exam fees, NIOS institute, NIOS office, NIOS fees, Best NIOS institute, NIOS admission, NIOS classes, Best NIOS coaching in Lucknow, nios lucknow, nios in Lucknow, NIOS lucknow, NIOS classes in lUcknow, NIOS Coaching in Lucknow, Admission in nios lucknow, national institute of open schooling lucknow, national institute of open schooling admission in lucknow, NIOS open schooling lucknow, NIOS Schooling in lucknow, Open nios in lucknow, NIOS Office in Lucknow, NIOS Admission in lucknow, nios centre in Lucknow, nios lucknow, nios lucknow centre, nios registration in lucknow, NIOS Helpline Center, NIOS Helpline Center in Lucknow. */}
+              SS Coaching helps students from Lucknow and across Uttar Pradesh with NIOS admission 2026-27 for Class 10th and 12th, on-demand exams, TMA and study support. Visit our Alambagh, Hazratganj or Indira Nagar branch, or call us for guidance.
             </p>
           </div>
         </div>

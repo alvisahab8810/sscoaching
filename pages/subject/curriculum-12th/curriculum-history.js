@@ -8,15 +8,16 @@ export default function SyllabusHistorySeniorNIOS() {
   return (
     <>
       <Head>
-        <title>History (315) Senior Secondary (12th) Curriculum NIOS | SSCoaching</title>
+        <title>History (315) Senior Secondary (12th) Curriculum NIOS | SS Coaching</title>
         <meta
           name="description"
           content="History(315) Curriculum Senior Secondary (12th) NIOS. All History subject details are available to prepare the History subject for the NIOS board."
         />
 
+         {/* old keywords: History topics, History of natural products, Topics on history, History for 12 NIOS, History synthesis, Senior secondary history curriculum, Open school history curriculum, The history curriculum, History learning,12th history curriculum guide, NIOS history solved assignment in Hindi, NIOS history textbook NIOS history book pdf, NIOS history in Hindi, NIOS history class 12th, NIOS history syllabus, NIOS history centre, NIOS history assignment English, NIOS history, NIOS history question paper, NIOS history question paper solved, NIOS admission, */}
          <meta
           name="keywords"
-          content="History topics, History of natural products, Topics on history, History for 12 NIOS, History synthesis, Senior secondary history curriculum, Open school history curriculum, The history curriculum, History learning,12th history curriculum guide, NIOS history solved assignment in Hindi, NIOS history textbook NIOS history book pdf, NIOS history in Hindi, NIOS history class 12th, NIOS history syllabus, NIOS history centre, NIOS history assignment English, NIOS history, NIOS history question paper, NIOS history question paper solved, NIOS admission,"
+          content="History topics, History of natural products, Topics on history, History for 12 NIOS, History synthesis, Senior secondary history curriculum, Open school history curriculum, The history curriculum, History learning, 12th history curriculum guide"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

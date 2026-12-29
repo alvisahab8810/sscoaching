@@ -44,6 +44,7 @@ export default function Geography316() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course Geography 316</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) Geography (316) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

@@ -9,7 +9,7 @@ export default function SyllabusIndianCultureHeritageNIOS() {
     <>
       <Head>
         <title>
-          Indian Culture And Heritage (223) Secondary Course Curriculum in NIOS | SSCoaching
+          Indian Culture And Heritage (223) Secondary Course Curriculum in NIOS | SS Coaching
         </title>
         <meta
           name="description"
@@ -17,9 +17,10 @@ export default function SyllabusIndianCultureHeritageNIOS() {
         />
 
         
+            {/* old keywords: 10th Class Curriculum Indian culture of NIOS, heritage course for NIOS, NIOS syllabus, NIOS Indian culture & heritage course, Indian culture course pdf, Indian culture syllabus in Hindi, Indian culture syllabus in English, nios indian culture and heritage, indian culture and heritage book, nios curriculum, indian culture and heritage, nios books, */}
             <meta
           name="keywords"
-          content="10th Class Curriculum Indian culture of NIOS, heritage course for NIOS, NIOS syllabus, NIOS Indian culture & heritage course, Indian culture course pdf, Indian culture syllabus in Hindi, Indian culture syllabus in English, nios indian culture and heritage, indian culture and heritage book, nios curriculum, indian culture and heritage, nios books,"
+          content="10th Class Curriculum Indian culture of NIOS, heritage course for NIOS, NIOS syllabus, NIOS Indian culture & heritage course, Indian culture course pdf, Indian culture syllabus in Hindi, Indian culture syllabus in English, nios indian culture and heritage, indian culture and heritage book, nios curriculum"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

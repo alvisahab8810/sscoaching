@@ -8,15 +8,16 @@ export default function SyllabusChemistrySeniorNIOS() {
   return (
     <>
       <Head>
-        <title>Chemistry (313) Senior Secondary (12th) Curriculum NIOS | SSCoaching</title>
+        <title>Chemistry (313) Senior Secondary (12th) Curriculum NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Chemistry (313) Senior Secondary (12th) Curriculum, here the many curriculum details of chemistry subjects of NIOS board NIOS board students prepare the chemistry examination of class 12th in NIOS board."
         />
 
+          {/* old keywords: Inter science curriculum, Chemistry topics, Chemistry of natural products, Topics on chemistry, Chemistry for 11 NIOS, Chemistry synthesis, Senior secondary education curriculum, Open school chemistry curriculum, Curriculum chemistry, Distance learning Chemistry, Senior secondary education science, Chemistry for senior secondary schools, Chemistry senior secondary school, Senior secondary education curriculum, Learn chemistry failed student, Chemistry online learning, Learn 12th physics, Chemistry12th lectures, Learning physics, Science curriculum, Curriculum of chemistry, senior secondary school curriculum, 12th chemistry curriculum, Chemistry learning, Achievement of education, 12th science curriculum guide, Curriculum Chemistry 12th NIOS 2024.8 */}
           <meta
           name="keywords"
-          content="Inter science curriculum, Chemistry topics, Chemistry of natural products, Topics on chemistry, Chemistry for 11 NIOS, Chemistry synthesis, Senior secondary education curriculum, Open school chemistry curriculum, Curriculum chemistry, Distance learning Chemistry, Senior secondary education science, Chemistry for senior secondary schools, Chemistry senior secondary school, Senior secondary education curriculum, Learn chemistry failed student, Chemistry online learning, Learn 12th physics, Chemistry12th lectures, Learning physics, Science curriculum, Curriculum of chemistry, senior secondary school curriculum, 12th chemistry curriculum, Chemistry learning, Achievement of education, 12th science curriculum guide, Curriculum Chemistry 12th NIOS 2024.8"
+          content="Inter science curriculum, Chemistry topics, Chemistry of natural products, Topics on chemistry, Chemistry for 11 NIOS, Chemistry synthesis, Senior secondary education curriculum, Open school chemistry curriculum, Curriculum chemistry, Distance learning Chemistry"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

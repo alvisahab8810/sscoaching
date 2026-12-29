@@ -15,9 +15,10 @@ export default function SyllabusHindiSeniorNIOS() {
           name="description"
           content="The National Institute of Open Schooling (NIOS) has been taking steps for progressive use of Hindi (as the official language) in order to improve the provisions of the official language as per guidelines issued from the Government of India. SS Coaching also understands the importance of Hindi as a National Language."
         />
+        {/* old keywords: Hindi class 12th solved question papers, Hindi online learning, Hindi courses online, senior secondary Hindi syllabus, class 12 NIOS Hindi syllabus, Hindi question paper, board Hindi previous papers, Hindi coaching in Lucknow, Hindi study material for board exam, Hindi class 12th notes, Hindi sample papers for class 12 NIOS, question paper of Hindi, NIOS sample papers for class 12th Hindi, Hindi class 12th NIOS syllabus, Hindi syllabus for NIOS, NIOS class 12 Hindi question paper, Hindi sample papers for class 12, Hindi courses for 12th NIOS, instructions for online classes for 12th NIOS, NIOS Hindi question paper 2022, 2023, NIOS Hindi sample paper 2024 */}
         <meta
           name="keywords"
-          content="Hindi class 12th solved question papers, Hindi online learning, Hindi courses online, senior secondary Hindi syllabus, class 12 NIOS Hindi syllabus, Hindi question paper, board Hindi previous papers, Hindi coaching in Lucknow, Hindi study material for board exam, Hindi class 12th notes, Hindi sample papers for class 12 NIOS, question paper of Hindi, NIOS sample papers for class 12th Hindi, Hindi class 12th NIOS syllabus, Hindi syllabus for NIOS, NIOS class 12 Hindi question paper, Hindi sample papers for class 12, Hindi courses for 12th NIOS, instructions for online classes for 12th NIOS, NIOS Hindi question paper 2022, 2023, NIOS Hindi sample paper 2024"
+          content="Hindi class 12th solved question papers, Hindi online learning, Hindi courses online, senior secondary Hindi syllabus, class 12 NIOS Hindi syllabus, Hindi question paper, board Hindi previous papers, Hindi coaching in Lucknow, Hindi study material for board exam, Hindi class 12th notes"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

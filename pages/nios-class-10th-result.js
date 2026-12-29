@@ -3,6 +3,7 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import Offcanvas from "@/components/header/Offcanvas";
 import Head from "next/head";
+import { faqSchema as buildFaqSchema } from "@/lib/siteSchema";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 import Link from "next/link";
 
@@ -25,11 +26,16 @@ function AccordionFAQ({ items }) {
               {openIndex === index ? "−" : "+"}
             </div>
           </div>
-          {openIndex === index && (
+          {/* old: answer only rendered when open
+          openIndex === index && (
             <div className="faq-answer mt-2" style={{ fontSize: "14px", lineHeight: "1.75", color: "#374151" }}>
               {item.a}
             </div>
-          )}
+          )} */}
+          {/* Answer stays in the HTML (hidden when closed) so Google can read it */}
+          <div className="faq-answer mt-2" hidden={openIndex !== index} style={{ fontSize: "14px", lineHeight: "1.75", color: "#374151" }}>
+            {item.a}
+          </div>
         </div>
       ))}
     </div>
@@ -87,6 +93,8 @@ const faqItems = [
   },
 ];
 
+// old: written by hand, did not match the questions on the page
+/*
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -128,6 +136,9 @@ const faqSchema = {
     },
   ],
 };
+*/
+// Schema = exactly the questions shown in the FAQ section
+const faqSchema = buildFaqSchema(faqItems);
 
 export default function NIOSClass10Result2026() {
   return (

@@ -15,9 +15,10 @@ export default function SyllabusUrduSeniorNIOS() {
           name="description"
           content="As for Urdu is concerned, it is the most popular language spoken by millions of people across the world Urdu language has a rich history of hundreds of years back. Urdu is written from right to left just like Arabic and Persian."
         />
+        {/* old keywords: Urdu class 12th notes, Urdu courses, courses in Urdu, NIOS study material for Urdu, Urdu courses, courses in Urdu NIOS study material for Urdu, Urdu failed student, how to learn Urdu, online admission for board exam, board failed students, Urdu learning, senior secondary Urdu syllabus, class 12 NIOS Urdu syllabus, NIOS Urdu question paper 2022, 2023, board Urdu previous papers, NIOS 12 class Urdu syllabus, Urdu coaching in Lucknow, Urdu study material for board exam, NIOS Urdu sample paper 2024 */}
         <meta
           name="keywords"
-          content="Urdu class 12th notes, Urdu courses, courses in Urdu, NIOS study material for Urdu, Urdu courses, courses in Urdu NIOS study material for Urdu, Urdu failed student, how to learn Urdu, online admission for board exam, board failed students, Urdu learning, senior secondary Urdu syllabus, class 12 NIOS Urdu syllabus, NIOS Urdu question paper 2022, 2023, board Urdu previous papers, NIOS 12 class Urdu syllabus, Urdu coaching in Lucknow, Urdu study material for board exam, NIOS Urdu sample paper 2024"
+          content="Urdu class 12th notes, Urdu courses, courses in Urdu, NIOS study material for Urdu, courses in Urdu NIOS study material for Urdu, Urdu failed student, how to learn Urdu, online admission for board exam, board failed students, Urdu learning"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

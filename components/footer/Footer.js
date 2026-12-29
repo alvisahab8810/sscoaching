@@ -2,6 +2,7 @@ import React from "react";
 import DMCABadge from "../home/DMCABadge";
 import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp } from "react-icons/fa";
 import { FiMail, FiPhone, FiMapPin } from "react-icons/fi";
+import { PLAY_STORE_URL, APP_STORE_URL } from "@/lib/appLinks";
 
 export default function Footer() {
   return (
@@ -54,6 +55,15 @@ export default function Footer() {
               <div className="ss-footer-est">
                 <span className="ss-footer-est-badge">Est. 2001</span>
                 <span className="ss-footer-est-text">25+ Years of Excellence</span>
+              </div>
+              {/* App download badges */}
+              <div className="ss-footer-apps">
+                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Get the SS Coaching app on Google Play">
+                  <img src="/assets/google.png" alt="Get it on Google Play" width="126" height="40" loading="lazy" />
+                </a>
+                <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Download the SS Coaching app on the App Store">
+                  <img src="/assets/app-store.webp" alt="Download on the App Store" width="121" height="40" loading="lazy" />
+                </a>
               </div>
             </div>
 
@@ -156,7 +166,8 @@ export default function Footer() {
           <div className="ss-footer-bottom-inner">
             <DMCABadge />
             <p className="ss-footer-copyright">
-              © 2025 SS Coaching, Lucknow. All rights reserved. &nbsp;|&nbsp;
+              {/* © 2025 SS Coaching, Lucknow. All rights reserved. &nbsp;|&nbsp; */}
+              © {new Date().getFullYear()} SS Coaching, Lucknow. All rights reserved. &nbsp;|&nbsp;
               Oldest NIOS Center in Lucknow since 2001
             </p>
           </div>
@@ -256,6 +267,17 @@ export default function Footer() {
           margin: 0 0 16px;
         }
 
+        .ss-footer-apps {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 16px;
+        }
+        .ss-footer-apps img {
+          height: 40px;
+          width: auto;
+          display: block;
+        }
         .ss-footer-est {
           display: inline-flex;
           align-items: center;

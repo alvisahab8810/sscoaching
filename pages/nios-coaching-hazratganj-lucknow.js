@@ -4,6 +4,8 @@ import Header from "@/components/header/Header";
 import Popup from "@/components/home/Popup";
 import Image from "next/image";
 import Head from "next/head";
+import { jsonLd } from "@/components/JsonLd";
+import { branchSchema } from "@/lib/siteSchema";
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -191,7 +193,10 @@ export default function HazratganjPage() {
   return (
     <div className="hg-page">
       <Head>
-        <script
+        <title>NIOS Coaching in Hazratganj Lucknow | Admission for 10th and 12th | SS Coaching</title>
+        <meta name="description" content="SS Coaching Hazratganj branch near Basant Cinema, Lucknow: NIOS admission, form filling, TMA help and coaching for 10th and 12th students, including failed students." />
+        {/* old: EducationalOrganization without timings / parent organisation
+         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -211,7 +216,9 @@ export default function HazratganjPage() {
               "telephone": "9839065533"
             }),
           }}
-        />
+        /> */}
+        {/* LocalBusiness for this branch (address, phone, Mon–Sat 9–7, part of SS Coaching) */}
+        {jsonLd(branchSchema("hazratganj"), "branch")}
       </Head>
 
       {/* ── TOPBAR ── */}

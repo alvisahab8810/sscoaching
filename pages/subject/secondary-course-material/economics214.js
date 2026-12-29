@@ -40,6 +40,7 @@ export default function Economics214() {
     <div>
       <Head>
         <title>NIOS Secondary Course Economics 214</title>
+        <meta name="description" content="Download NIOS Secondary (10th) Economics (214) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

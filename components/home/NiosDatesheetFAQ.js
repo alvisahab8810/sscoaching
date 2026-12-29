@@ -2,7 +2,8 @@
 import React, { useState } from "react";
 import { AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
 
-const faqData = [
+// Also used for the FAQ schema on /nios-datesheet
+export const faqData = [
   {
     q: "When will NIOS release the October 2026 theory exam date sheet?",
     a: "NIOS released the official theory exam date sheet for the October 2026 session on 08 October 2026 through Notification No. 63/2026. It is available as a downloadable PDF on the official websites, sdmis.nios.ac.in and nios.ac.in, listing subject-wise dates, exam timings, and reporting instructions for both Class 10th and Class 12th students. The same official schedule is reproduced in the date sheet tables on this page.",
@@ -80,9 +81,11 @@ export default function NiosDatesheetFAQ() {
                   )}
                 </div>
               </div>
-              {openIndex === index && (
+              {/* {openIndex === index && (
                 <div className="faq-answer mt-2">{item.a}</div>
-              )}
+              )} */}
+              {/* Answer stays in the HTML (hidden when closed) so Google can read it */}
+              <div className="faq-answer mt-2" hidden={openIndex !== index}>{item.a}</div>
             </div>
           ))}
         </div>

@@ -37,6 +37,7 @@ export default function BusinessStudies215() {
     <div>
       <Head>
         <title>NIOS Secondary Course Business Studies 215</title>
+        <meta name="description" content="Download NIOS Secondary (10th) Business Studies (215) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

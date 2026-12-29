@@ -10,7 +10,8 @@ import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 import Footer from "@/components/footer/Footer";
 import { CourseDetailPage } from "@/pages/student/dashboard";
 
-export default function PublicCourse({ courseId }) {
+// export default function PublicCourse({ courseId }) {
+export default function PublicCourse({ courseId, seo = null }) {
   const router = useRouter();
   // const { id } = router.query;
   // courseId when opened from /nios-online-courses/<class>/<slug>
@@ -30,7 +31,9 @@ export default function PublicCourse({ courseId }) {
   return (
     <>
       <Head>
-        <title>NIOS Online Course | SS Coaching</title>
+        {/* <title>NIOS Online Course | SS Coaching</title> */}
+        <title>{seo?.name ? `${seo.name} | NIOS Online Course | SS Coaching` : "NIOS Online Course | SS Coaching"}</title>
+        {seo?.description ? <meta name="description" content={seo.description.length > 160 ? seo.description.slice(0, 157).replace(/\s+\S*$/, "") + "..." : seo.description} /> : null}
       </Head>
       <Header />
       <Offcanvas />

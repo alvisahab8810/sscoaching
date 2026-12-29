@@ -15,9 +15,10 @@ export default function SyllabusBiologySeniorNIOS() {
           name="description"
           content="Biology Course (314) for Senior Secondary NIOS Board. Here are the many details of biology subjects students prepare for the biology examination of class 12th in the NIOS board."
         />
+        {/* old keywords: Biology sample papers for class 12 NIOS, NIOS class 12 biology question paper, Biology class 12th solved question papers, Biology class 12th NIOS syllabus, Biology question paper, Biology syllabus for NIOS, Biology online learning, Senior secondary biology syllabus, NIOS study material for biology, NIOS 12 class biology syllabus, Sample papers for class 12 biology, nios biology, nios biology book class 12, nios 12th biology notes pdf, nios 12th biology, nios biology syllabus, NIOS Biology question paper 2022, 2023, NIOS Biology sample paper 2024 */}
         <meta
           name="keywords"
-          content="Biology sample papers for class 12 NIOS, NIOS class 12 biology question paper, Biology class 12th solved question papers, Biology class 12th NIOS syllabus, Biology question paper, Biology syllabus for NIOS, Biology online learning, Senior secondary biology syllabus, NIOS study material for biology, NIOS 12 class biology syllabus, Sample papers for class 12 biology, nios biology, nios biology book class 12, nios 12th biology notes pdf, nios 12th biology, nios biology syllabus, NIOS Biology question paper 2022, 2023, NIOS Biology sample paper 2024"
+          content="Biology sample papers for class 12 NIOS, NIOS class 12 biology question paper, Biology class 12th solved question papers, Biology class 12th NIOS syllabus, Biology question paper, Biology syllabus for NIOS, Biology online learning, Senior secondary biology syllabus, NIOS study material for biology, NIOS 12 class biology syllabus"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

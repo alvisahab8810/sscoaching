@@ -22,9 +22,10 @@ export default function SyllabusClass12th() {
           name="description"
           content="Senior Secondary Course is designed for those who have passed the Xth standard or equivalent examination from a recognised Board and would like to continue their education towards a Senior Secondary Certification, Equivalent to XII standard."
         />
+        {/* old keywords: Regular subjects 10+2 pass board, Subject list 12th 2025-26, NIOS subject codes 10+2, NIOS subject choice 12th board NIOS, Detailed overview of various subject 12th NIOS, Subject list of NIOS senior Secondary subject list of NIOS secondary, How to get a subject list of NIOS class 12th, Mandatory subjects NIOS 12th, All NIOS language subjects for 12th, 2025 list of updated subjects for 12th, Advised and beneficial senior secondary, NIOS fees structure, Subject list NIOS, Subject list NIOS 2025, NIOS subject list, NIOS subject list 2025, NIOS subject list 12th, Nios Admission Class 12Th Subject list, nios 12th subject list, nios 12th subject list 2025, nios course, nios course 2025, */}
         <meta
           name="keywords"
-          content="Regular subjects 10+2 pass board, Subject list 12th 2025-26, NIOS subject codes 10+2, NIOS subject choice 12th board NIOS, Detailed overview of various subject 12th NIOS, Subject list of NIOS senior Secondary subject list of NIOS secondary, How to get a subject list of NIOS class 12th, Mandatory subjects NIOS 12th, All NIOS language subjects for 12th, 2025 list of updated subjects for 12th, Advised and beneficial senior secondary, NIOS fees structure, Subject list NIOS, Subject list NIOS 2025, NIOS subject list, NIOS subject list 2025, NIOS subject list 12th, Nios Admission Class 12Th Subject list, nios 12th subject list, nios 12th subject list 2025, nios course, nios course 2025,"
+          content="Regular subjects 10+2 pass board, Subject list 12th 2026-27, NIOS subject codes 10+2, NIOS subject choice 12th board NIOS, Detailed overview of various subject 12th NIOS, Subject list of NIOS senior Secondary subject list of NIOS secondary, How to get a subject list of NIOS class 12th, Mandatory subjects NIOS 12th, All NIOS language subjects for 12th, 2026 list of updated subjects for 12th"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
@@ -69,7 +70,7 @@ export default function SyllabusClass12th() {
       <div className="footer-park">
         <div className="container">
           <p>
-            Regular subjects 10+2 pass board, Subject list 12th 2025-26, NIOS
+            Regular subjects 10+2 pass board, Subject list 12th 2026-27, NIOS
             subject codes 10+2, NIOS subject choice 12th board NIOS, Detailed
             overview of various subject 12th NIOS, Subject list of NIOS senior
             Secondary subject list of NIOS secondary, How to get a subject list

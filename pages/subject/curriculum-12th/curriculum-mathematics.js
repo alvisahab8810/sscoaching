@@ -13,9 +13,10 @@ export default function SyllabusMathematicsSeniorNIOS() {
           name="description"
           content="Mathematics courses 12th Senior Secondary of NIOS byThe best coaching of Mathematics of NIOS learners. Mathematics courses of Senior Secondary NIOS Board"
         />
+          {/* old keywords: NIOS mathematics courses, NIOS mathematics degrees, Free math courses NIOS, NIOS differential equations course, NIOS statistics class, What is applied math, NIOS courses mathematics, open university mathematics, NIOS courses, NIOS geometry classes, NIOS Maths notes, Open school new math division, Coaching centre maths, Maths courses NIOS , NIOS coaching centre for maths, Geometry classes NIOS, Statistics for math, NIOS online Maths classes, NIOS maths tuition near, NIOS Maths course 2024, NIOS geometry tuition near me, nios online classes, nios maths, nios maths book class 12 solutions pdf, nios maths book class 12, nios class 12 maths solutions, */}
           <meta
           name="keywords"
-          content="NIOS mathematics courses, NIOS mathematics degrees, Free math courses NIOS, NIOS differential equations course, NIOS statistics class, What is applied math, NIOS courses mathematics, open university mathematics, NIOS courses, NIOS geometry classes, NIOS Maths notes, Open school new math division, Coaching centre maths, Maths courses NIOS , NIOS coaching centre for maths, Geometry classes NIOS, Statistics for math, NIOS online Maths classes, NIOS maths tuition near, NIOS Maths course 2024, NIOS geometry tuition near me, nios online classes, nios maths, nios maths book class 12 solutions pdf, nios maths book class 12, nios class 12 maths solutions,"
+          content="NIOS mathematics courses, NIOS mathematics degrees, Free math courses NIOS, NIOS differential equations course, NIOS statistics class, What is applied math, NIOS courses mathematics, open university mathematics, NIOS courses, NIOS geometry classes"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

@@ -5,11 +5,12 @@ export default function RegistrationForm() {
     <div className="form-container">
       <div className="form-header">
         <div className="overlay">
-          <h1>
+          {/* SEO: was <h1> */}
+          <h2>
             Registration open!
             <br />
             Limited seats
-          </h1>
+          </h2>
           <p>fill the form before its too late</p>
         </div>
       </div>
@@ -65,7 +66,7 @@ export default function RegistrationForm() {
           justify-content: center;
         }
 
-        .overlay h1 {
+        .overlay h1, .overlay h2 {
           font-size: 22px;
           font-weight: 700;
           margin: 0 0 4px 0;

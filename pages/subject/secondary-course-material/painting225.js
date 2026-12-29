@@ -34,6 +34,7 @@ export default function Painting225() {
     <div>
       <Head>
         <title>NIOS Secondary Course Painting 225</title>
+        <meta name="description" content="Download NIOS Secondary (10th) Painting (225) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

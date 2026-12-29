@@ -15,9 +15,10 @@ export default function SyllabusPsychologySeniorNIOS() {
           name="description"
           content="All of the learning activities feed data to a Learning Dashboard which the SS Coaching instructor can use to analyze information regarding students’ mastery of the subject matter in terms of the learning capability. 7th 8th 9th 10th fail student 10th 12th pass"
         />
+        {/* old keywords: psychology from open national school, inter admission open school, courses for 12th students, national open exam for inter, admission in inter from open school, inter courses, courses inter students, open school admission in psychology, 12th admission in inter, national open exam, cbse psychology student, 12th inter, national open school psychology syllabus, national open school of learning, 11th courses, open school admission in 12th, school admission open, psychology course from inter, courses for inter fail students, free worksheets, open school admission, psychology sample papers, psychology previous year questions, NIOS Psychology question paper 2022, 2023, NIOS Psychology sample paper 2024 */}
         <meta
           name="keywords"
-          content="psychology from open national school, inter admission open school, courses for 12th students, national open exam for inter, admission in inter from open school, inter courses, courses inter students, open school admission in psychology, 12th admission in inter, national open exam, cbse psychology student, 12th inter, national open school psychology syllabus, national open school of learning, 11th courses, open school admission in 12th, school admission open, psychology course from inter, courses for inter fail students, free worksheets, open school admission, psychology sample papers, psychology previous year questions, NIOS Psychology question paper 2022, 2023, NIOS Psychology sample paper 2024"
+          content="psychology from open national school, inter admission open school, courses for 12th students, national open exam for inter, admission in inter from open school, inter courses, courses inter students, open school admission in psychology, 12th admission in inter, national open exam"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

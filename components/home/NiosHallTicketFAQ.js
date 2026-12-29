@@ -72,9 +72,11 @@ export default function NiosHallTicketFAQ() {
                   )}
                 </div>
               </div>
-              {openIndex === index && (
+              {/* {openIndex === index && (
                 <div className="faq-answer mt-2">{item.a}</div>
-              )}
+              )} */}
+              {/* Answer stays in the HTML (hidden when closed) so Google can read it */}
+              <div className="faq-answer mt-2" hidden={openIndex !== index}>{item.a}</div>
             </div>
           ))}
         </div>

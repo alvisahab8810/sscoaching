@@ -51,6 +51,7 @@ export default function History315() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course History 315</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) History (315) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

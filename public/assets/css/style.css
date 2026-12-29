@@ -5340,7 +5340,7 @@
     padding-left: 80px;
   }
 
-  .hero-left h1 {
+  .hero-left h1, .hero-left .hero-left-title {
     font-size: 52px;
     line-height: 110%;
     font-weight: bold;
@@ -5348,7 +5348,7 @@
     font-family: "Be Vietnam Pro", sans-serif !important;
   }
 
-  .hero-left h1 span {
+  .hero-left h1 span, .hero-left .hero-left-title span {
     display: block;
     color: #512BD1;
     font-family: "Be Vietnam Pro", sans-serif !important;
@@ -5371,7 +5371,7 @@
       padding: 40px;
     }
 
-    .hero-left h1 {
+    .hero-left h1, .hero-left .hero-left-title {
       font-size: 42px;
     }
   }

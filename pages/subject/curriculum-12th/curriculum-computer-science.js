@@ -9,15 +9,16 @@ export default function SyllabusComputerScienceSeniorNIOS() {
     <>
       <Head>
         <title>
-          Computer Science Senior Secondary Curriculum NIOS | SSCoaching
+          Computer Science Senior Secondary Curriculum NIOS | SS Coaching
         </title>
         <meta
           name="description"
           content="Computer Science Senior Secondary Curriculum NIOS. Get all details on Computer Science available here for the preparation for the NIOS board exam."
         />
+        {/* old keywords: computer science nios, nios computer science, nios class 12 computer science, nios 12th computer science book, nios computer science syllabus, nios computer science class 12, nios senior secondary computer science, computer science nios class 12, nios computer science book, nios 12th computer science, Curriculum Computer Science Senior Secondary NIOS 2024. */}
         <meta
           name="keywords"
-          content="computer science nios, nios computer science, nios class 12 computer science, nios 12th computer science book, nios computer science syllabus, nios computer science class 12, nios senior secondary computer science, computer science nios class 12, nios computer science book, nios 12th computer science, Curriculum Computer Science Senior Secondary NIOS 2024."
+          content="computer science nios, nios computer science, nios class 12 computer science, nios 12th computer science book, nios computer science syllabus, nios computer science class 12, nios senior secondary computer science, computer science nios class 12, nios computer science book, nios 12th computer science"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

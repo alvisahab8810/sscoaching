@@ -17,7 +17,8 @@ export default function StudyMaterialNIOS() {
           content="Who will provide the study material for NIOS board - SS Coaching NIOS Lucknow"
         />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -267,7 +268,7 @@ export default function StudyMaterialNIOS() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">

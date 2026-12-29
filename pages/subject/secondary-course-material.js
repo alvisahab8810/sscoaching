@@ -16,7 +16,8 @@ export default function TmaSrsecondary12th() {
           NIOS Secondary Course Materials With Subject Wise
         </title>
         <meta name="description" content="SS Coaching provides NIOS Secondary (10th Class ) Course Materials with Subject-Wise for students. It helps students study, understand courses, and prepare for exams." />
-        <meta name="keywords" content="10th NIOS secondary course open syllabus, Secondary open school NIOS certification high school main subjects, Regular subjects 10th pass board, Mandatory subjects NIOS 10th, Subject list 10th 2025, NIOS subject codes for 10th, NIOS subject choice 10th board NIOS, All NIOS language subjects for 10th, 2025 list of updated subjects, Open school syllabus India, Additional subject to clear exam from NIOS, Detailed overview of different subject NIOS, Codes of NIOS subject in 10th, NIOS admission 2025-2026" />
+        {/* old keywords: 10th NIOS secondary course open syllabus, Secondary open school NIOS certification high school main subjects, Regular subjects 10th pass board, Mandatory subjects NIOS 10th, Subject list 10th 2025, NIOS subject codes for 10th, NIOS subject choice 10th board NIOS, All NIOS language subjects for 10th, 2025 list of updated subjects, Open school syllabus India, Additional subject to clear exam from NIOS, Detailed overview of different subject NIOS, Codes of NIOS subject in 10th, NIOS admission 2025-2026 */}
+        <meta name="keywords" content="10th NIOS secondary course open syllabus, Secondary open school NIOS certification high school main subjects, Regular subjects 10th pass board, Mandatory subjects NIOS 10th, Subject list 10th 2026, NIOS subject codes for 10th, NIOS subject choice 10th board NIOS, All NIOS language subjects for 10th, 2026 list of updated subjects, Open school syllabus India" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

@@ -15,9 +15,10 @@ export default function SyllabusEconomicsSecondaryNIOS214() {
           name="description"
           content="Economics course (214) in NIOS for Secondary Class and all the information of whole courses of 10th economics subjects from NIOS board which is provided by SS Coaching."
         />
+        {/* old keywords: economics of education course, economics NIOS study materials, economics open, online course on economics, economic classes, national institute of economics, education in economics, courses of economics, syllabus for economics, economics course online, economics coaching, study in economics, online course in economics, economics lessons, study material for economics, economics studies, economics class, economics online courses, syllabus of secondary school, higher secondary courses, economics of education syllabus, economics in education. NIOS economics, NIOS economics class 10, NIOS Economics question paper 2022, 2023, NIOS Economics sample paper 2024 */}
         <meta
           name="keywords"
-          content="economics of education course, economics NIOS study materials, economics open, online course on economics, economic classes, national institute of economics, education in economics, courses of economics, syllabus for economics, economics course online, economics coaching, study in economics, online course in economics, economics lessons, study material for economics, economics studies, economics class, economics online courses, syllabus of secondary school, higher secondary courses, economics of education syllabus, economics in education. NIOS economics, NIOS economics class 10, NIOS Economics question paper 2022, 2023, NIOS Economics sample paper 2024"
+          content="economics of education course, economics NIOS study materials, economics open, online course on economics, economic classes, national institute of economics, education in economics, courses of economics, syllabus for economics, economics course online"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

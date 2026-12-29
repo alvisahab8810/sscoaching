@@ -17,7 +17,8 @@ export default function LanguageChoiceNIOS() {
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -267,7 +268,7 @@ export default function LanguageChoiceNIOS() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -304,7 +305,7 @@ export default function LanguageChoiceNIOS() {
             </p>
 
             <p>
-              SSCoaching NIOS center in Lucknow, provides the information about NIOS board (National Institute of Open Schooling) as well as coaching classes, syllabus and tuition for 10th (secondary) & 12th (senior secondary) students of NIOS Board by renowned and highly qualified faculty and staff. SS Coaching NIOS center in Lucknow, also guides to fill the form for online admissions in all streams of NIOS Board for 10th and 12th students.
+              SS Coaching NIOS center in Lucknow, provides the information about NIOS board (National Institute of Open Schooling) as well as coaching classes, syllabus and tuition for 10th (secondary) & 12th (senior secondary) students of NIOS Board by renowned and highly qualified faculty and staff. SS Coaching NIOS center in Lucknow, also guides to fill the form for online admissions in all streams of NIOS Board for 10th and 12th students.
             </p>
 
             <p>

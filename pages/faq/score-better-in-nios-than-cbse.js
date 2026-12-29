@@ -16,7 +16,8 @@ export default function IsNIOSDifficultThanCBSE() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -266,7 +267,7 @@ export default function IsNIOSDifficultThanCBSE() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -303,11 +304,11 @@ export default function IsNIOSDifficultThanCBSE() {
               </p>
 
               <p>
-                Divya was having trouble in coping with the regular school curriculum. When she came to the ss coaching NIOS school Lucknow, learning centre in lucknow school after class 10, there were many students like me. The students were tutored in Accounts, Commerce, Economics, Computer Science, English and catering (vocational) from a reputed NIOS coaching institute of SS coaching NIOS school Lucknow. On passing the senior secondary exams, she gained admission at Lucknow University. Now, she is in her final year, studying B.Com. Initially, the college authorities were not aware of NIOS. she had to explain to them that it is equivalent to the CBSE syllabus, and they took her in. She is now planning to pursue an MBA program abroad after graduation, and have short listed several US universities where she is confident of gaining admission.
+                Divya was having trouble in coping with the regular school curriculum. When she came to the SS Coaching NIOS school Lucknow, learning centre in lucknow school after class 10, there were many students like me. The students were tutored in Accounts, Commerce, Economics, Computer Science, English and catering (vocational) from a reputed NIOS coaching institute of SS Coaching NIOS school Lucknow. On passing the senior secondary exams, she gained admission at Lucknow University. Now, she is in her final year, studying B.Com. Initially, the college authorities were not aware of NIOS. she had to explain to them that it is equivalent to the CBSE syllabus, and they took her in. She is now planning to pursue an MBA program abroad after graduation, and have short listed several US universities where she is confident of gaining admission.
               </p>
 
               <p>
-                SSCoaching NIOS school in lucknow,  helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS school in lucknow, also helps in form filling for admissions in each stream  (
+                SS Coaching NIOS school in lucknow,  helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS school in lucknow, also helps in form filling for admissions in each stream  (
               <a
                 href="/nios-admission/admission-in-nios-stream-1"
                 className="nios-125h-senior-highlight"

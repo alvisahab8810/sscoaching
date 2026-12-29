@@ -24,8 +24,11 @@ function isExternal(href) {
   return /^https?:\/\//.test(href);
 }
 
-export default function NiosNotifications() {
-  const [notifications, setNotifications] = useState(FALLBACK_NOTIFICATIONS);
+// export default function NiosNotifications() {
+//   const [notifications, setNotifications] = useState(FALLBACK_NOTIFICATIONS);
+// initialNotifications: home page ke getStaticProps se (server render)
+export default function NiosNotifications({ initialNotifications = [] }) {
+  const [notifications, setNotifications] = useState(initialNotifications.length ? initialNotifications : FALLBACK_NOTIFICATIONS);
 
   // The API serves whatever the last hourly scrape of nios.ac.in stored, so
   // this request never waits on the NIOS servers itself.

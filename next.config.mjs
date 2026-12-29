@@ -32,6 +32,9 @@ const nextConfig = {
       // Admission start page moved to course-style URLs (lib/onlineAdmission/startUrl.js); /start/test stays
       { source: "/nios-online-admission/start/10", destination: "/nios-online-courses/class10th/complete-package", permanent: true },
       { source: "/nios-online-admission/start/12", destination: "/nios-online-courses/class12th/complete-package", permanent: true },
+      // Duplicate FAQ pages (same content as the originals) -> original page
+      { source: "/faq/nios-alternative-education", destination: "/faq/open-basic-education-obe-nios", permanent: true },
+      { source: "/faq/nios-minimum-age-senior-secondary", destination: "/faq/correction-in-admission-record", permanent: true },
     ];
   },
 };

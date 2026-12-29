@@ -51,7 +51,7 @@ export default function handler(req, res) {
 
     const FILE_URL  = '${fileApiUrl}';
     const WM_TEXT   = 'SS Coaching — Protected';
-    const WM_TEXT2  = '© ss coaching.in';
+    const WM_TEXT2  = '© SS Coaching.in';
 
     // k scales the watermark with the canvas so it looks the same at any render size
     function drawWatermark(ctx, w, h, k = 1) {

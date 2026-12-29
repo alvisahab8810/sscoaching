@@ -41,6 +41,7 @@ export default function Tourism337() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course Tourism 337</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) Tourism (337) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

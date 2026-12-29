@@ -8,14 +8,17 @@ export default function SanskritSubject309NIOS() {
   return (
     <>
       <Head>
-        <title>Sanskrit Course (309) summary for Senior Secondary-NIOS</title>
+        {/* <title>Sanskrit Course (309) summary for Senior Secondary-NIOS</title> */}
+        <title>Syllabus Of Sanskrit (309) In NIOS for Senior Secondary Education</title>
+        {/* old description: Sanskrit Course (309) for Senior Secondary NIOS. Get all the details about the Sanskrit subject of standards from the NIOS board. SS Coaching makes Sanskrit classes very easy and interesting to understand. */}
         <meta
           name="description"
-          content="Sanskrit Course (309) for Senior Secondary NIOS. Get all the details about the Sanskrit subject of standards from the NIOS board. SS Coaching makes Sanskrit classes very easy and interesting to understand."
+          content="Syllabus of NIOS Senior Secondary (12th) Sanskrit (309): modules, lessons and marks distribution, with exam guidance and coaching from SS Coaching, Lucknow."
         />
+        {/* old keywords: sanskrit coaching institutes, online Sanskrit coaching, top Sanskrit Vedic style coaching institutes, coaching for Sanskrit learning, Sanskrit coaching centre 12th, nios Sanskrit books, nios coaching, nios Sanskrit coaching centre, nios Sanskrit classes,nios Sanskrit material, nios coaching online, nios Sanskrit course, nios online coaching Sanskrit, nios online course Sanskrit material, nios online study material,nios Sanskrit, nios, study material, nios tuition, study material nios, sanskrit subject, sanskrit question, NIOS Sanskrit question paper 2022, 2023, NIOS Sanskrit sample paper 2024 */}
         <meta
           name="keywords"
-          content="sanskrit coaching institutes, online Sanskrit coaching, top Sanskrit Vedic style coaching institutes, coaching for Sanskrit learning, Sanskrit coaching centre 12th, nios Sanskrit books, nios coaching, nios Sanskrit coaching centre, nios Sanskrit classes,nios Sanskrit material, nios coaching online, nios Sanskrit course, nios online coaching Sanskrit, nios online course Sanskrit material, nios online study material,nios Sanskrit, nios, study material, nios tuition, study material nios, sanskrit subject, sanskrit question, NIOS Sanskrit question paper 2022, 2023, NIOS Sanskrit sample paper 2024"
+          content="sanskrit coaching institutes, online Sanskrit coaching, top Sanskrit Vedic style coaching institutes, coaching for Sanskrit learning, Sanskrit coaching centre 12th, nios Sanskrit books, nios coaching, nios Sanskrit coaching centre, nios Sanskrit classes, nios Sanskrit material"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -30,7 +33,8 @@ export default function SanskritSubject309NIOS() {
           <div className="container">
 
             <h1 className="nios-125h-senior-hero-title">
-              Sanskrit Subject (309) In NIOS Senior Secondary 12th
+              {/* Sanskrit Subject (309) In NIOS Senior Secondary 12th */}
+              Syllabus of Sanskrit (309) in NIOS Senior Secondary 12th
             </h1>
 
             <p className="mt-4">

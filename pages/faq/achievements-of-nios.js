@@ -19,7 +19,8 @@ export default function AchievementsOfNIOSBoard() {
         <link rel="icon" href="/favicon.ico" />
 
         
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -269,7 +270,7 @@ export default function AchievementsOfNIOSBoard() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -289,7 +290,7 @@ export default function AchievementsOfNIOSBoard() {
             </p>
 
             <p>
-              SS Coaching is working for NIOS board as a center for study and learning and students consultation for filling NIOS forms for enrollment in Board. The admission to these courses goes on throughout the year in various streams depending on the time and courses student wants to apply for. Interested students, parents for more information can contact SS Coaching Lucknow. Assessment of one’s learning achievement is what every student desires. Many have a short term purpose, namely to know if they have passed or failed. Pass will often mean a door open to a job or a better job. This is the summative aspect of assessment. In the formal system, where the students and teaching community are together for a period of 10-12 years, there is a formative and on-going feed-back mechanism. SSCoaching provides the information about NIOS board(National Institute of Open Schooling) as well as coaching classes, syllabus and tuition for 10th (secondary) & 12th (senior secondary) students of NIOS Board by renowned and highly qualified faculty and staff. SS Coaching also guides to fill the form for online admissions in all streams of NIOS Board for 10th and 12th students.
+              SS Coaching is working for NIOS board as a center for study and learning and students consultation for filling NIOS forms for enrollment in Board. The admission to these courses goes on throughout the year in various streams depending on the time and courses student wants to apply for. Interested students, parents for more information can contact SS Coaching Lucknow. Assessment of one’s learning achievement is what every student desires. Many have a short term purpose, namely to know if they have passed or failed. Pass will often mean a door open to a job or a better job. This is the summative aspect of assessment. In the formal system, where the students and teaching community are together for a period of 10-12 years, there is a formative and on-going feed-back mechanism. SS Coaching provides the information about NIOS board(National Institute of Open Schooling) as well as coaching classes, syllabus and tuition for 10th (secondary) & 12th (senior secondary) students of NIOS Board by renowned and highly qualified faculty and staff. SS Coaching also guides to fill the form for online admissions in all streams of NIOS Board for 10th and 12th students.
             </p>
 
             <p>
@@ -311,7 +312,7 @@ export default function AchievementsOfNIOSBoard() {
             <div className="spacer-area"></div>
 
             <p>
-              SSCoaching NIOS lucknow centre, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS lucknow centre, also helps in form filling for admissions in each stream (
+              SS Coaching NIOS lucknow centre, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS lucknow centre, also helps in form filling for admissions in each stream (
               <a
                 href="/nios-admission/admission-in-nios-stream-1"
                 className="nios-125h-senior-highlight"

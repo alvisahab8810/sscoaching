@@ -38,6 +38,7 @@ const chapters = [
     <div>
       <Head>
         <title>NIOS Secondary Course Indian Culture and Heritage 223</title>
+        <meta name="description" content="Download NIOS Secondary (10th) Indian Culture and Heritage (223) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

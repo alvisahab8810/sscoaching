@@ -9,15 +9,17 @@ export default function SyllabusDataEntryNIOS() {
     <>
       <Head>
         <title>Curriculum Data Entry | NIOS</title>
+        {/* old description: SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow */}
         <meta
           name="description"
-          content="SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow"
+          content="NIOS Secondary (10th) Data Entry Operations (229) curriculum: theory and practical modules, marks scheme and lab work, with guidance from SS Coaching."
         />
 
 
+          {/* old keywords: NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow, */}
           <meta
           name="keywords"
-          content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow,"
+          content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

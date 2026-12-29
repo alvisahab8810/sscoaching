@@ -9,6 +9,8 @@ import StatsSection from "@/components/home/StatsSection";
 import StatsSectionMobile from "@/components/home/StatsSectionMobile";
 import React from "react";
 import Head from "next/head";
+import { jsonLd } from "@/components/JsonLd";
+import { founderSchema } from "@/lib/siteSchema";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 
 export default function AboutUs() {
@@ -20,12 +22,15 @@ export default function AboutUs() {
           name="description"
           content="SS Coaching is a trusted NIOS Coaching in Lucknow, helping students complete 10th & 12th through NIOS. Founded by Sarvesh Sonkar with 25+ years of experience, 100K+ students guided, and 3 branches in Lucknow."
         />
+        {/* old keywords: NIOS Coaching in Lucknow, NIOS admission Lucknow, best NIOS institute Lucknow, NIOS 10th 12th coaching, SS Coaching Lucknow, Sarvesh Sonkar, NIOS center Lucknow, NIOS classes Lucknow, NIOS board Lucknow, failed student help Lucknow, open schooling Lucknow */}
         <meta
           name="keywords"
-          content="NIOS Coaching in Lucknow, NIOS admission Lucknow, best NIOS institute Lucknow, NIOS 10th 12th coaching, SS Coaching Lucknow, Sarvesh Sonkar, NIOS center Lucknow, NIOS classes Lucknow, NIOS board Lucknow, failed student help Lucknow, open schooling Lucknow"
+          content="NIOS Coaching in Lucknow, NIOS admission Lucknow, best NIOS institute Lucknow, NIOS 10th 12th coaching, SS Coaching Lucknow, Sarvesh Sonkar, NIOS center Lucknow, NIOS classes Lucknow, NIOS board Lucknow, failed student help Lucknow"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        {/* Founder (Person), linked to SS Coaching */}
+        {jsonLd(founderSchema(), "founder")}
       </Head>
 
       <section className="about-us-area">

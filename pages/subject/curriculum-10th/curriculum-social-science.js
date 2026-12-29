@@ -9,14 +9,16 @@ export default function SyllabusSocialScienceNIOS() {
     <>
       <Head>
         <title>Curriculum Social Science | NIOS Secondary</title>
+        {/* old description: SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow */}
         <meta
           name="description"
-          content="SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow"
+          content="NIOS Secondary (10th) Social Science (213) curriculum: modules, lessons and marks scheme, with study guidance and coaching from SS Coaching, Lucknow."
         />
 
+           {/* old keywords: NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow, */}
            <meta
           name="keywords"
-          content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow,"
+          content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

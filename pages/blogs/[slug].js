@@ -15,6 +15,8 @@ import RegistrationForm from "@/components/home/RegistrationForm";
 import Popup from "@/components/home/Popup";
 import Offcanvas from "@/components/header/Offcanvas";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
+import { jsonLd } from "@/components/JsonLd";
+import { blogPostingSchema, youtubeVideoSchemas } from "@/lib/siteSchema";
 
 const SITE_URL = "https://sscoaching.in";
 
@@ -44,7 +46,13 @@ const processBlogContent = (htmlContent) => {
   const extractedHeadings = [];
   let counter = 0;
 
-  const html = htmlContent.replace(
+  // SEO: page par sirf ek H1 (blog title) rahe, content ke andar wale H1 ko H2 dikhao
+  const oneH1Content = String(htmlContent)
+    .replace(/<h1(\s[^>]*)?>/gi, (m, attrs) => `<h2${attrs || ""}>`)
+    .replace(/<\/h1\s*>/gi, "</h2>");
+
+  // const html = htmlContent.replace(
+  const html = oneH1Content.replace(
     /<(h2|h3)[^>]*>([\s\S]*?)<\/\1>/g,
     (match, tag, innerHtml) => {
       const text = decodeEntities(innerHtml.replace(/<[^>]+>/g, "")).trim();
@@ -137,6 +145,12 @@ export default function BlogDetail({ blog, relatedBlogs = [] }) {
         {blog.coverImage && (
           <meta name="twitter:image" content={blog.coverImage} />
         )}
+
+        {/* Article schema + a VideoObject for each YouTube video in the post */}
+        {jsonLd([
+          blogPostingSchema(blog, canonicalUrl),
+          ...youtubeVideoSchemas(blog.content, { name: blog.title, description: metaDescription, uploadDate: blog.publishDate || blog.createdAt }),
+        ], "blog")}
       </Head>
 
       <Header />

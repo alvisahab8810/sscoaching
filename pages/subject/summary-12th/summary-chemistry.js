@@ -15,9 +15,10 @@ export default function SyllabusChemistrySeniorNIOS() {
           name="description"
           content="Chemistry course for Senior Secondary, the many details of chemistry subject of NIOS board students prepare the chemistry exams."
         />
+        {/* old keywords: chemistry previous year exam papers, basic chemistry questions, chemistry questions, learn chemistry, organic chemistry questions, how to pass in nios exams, practical chemistry, chemistry tutorial, a chemistry question bank, how to learn chemistry, chemistry notes for class 12th, fundamental of chemistry, Chemistry nios Center, NIOS chemistry for 12th, NIOS chemistry chapter, NIOS chemistry syllabus, NIOS Chemistry Practical, NIOS solved chemistry paper, nios chemistry, nios class 12 chemistry book, NIOS Chemistry question paper 2022, 2023, NIOS Chemistry sample paper 2024 */}
         <meta
           name="keywords"
-          content="chemistry previous year exam papers, basic chemistry questions, chemistry questions, learn chemistry, organic chemistry questions, how to pass in nios exams, practical chemistry, chemistry tutorial, a chemistry question bank, how to learn chemistry, chemistry notes for class 12th, fundamental of chemistry, Chemistry nios Center, NIOS chemistry for 12th, NIOS chemistry chapter, NIOS chemistry syllabus, NIOS Chemistry Practical, NIOS solved chemistry paper, nios chemistry, nios class 12 chemistry book, NIOS Chemistry question paper 2022, 2023, NIOS Chemistry sample paper 2024"
+          content="chemistry previous year exam papers, basic chemistry questions, chemistry questions, learn chemistry, organic chemistry questions, how to pass in nios exams, practical chemistry, chemistry tutorial, a chemistry question bank, how to learn chemistry"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

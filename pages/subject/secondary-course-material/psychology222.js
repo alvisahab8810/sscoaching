@@ -43,6 +43,7 @@ export default function Psychology222() {
     <div>
       <Head>
         <title>NIOS Secondary Course Psychology 222</title>
+        <meta name="description" content="Download NIOS Secondary (10th) Psychology (222) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

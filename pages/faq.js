@@ -6,12 +6,18 @@ import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import { AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
+import { jsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/lib/siteSchema";
 
-export default function FAQSection() {
-  const [faqs, setFaqs] = useState([]);
+// export default function FAQSection() {
+//   const [faqs, setFaqs] = useState([]);
+// FAQs ab server se aate hain (getStaticProps), taaki bina JS ke bhi HTML mein hon
+export default function FAQSection({ initialFaqs = [] }) {
+  const [faqs, setFaqs] = useState(initialFaqs);
   const [openIndex, setOpenIndex] = useState(0);
 
   useEffect(() => {
+    if (initialFaqs.length) return;
     fetch("/api/faqs")
       .then((r) => r.json())
       .then((data) => {
@@ -25,16 +31,19 @@ export default function FAQSection() {
     <>
       <Head>
         <title>Frequently Asked Questions For SS Coaching</title>
+        {/* old description: SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow */}
         <meta
           name="description"
-          content="SS Coaching NIOS Center in Lucknow, Provides form filling for admission in NIOS Board (National Institute of Open Schooling) as well as NIOS Coaching Classes, Syllabus and Tuition for 10th (secondary) & 12th (senior secondary) Students. Contact us for all inquiries related to NIOS Board in Lucknow"
+          content="Answers to common NIOS questions: admission, eligibility, streams, TOC, exam dates, results, fees and documents for 10th and 12th, from SS Coaching Lucknow."
         />
+        {/* old keywords: NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow, */}
         <meta
           name="keywords"
-          content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow,"
+          content="NIOS exam centre registration, NIOS Study Centre Contact Number, nios head office contact number, nios regional centre list, nios contact number, NIOS Study Centre List, NIOS Coaching in Lucknow, NIOS admission Lucknow"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        {/* old: 41 fixed questions, not the ones shown on this page (FAQs come from the DB)
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -86,7 +95,9 @@ export default function FAQSection() {
               ]
             })
           }}
-        />
+        /> */}
+        {/* Schema = the FAQs listed on this page */}
+        {jsonLd(faqSchema(faqs), "faq")}
       </Head>
 
       <section className="faq-section">
@@ -97,9 +108,10 @@ export default function FAQSection() {
         <section className="faq-area-page">
           <div className="container">
             <div className="faq-container">
-              <h2 className="faq-title">
+              {/* SEO: was <h2 className="faq-title"> */}
+              <h1 className="faq-title">
                 <span className="highlight">FAQ&apos;s</span>
-              </h2>
+              </h1>
               <p className="faq-subtitle">
                 Everything failed students, dropouts, and private candidates ask
                 before joining SS Coaching — Lucknow&apos;s most trusted NIOS
@@ -129,8 +141,10 @@ export default function FAQSection() {
                           )}
                         </div>
                       </div>
-                      {openIndex === index && (
-                        <div className="faq-answer mt-2">
+                      {/* {openIndex === index && ( */}
+                      {/* Answer hamesha HTML mein rahe (crawlers ke liye); band ho to sirf chhupa hai */}
+                      {(
+                        <div className="faq-answer mt-2" style={openIndex === index ? undefined : { display: "none" }}>
                           {/<\/?[a-z][\s\S]*>/i.test(item.answer) ? (
                             <span dangerouslySetInnerHTML={{ __html: item.answer }} />
                           ) : (
@@ -150,4 +164,18 @@ export default function FAQSection() {
       <Footer />
     </>
   );
+}
+
+export async function getStaticProps() {
+  try {
+    const { default: dbConnect } = await import("@/lib/dbConnect");
+    const { default: Faq } = await import("@/models/Faq");
+    await dbConnect();
+    // sirf question / answer bhejo, page data halka rahe
+    const faqs = await Faq.find().sort({ createdAt: -1 }).select("question answer").lean();
+    return { props: { initialFaqs: JSON.parse(JSON.stringify(faqs)) }, revalidate: 300 };
+  } catch (err) {
+    console.error("faq getStaticProps error:", err.message);
+    return { props: { initialFaqs: [] }, revalidate: 60 };
+  }
 }

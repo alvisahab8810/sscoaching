@@ -15,7 +15,8 @@ export default function NIOSRegularOrLearner() {
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -265,7 +266,7 @@ export default function NIOSRegularOrLearner() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -286,7 +287,7 @@ export default function NIOSRegularOrLearner() {
 
 
             <p>
-              The NIOS programme consists of the regular orientation programmes, coaching classes, study guidance and counseling at all cities in India and selected locations abroad like Dubai, Sharjah etc. SS coaching NIOS center Lucknow, has also been working to make it like a regular schooling experience for students by giving them coaching classes and excellent advice to succeed in nios exams and pursue their career dreams like any other regular board passing student. In 5 coaching classes run by SS Coaching NIOS center Lucknow, 350 students attend regularly. Apart from educational activities they get involved in other educational and extra-curricular activities of the coaching. NIOS is still not very popular but it carries the same value and status like all other government boards in India. Over the last twenty years it has become a platform for underprivileged students to take advantage of the open school education system. At present there are more than 40 thousand students being reached out every year through this program from all over the state of Uttar Pradesh and many of them are taking advantage of educational centres run for NIOS coaching. It is important that, the students from our working areas have the facility of paying the admission fees on installments, and they avail of this facility.
+              The NIOS programme consists of the regular orientation programmes, coaching classes, study guidance and counseling at all cities in India and selected locations abroad like Dubai, Sharjah etc. SS Coaching NIOS center Lucknow, has also been working to make it like a regular schooling experience for students by giving them coaching classes and excellent advice to succeed in nios exams and pursue their career dreams like any other regular board passing student. In 5 coaching classes run by SS Coaching NIOS center Lucknow, 350 students attend regularly. Apart from educational activities they get involved in other educational and extra-curricular activities of the coaching. NIOS is still not very popular but it carries the same value and status like all other government boards in India. Over the last twenty years it has become a platform for underprivileged students to take advantage of the open school education system. At present there are more than 40 thousand students being reached out every year through this program from all over the state of Uttar Pradesh and many of them are taking advantage of educational centres run for NIOS coaching. It is important that, the students from our working areas have the facility of paying the admission fees on installments, and they avail of this facility.
             </p>
 
             <p>
@@ -298,7 +299,7 @@ export default function NIOSRegularOrLearner() {
             </p>
 
             <p>
-              SSCoaching NIOS center Lucknow, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS center Lucknow, also helps in form filling for admissions in each{" "}
+              SS Coaching NIOS center Lucknow, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS center Lucknow, also helps in form filling for admissions in each{" "}
               <a href="/nios-admission/admission-in-nios-stream-1" className="nios-125h-senior-highlight">stream 1 </a>,{" "}
               <a href="/nios-admission/admission-in-nios-stream-2" className="nios-125h-senior-highlight">stream 2 </a>,{" "}
               <a href="/nios-admission/admission-in-nios-stream-3&4" className="nios-125h-senior-highlight">stream 3 & 4</a>{" "}

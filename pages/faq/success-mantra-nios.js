@@ -18,7 +18,8 @@ export default function NIOSSuccessMantra() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -268,7 +269,7 @@ export default function NIOSSuccessMantra() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -284,7 +285,7 @@ export default function NIOSSuccessMantra() {
             </h1>
 
             <p>
-              SS Coaching NIOS school in lucknow, also guides to fill the form for online admissions in all streams of NIOS Board for 10th and 12th students. Sscoaching provides the information about NIOS board (National Institute of Open Schooling) as well as coaching classes, syllabus and tuition for 10th (secondary) & 12th (senior secondary) students of NIOS Board by renowned and highly qualified faculty and staff.
+              SS Coaching NIOS school in lucknow, also guides to fill the form for online admissions in all streams of NIOS Board for 10th and 12th students. SS Coaching provides the information about NIOS board (National Institute of Open Schooling) as well as coaching classes, syllabus and tuition for 10th (secondary) & 12th (senior secondary) students of NIOS Board by renowned and highly qualified faculty and staff.
             </p>
 
         
@@ -327,7 +328,7 @@ export default function NIOSSuccessMantra() {
             <div className="spacer-area"></div>
 
             <p>
-              SSCoaching NIOS school in lucknow, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS school in lucknow, also helps in form filling for admissions in each stream (
+              SS Coaching NIOS school in lucknow, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching NIOS school in lucknow, also helps in form filling for admissions in each stream (
               <a
                 href="/nios-admission/admission-in-nios-stream-1"
                 className="nios-125h-senior-highlight"

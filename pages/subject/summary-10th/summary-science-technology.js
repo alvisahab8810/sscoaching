@@ -15,9 +15,10 @@ export default function SyllabusScienceTechnologySecondaryNIOS212() {
           name="description"
           content="Coaching of NIOS board for Science subject which code is (211). Coaching for Science subject for 10th in NIOS board provide by SS Coaching. Coaching Center for 10th class of NIOS board of Science subject gets all the details of science subjects or curriculum of science subject through NIOS board."
         />
+        {/* old keywords: NIOS Science & Technology Course , class 10 students nios science and technology course,lucknow coaching, nios on demand exam nagpur, nios lucknow, secondary nios with science subject, coaching in india, nios science papers, coaching institute for open school, online school courses, life coaching, coaching centres, science coaching in lucknow, technology course nios in india, nios science technology 212, distance learning science subject, coaching for technology student in lucknow, computer coaching in lucknow, SS Coaching lucknow, science and technology, nios science and technology, science and technology nios class 10 */}
         <meta
           name="keywords"
-          content="NIOS Science & Technology Course , class 10 students nios science and technology course,lucknow coaching, nios on demand exam nagpur, nios lucknow, secondary nios with science subject, coaching in india, nios science papers, coaching institute for open school, online school courses, life coaching, coaching centres, science coaching in lucknow, technology course nios in india, nios science technology 212, distance learning science subject, coaching for technology student in lucknow, computer coaching in lucknow, ss coaching lucknow, science and technology, nios science and technology, science and technology nios class 10"
+          content="NIOS Science & Technology Course, class 10 students nios science and technology course, lucknow coaching, nios on demand exam nagpur, nios lucknow, secondary nios with science subject, coaching in india, nios science papers, coaching institute for open school, online school courses"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

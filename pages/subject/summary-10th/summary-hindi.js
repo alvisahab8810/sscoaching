@@ -15,9 +15,10 @@ export default function SyllabusHindiSecondaryNIOS201() {
           name="description"
           content="Hindi (201) Course for Secondary NIOS Board. The National Institute of Open Schooling (NIOS) has been taking steps for the progressive use of Hindi. SS Coaching also understands the importance of Hindi as a National Language."
         />
+        {/* old keywords: admission application form, NIOS admission in 10th class, NIOS stream 2, NIOS online exam, NIOS admission, NIOS question papers, 10th sample papers, question paper of hindi, sample paper for class 10th, NIOS guide, 10 board papers, NIOS in Hindi, hindi question paper class 10, NIOS college admission, admission form, NIOS subjects for class 10,10th admission online, online certificate courses, admission application, NIOS online admission 10th class, NIOS hindi, NIOS hindi book class 10, hindi NIOS class 10, NIOS hindi book, NIOS hindi pdf, NIOS Hindi question paper 2022, 2023, NIOS Hindi sample paper 2024 */}
         <meta
           name="keywords"
-          content="admission application form, NIOS admission in 10th class, NIOS stream 2, NIOS online exam, NIOS admission, NIOS question papers, 10th sample papers, question paper of hindi, sample paper for class 10th, NIOS guide, 10 board papers, NIOS in Hindi, hindi question paper class 10, NIOS college admission, admission form, NIOS subjects for class 10,10th admission online, online certificate courses, admission application, NIOS online admission 10th class, NIOS hindi, NIOS hindi book class 10, hindi NIOS class 10, NIOS hindi book, NIOS hindi pdf, NIOS Hindi question paper 2022, 2023, NIOS Hindi sample paper 2024"
+          content="admission application form, NIOS admission in 10th class, NIOS stream 2, NIOS online exam, NIOS admission, NIOS question papers, 10th sample papers, question paper of hindi, sample paper for class 10th, NIOS guide"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

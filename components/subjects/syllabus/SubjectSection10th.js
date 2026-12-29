@@ -117,12 +117,13 @@ export default function SubjectScheme10th() {
     <div className="scheme-wrap">
       <div className="container">
         <header className="scheme-header">
-          <h1 className="nios-125h-senior-hero-title">
+          {/* SEO: was <h1> */}
+          <h2 className="nios-125h-senior-hero-title">
             Nios Admission{" "}
             <span className="nios-125h-senior-highlight">
               Class 10Th Subject list
             </span>
-          </h1>
+          </h2>
           <p className="nios-125h-senior-hero-subtitle">
             Scheme of Studies for Academic courses
           </p>

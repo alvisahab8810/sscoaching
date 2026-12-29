@@ -15,9 +15,10 @@ export default function SyllabusEnglishSecondaryNIOS202() {
           name="description"
           content="English Course description for 10th open schooling Lucknow. Speaking and understanding English.SS coaching has trained English staff for educating students English courses as per NIOS guidelines"
         />
+        {/* old keywords: distance education English, English tuition, private English lessons, find an English tutor, tutors English, nios for English coaching, coaching provides English learning, tutors for English, English course nios schools, English tutors, English classes online, English course description, nios english class 10, english nios, nios english book class 10, nios class 10 English, nios english text book, nios 10th english book, english summary, english class admission, nios online admission, nios online, nios online classes, */}
         <meta
           name="keywords"
-          content="distance education English, English tuition, private English lessons, find an English tutor, tutors English, nios for English coaching, coaching provides English learning, tutors for English, English course nios schools, English tutors, English classes online, English course description, nios english class 10, english nios, nios english book class 10, nios class 10 English, nios english text book, nios 10th english book, english summary, english class admission, nios online admission, nios online, nios online classes,"
+          content="distance education English, English tuition, private English lessons, find an English tutor, tutors English, nios for English coaching, coaching provides English learning, tutors for English, English course nios schools, English tutors"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

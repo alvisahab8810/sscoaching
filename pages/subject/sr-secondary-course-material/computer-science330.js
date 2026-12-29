@@ -45,6 +45,7 @@ export default function ComputerScience330() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course Computer Science 330</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) Computer Science (330) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

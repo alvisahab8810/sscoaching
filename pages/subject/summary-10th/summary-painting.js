@@ -15,9 +15,10 @@ export default function SyllabusPaintingSecondaryNIOS225() {
           name="description"
           content="Admission in NIOS for class 10th Painting. This course in SS Coaching introduces students to a wide range of materials, techniques, and concepts involving traditional painting. This will help students in bringing out their creative selves in the person."
         />
+        {/* old keywords: online courses in NIOS, NIOS classes, education online, NIOS schools, open school degrees, free courses online, art classes, NIOS painting, coaching class, online tuition, 10th NIOS, class painting drawing, 10th admission online, art and craft classes, 10th class model papers, NIOS secondary question papers, admission in class 10th, fine arts courses, online education in India, NIOS painting, NIOS painting book class 10, painting NIOS class 10, Modern art, painting course, painting classes near me, digital painting course, NIOS painting question paper 2022, 2023, NIOS painting sample paper 2024 */}
         <meta
           name="keywords"
-          content="online courses in NIOS, NIOS classes, education online, NIOS schools, open school degrees, free courses online, art classes, NIOS painting, coaching class, online tuition, 10th NIOS, class painting drawing, 10th admission online, art and craft classes, 10th class model papers, NIOS secondary question papers, admission in class 10th, fine arts courses, online education in India, NIOS painting, NIOS painting book class 10, painting NIOS class 10, Modern art, painting course, painting classes near me, digital painting course, NIOS painting question paper 2022, 2023, NIOS painting sample paper 2024"
+          content="online courses in NIOS, NIOS classes, education online, NIOS schools, open school degrees, free courses online, art classes, NIOS painting, coaching class, online tuition"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

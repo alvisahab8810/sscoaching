@@ -141,12 +141,18 @@ function Carousel({ children }) {
   );
 }
 
-export default function HomeCourses() {
+// export default function HomeCourses() {
+//   const router = useRouter();
+//   const [courses, setCourses] = useState([]);
+//   const [loading, setLoading] = useState(true);
+// initialCourses: home page ke getStaticProps se (server render)
+export default function HomeCourses({ initialCourses = [] }) {
   const router = useRouter();
-  const [courses, setCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [courses, setCourses] = useState(initialCourses);
+  const [loading, setLoading] = useState(!initialCourses.length);
 
   useEffect(() => {
+    if (initialCourses.length) return;
     fetch("/api/courses")
       .then((r) => r.json())
       .then((d) => {

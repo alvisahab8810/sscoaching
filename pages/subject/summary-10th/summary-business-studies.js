@@ -15,9 +15,10 @@ export default function SyllabusBusinessStudiesSecondaryNIOS215() {
           name="description"
           content="Business Studies (215) Course summary for Secondary-NIOS. Students improving employability and awareness of business issues, the course will also help. Students who study business management frequently end up in mid- to upper-management positions in popular fields like insurance, medicine, banking and media."
         />
+        {/* old keywords: nios business studies, nios secondary subjects list, coaching institute for business studies, business management courses, study centre of nios, nios secondary subjects, nios secondary, open school of business studies, nios exam, List of Business Studies Course in NIOS Secondary 10th, Business Studies sample paper download, 10th Business Studies model question papers, business studies nios, nios business studies class 10, nios business studies class 10 notes, NIOS business studies question paper 2022, 2023, NIOS business studies sample paper 2024 */}
         <meta
           name="keywords"
-          content="nios business studies, nios secondary subjects list, coaching institute for business studies, business management courses, study centre of nios, nios secondary subjects, nios secondary, open school of business studies, nios exam, List of Business Studies Course in NIOS Secondary 10th, Business Studies sample paper download, 10th Business Studies model question papers, business studies nios, nios business studies class 10, nios business studies class 10 notes, NIOS business studies question paper 2022, 2023, NIOS business studies sample paper 2024"
+          content="nios business studies, nios secondary subjects list, coaching institute for business studies, business management courses, study centre of nios, nios secondary subjects, nios secondary, open school of business studies, nios exam, List of Business Studies Course in NIOS Secondary 10th"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

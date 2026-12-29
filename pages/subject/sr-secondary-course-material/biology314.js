@@ -47,6 +47,7 @@ export default function Biology314() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course Biology 314</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) Biology (314) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

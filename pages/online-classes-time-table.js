@@ -21,6 +21,7 @@ export default function OnlineClassesTiming() {
     <>
       <Head>
         <title>Online Classes Timing For All Branches</title>
+        <meta name="description" content="Online class timings of SS Coaching for NIOS 10th and 12th students across all branches. Join live classes on the SS Coaching app or visit your branch." />
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -142,7 +143,9 @@ export default function OnlineClassesTiming() {
             {/* Instructions */}
             <ul style={{ marginTop: "30px" }}>
               <li>
-                Download our application “S.S Coaching” from app store available in both <a className="nios-125h-senior-highlight"  href="https://play.google.com/store/apps/details?id=com.ameegolabs.sscoaching&hl=en_AU">(IOS/Android)</a>  for regular online classes, attendance, regular updates and more!
+                {/* Download our application “S.S Coaching” from app store available in both <a className="nios-125h-senior-highlight"  href="https://play.google.com/store/apps/details?id=com.ameegolabs.sscoaching&hl=en_AU">(IOS/Android)</a>  for regular online classes, attendance, regular updates and more! */}
+                {/* Purana app (com.ameegolabs.sscoaching) Play Store se hat chuka hai (404) */}
+                Download our application “SS Coaching” from <a className="nios-125h-senior-highlight" href="https://play.google.com/store/apps/details?id=in.sscoaching.app" target="_blank" rel="noopener noreferrer">Google Play (Android)</a> or the <a className="nios-125h-senior-highlight" href="https://apps.apple.com/in/app/ss-coaching-nios-classes/id6827432553" target="_blank" rel="noopener noreferrer">App Store (iPhone)</a> for regular online classes, attendance, regular updates and more!
               </li>
               <li>Use earphones or headphones for a better quality of audio.</li>
               <li>Do not leave the online class in middle.</li>

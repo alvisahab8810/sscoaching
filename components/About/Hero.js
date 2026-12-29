@@ -6,13 +6,14 @@ export default function AboutUsHero() {
       <div className="container">
         <div className="about-us-container">
         <div className="about-us-content">
-          <h1 className="about-us-title">
+          {/* SEO: was <h1 className="about-us-title"> */}
+          <h2 className="about-us-title">
             SS Coaching <br />
             <span className="highlight">
               Founder, Director's 
             </span>
             Message to Students
-          </h1>
+          </h2>
 
           <div className="about-us-director mobile-none">
             <p className="director-name">Sarvesh Sonkar</p>
@@ -64,7 +65,7 @@ Your journey is not over. This is your new beginning.
             taking up a course with a Coaching which teaches and educates you
             with current training and instruction trends, especially through
             application of general concepts and sector specific knowledge. With
-            this in view, The S.S. Coaching is an initiative to offer Academic
+            this in view, The SS Coaching is an initiative to offer Academic
             education, 10th & 12th courses programme that develops skill-sets
             through distinguished methodologies like case studies/project work/
             Industrial training to provide a powerful confidence and exposure to
@@ -72,7 +73,7 @@ Your journey is not over. This is your new beginning.
             Coaching Education aims to produce efficient budding professionals
             who have a deep sentiment of accountability and morality and
             competence and engagement with the given tasks. The question then is
-            not why you should join the S.S. Coaching, but what you are going to
+            not why you should join the SS Coaching, but what you are going to
             lose if you are still wondering to decide. */}
           </p>
 

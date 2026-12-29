@@ -8,15 +8,16 @@ export default function SyllabusPaintingSeniorNIOS() {
   return (
     <>
       <Head>
-        <title>Curriculum of Painting Senior Secondary NIOS | SSCoaching</title>
+        <title>Curriculum of Painting Senior Secondary NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Painting Senior Secondary Curriculum NIOS. Get all the details on the Painting subject of 12th standard from the NIOS board or NIOS board curriculum."
         />
 
+          {/* old keywords: painting nios, nios painting, painting nios class 12th, nios painting book, nios painting class 12th, nios 12th painting book, nios painting practical, nios painting book class 12, 12 nios painting book, painting class 12 nios, Curriculum Painting Senior Secondary NIOS 2024. */}
           <meta
           name="keywords"
-          content="painting nios, nios painting, painting nios class 12th, nios painting book, nios painting class 12th, nios 12th painting book, nios painting practical, nios painting book class 12, 12 nios painting book, painting class 12 nios, Curriculum Painting Senior Secondary NIOS 2024."
+          content="painting nios, nios painting, painting nios class 12th, nios painting book, nios painting class 12th, nios 12th painting book, nios painting practical, nios painting book class 12, 12 nios painting book, painting class 12 nios"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

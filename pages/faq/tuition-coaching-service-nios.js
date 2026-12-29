@@ -19,7 +19,8 @@ export default function NIOSCoachingService() {
         <link rel="icon" href="/favicon.ico" />
 
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -269,7 +270,7 @@ export default function NIOSCoachingService() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -294,7 +295,7 @@ export default function NIOSCoachingService() {
             </p>
 
             <p>
-              Apart from teaching and mentoring done by well qualified and experienced teaching personnel, the child will find the environment at <a href="nios-coaching-alambagh-lucknow" className="text-brand">SS COACHING Study centre</a> conducive to motivate him or her to focus on the subject and perform well. The subjects taught at Sinhals are English, Maths, Science and Social Science, each of them accompanied by well developed study material and notes. The preparation and performance of the child is evaluated through revision sessions and regular tests conducted periodically. As your child proceeds to Class X NIOS Board, you do have speculations about his or her performance which being the main reason of providing your child with special coaching or guidance which is offered by SSCoaching Classes. SS Coaching Classes has studied the NIOS pattern of evaluation of the Board and put forth an extremely clear national open schooling system Study Module in place. You will find the NIOS Syllabus well covered with the extensive study and test schedule which have been planned in advance enabling the child to pace out their school as well individual study schedules accordingly.
+              Apart from teaching and mentoring done by well qualified and experienced teaching personnel, the child will find the environment at <a href="nios-coaching-alambagh-lucknow" className="text-brand">SS Coaching Study centre</a> conducive to motivate him or her to focus on the subject and perform well. The subjects taught at Sinhals are English, Maths, Science and Social Science, each of them accompanied by well developed study material and notes. The preparation and performance of the child is evaluated through revision sessions and regular tests conducted periodically. As your child proceeds to Class X NIOS Board, you do have speculations about his or her performance which being the main reason of providing your child with special coaching or guidance which is offered by SS Coaching Classes. SS Coaching Classes has studied the NIOS pattern of evaluation of the Board and put forth an extremely clear national open schooling system Study Module in place. You will find the NIOS Syllabus well covered with the extensive study and test schedule which have been planned in advance enabling the child to pace out their school as well individual study schedules accordingly.
             </p>
 
             <p>
@@ -304,7 +305,7 @@ export default function NIOSCoachingService() {
             <div className="spacer-area"></div>
 
             <p>
-              SSCoaching nios Lucknow, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching nios Lucknow, also helps in form filling for admissions in each stream (
+              SS Coaching nios Lucknow, helps students get complete information about NIOS board (National Institute of Open Schooling) with coaching classes that prepare students for clearing nios exams, syllabus and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have a decades experience of nios curriculum. SS Coaching nios Lucknow, also helps in form filling for admissions in each stream (
               <a
                 href="/nios-admission/admission-in-nios-stream-1"
                 className="nios-125h-senior-highlight"

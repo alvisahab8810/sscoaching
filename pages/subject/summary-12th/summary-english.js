@@ -13,11 +13,12 @@ export default function SyllabusEnglishSeniorNIOS() {
         </title>
         <meta
           name="description"
-          content="English Course (302) in NIOS Senior Secondary 12th provided by SS coaching and all details of English courses of 12th or senior secondary in NIOS board."
+          content="English Course (302) in NIOS Senior Secondary 12th provided by SS Coaching and all details of English courses of 12th or senior secondary in NIOS board."
         />
+        {/* old keywords: courses nios english for class 12, courses of english for class 12, nios class 12 english courses, English sample papers for class 12 nios, sample papers for class 12 english, english class 12th solved question papers, english class 12 syllabus, board english previous papers, English courses online learning, nios courses for class 12 english, class 12 nios english courses, nios 12 class english syllabus, nios english syllabus class 12, English sample papers for class 12,English Course in NIOS Senior Secondary 12th,english course, nios english class 12, english nios class 12, nios english text book, nios english book class 12, nios class 12 english, NIOS English class 12 question paper 2022, 2023, NIOS English sample paper 2024 */}
         <meta
           name="keywords"
-          content="courses nios english for class 12, courses of english for class 12, nios class 12 english courses, English sample papers for class 12 nios, sample papers for class 12 english, english class 12th solved question papers, english class 12 syllabus, board english previous papers, English courses online learning, nios courses for class 12 english, class 12 nios english courses, nios 12 class english syllabus, nios english syllabus class 12, English sample papers for class 12,English Course in NIOS Senior Secondary 12th,english course, nios english class 12, english nios class 12, nios english text book, nios english book class 12, nios class 12 english, NIOS English class 12 question paper 2022, 2023, NIOS English sample paper 2024"
+          content="courses nios english for class 12, courses of english for class 12, nios class 12 english courses, English sample papers for class 12 nios, sample papers for class 12 english, english class 12th solved question papers, english class 12 syllabus, board english previous papers, English courses online learning, nios courses for class 12 english"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

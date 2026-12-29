@@ -15,9 +15,10 @@ export default function SyllabusDataEntryOperationsSecondaryNIOS229() {
           name="description"
           content="Data Entry Operations (229) Course for Secondary NIOS Board. This course prepares students to accurately enter data, such as survey results or demographics, which can then be used to develop marketing, advertising and sales plans."
         />
+        {/* old keywords: 10th result nios, secondary examination, nios data entry question paper, xth class results, 10 nios result, nios stream 1, nios 10th admission, admission in 10th class, date sheet of nios, 10th nios result, admission in nios, nios papers, nios admission date, nios 10th admission, nios 10, 10th pass courses, nios admission 10th class, nios result october, admission in 10th class, data entry operations, data operator, data entry operator in hindi, nios data entry book class 10, nios data entry, data entry nios class 10, nios data entry question paper, data entry operation nios class 10, */}
         <meta
           name="keywords"
-          content="10th result nios, secondary examination, nios data entry question paper, xth class results, 10 nios result, nios stream 1, nios 10th admission, admission in 10th class, date sheet of nios, 10th nios result, admission in nios, nios papers, nios admission date, nios 10th admission, nios 10, 10th pass courses, nios admission 10th class, nios result october, admission in 10th class, data entry operations, data operator, data entry operator in hindi, nios data entry book class 10, nios data entry, data entry nios class 10, nios data entry question paper, data entry operation nios class 10,"
+          content="10th result nios, secondary examination, nios data entry question paper, xth class results, 10 nios result, nios stream 1, nios 10th admission, admission in 10th class, date sheet of nios, 10th nios result"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

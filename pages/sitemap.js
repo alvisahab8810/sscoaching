@@ -194,7 +194,7 @@ const SITEMAP = [
       { label: "Students in NIOS",                         href: "/faq/students-in-nios" },
       { label: "Achievements of NIOS",                     href: "/faq/achievements-of-nios" },
       { label: "Flexibility in NIOS",                      href: "/faq/flexibility-in-nios" },
-      { label: "NIOS Alternative Education",               href: "/faq/nios-alternative-education" },
+      // { label: "NIOS Alternative Education",               href: "/faq/nios-alternative-education" }, // redirected (duplicate)
     ],
   },
   {
@@ -203,7 +203,7 @@ const SITEMAP = [
     pages: [
       { label: "Procedure for NIOS Admission",             href: "/faq/procedure-for-nios-admission" },
       { label: "NIOS Secondary (10th) Eligibility",        href: "/faq/nios-secondary-course-eligibility" },
-      { label: "Minimum Age for Sr. Secondary",            href: "/faq/nios-minimum-age-senior-secondary" },
+      // { label: "Minimum Age for Sr. Secondary",            href: "/faq/nios-minimum-age-senior-secondary" }, // redirected (duplicate)
       { label: "Direct Admission in Sr. Secondary",        href: "/faq/direct-admission-senior-secondary" },
       { label: "Admission Validity Period",                 href: "/faq/admission-validity-period" },
       { label: "Correction in Admission Record",           href: "/faq/correction-in-admission-record" },

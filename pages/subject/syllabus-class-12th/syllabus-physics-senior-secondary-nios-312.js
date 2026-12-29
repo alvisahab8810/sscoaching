@@ -13,9 +13,10 @@ export default function SyllabusPhysicsSeniorSecondaryNIOS() {
           name="description"
           content="Physics (312) Senior Secondary (12th) Syllabus NIOS by SS Coaching. Here the many details of physics subjects of NIOS board, NIOS board students prepare the physics examination for class 12th in NIOS board."
         />
+        {/* old keywords: Sample papers for class 12 physics, Physics class 12th solved question papers, Physics class 12 syllabus, Board physics previous papers, Senior secondary physics education, Basic physics, Physics notes, Basics of physics, Physics experiments, Physics online learning, NIOS sample papers for class 12 physics, Class 12 NIOS physics syllabus, NIOS 12 class physics syllabus, Class 12 physics syllabus, NIOS physics syllabus class 12, Physics sample papers for class 12, NIOS physics sample papers for class 12, Sample paper of physics for class 12, NIOS class 12 physics question paper, Physics sample papers for class 12 NIOS, NIOS Physics question paper 2022, 2023, NIOS Physics sample paper 2024 */}
         <meta
           name="keywords"
-          content="Sample papers for class 12 physics, Physics class 12th solved question papers, Physics class 12 syllabus, Board physics previous papers, Senior secondary physics education, Basic physics, Physics notes, Basics of physics, Physics experiments, Physics online learning, NIOS sample papers for class 12 physics, Class 12 NIOS physics syllabus, NIOS 12 class physics syllabus, Class 12 physics syllabus, NIOS physics syllabus class 12, Physics sample papers for class 12, NIOS physics sample papers for class 12, Sample paper of physics for class 12, NIOS class 12 physics question paper, Physics sample papers for class 12 NIOS, NIOS Physics question paper 2022, 2023, NIOS Physics sample paper 2024"
+          content="Sample papers for class 12 physics, Physics class 12th solved question papers, Physics class 12 syllabus, Board physics previous papers, Senior secondary physics education, Basic physics, Physics notes, Basics of physics, Physics experiments, Physics online learning"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />

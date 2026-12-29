@@ -9,15 +9,16 @@ export default function SyllabusPoliticalScienceSeniorNIOS() {
     <>
       <Head>
         <title>
-          Political Science (317) Senior Secondary (12th) Curriculum NIOS | SSCoaching
+          Political Science (317) Senior Secondary (12th) Curriculum NIOS | SS Coaching
         </title>
         <meta
           name="description"
           content="Political Science (317) Curriculum Senior Secondary (12th) NIOS. Get all Political Science subject details are available to prepare the Political Science subject for the NIOS board."
         />
+        {/* old keywords: The political science of natural products, Topics on political science, Political science for 11 NIOS, Political science synthesis, Senior secondary political science curriculum, Open school political science curriculum, Curriculum political science, Political science senior secondary school, Senior secondary education curriculum, Political science, NIOS class 12 political science, NIOS political science class 12, NIOS political science book, Political science NIOS class 12, NIOS 12th political science book, NIOS 12 political science, Political science NIOS 12th, Curriculum Political Science 2024. */}
         <meta
           name="keywords"
-          content="The political science of natural products, Topics on political science, Political science for 11 NIOS, Political science synthesis, Senior secondary political science curriculum, Open school political science curriculum, Curriculum political science, Political science senior secondary school, Senior secondary education curriculum, Political science, NIOS class 12 political science, NIOS political science class 12, NIOS political science book, Political science NIOS class 12, NIOS 12th political science book, NIOS 12 political science, Political science NIOS 12th, Curriculum Political Science 2024."
+          content="The political science of natural products, Topics on political science, Political science for 11 NIOS, Political science synthesis, Senior secondary political science curriculum, Open school political science curriculum, Curriculum political science, Political science senior secondary school, Senior secondary education curriculum, Political science"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

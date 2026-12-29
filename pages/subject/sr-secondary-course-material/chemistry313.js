@@ -48,6 +48,7 @@ export default function Chemistry313() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course Chemistry 313</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) Chemistry (313) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

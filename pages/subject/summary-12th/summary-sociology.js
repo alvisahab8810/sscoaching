@@ -15,9 +15,10 @@ export default function SyllabusSociologySeniorNIOS() {
           name="description"
           content="Sociology subject in NIOS Secondary 12th Class. Sociologists stress the importance of systematically gathering and analyzing evidence about social life to enrich our understanding of the social processes that drive society and impact on everyday life."
         />
+        {/* old keywords: Sociology coaching in Lucknow, Sample papers for class 12th sociology, Sociology study material for board exam, Sociology class 12th solved question papers, Sociology class 12th notes, Question paper of computer science, NIOS class 12 sociology question paper, Sociology syllabus for NIOS, nios sociology, nios course,nios curriculum, nios online classes 12, nios online study material, sociology study material, nios answer sheet, */}
         <meta
           name="keywords"
-          content="Sociology coaching in Lucknow, Sample papers for class 12th sociology, Sociology study material for board exam, Sociology class 12th solved question papers, Sociology class 12th notes, Question paper of computer science, NIOS class 12 sociology question paper, Sociology syllabus for NIOS, nios sociology, nios course,nios curriculum, nios online classes 12, nios online study material, sociology study material, nios answer sheet,"
+          content="Sociology coaching in Lucknow, Sample papers for class 12th sociology, Sociology study material for board exam, Sociology class 12th solved question papers, Sociology class 12th notes, Question paper of computer science, NIOS class 12 sociology question paper, Sociology syllabus for NIOS, nios sociology, nios course"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

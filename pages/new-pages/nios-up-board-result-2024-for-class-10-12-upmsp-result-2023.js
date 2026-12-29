@@ -103,7 +103,7 @@ export default function UPBoardResult2024() {
               </h3>
 
               <p>
-                SS Coaching is the best NIOS coaching that will help failed students to clear secondary and senior secondary exams. NIOS board passed students can comfortably appear for the competitive exams like IIT-JEE, AIEEE, PMT (NEET), CA, CS, ICWA, CLAT, and other more professional completive exams. SS coaching will help you to pass exams through the NIOS board which is equivalent to the other boards like ICSE or CBSE.
+                SS Coaching is the best NIOS coaching that will help failed students to clear secondary and senior secondary exams. NIOS board passed students can comfortably appear for the competitive exams like IIT-JEE, AIEEE, PMT (NEET), CA, CS, ICWA, CLAT, and other more professional completive exams. SS Coaching will help you to pass exams through the NIOS board which is equivalent to the other boards like ICSE or CBSE.
               </p>
 
               <p>

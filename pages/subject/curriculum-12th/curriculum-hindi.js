@@ -8,15 +8,16 @@ export default function SyllabusHindiSecondaryNIOS() {
   return (
     <>
       <Head>
-        <title>Curriculum of Hindi Senior Secondary NIOS | SSCoaching</title>
+        <title>Curriculum of Hindi Senior Secondary NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Hindi courses class 12th Senior Secondary NIOS by SS Coaching and Hindi curriculum for 12th standard or senior secondary."
         />
 
+           {/* old keywords: Hindi class 12th solved question papers, Hindi online learning, Hindi courses online, senior secondary Hindi curriculum, class 12 NIOS Hindi curriculum, Hindi question paper 2022, 2023, board Hindi previous papers, Hindi coaching in Lucknow, Hindi study material for the board exam, Hindi class 12th notes, Hindi courses, courses in Hindi NIOS study material for Hindi, Hindi failed student, online admission for the board exam, the board failed students, NIOS 12 class Hindi curriculum, sample papers for class 12th Hindi, NIOS Hindi curriculum, NIOS Hindi curriculum class 12, online admission website, Hindi curriculum for NIOS exam, Hindi sample papers for class 12, Hindi courses for 12th NIOS, instructions for online classes for 12th NIOS, Hindi sample paper 2024, Curriculum Hindi Senior Secondary NIOS 2024. */}
            <meta
           name="keywords"
-          content="Hindi class 12th solved question papers, Hindi online learning, Hindi courses online, senior secondary Hindi curriculum, class 12 NIOS Hindi curriculum, Hindi question paper 2022, 2023, board Hindi previous papers, Hindi coaching in Lucknow, Hindi study material for the board exam, Hindi class 12th notes, Hindi courses, courses in Hindi NIOS study material for Hindi, Hindi failed student, online admission for the board exam, the board failed students, NIOS 12 class Hindi curriculum, sample papers for class 12th Hindi, NIOS Hindi curriculum, NIOS Hindi curriculum class 12, online admission website, Hindi curriculum for NIOS exam, Hindi sample papers for class 12, Hindi courses for 12th NIOS, instructions for online classes for 12th NIOS, Hindi sample paper 2024, Curriculum Hindi Senior Secondary NIOS 2024."
+          content="Hindi class 12th solved question papers, Hindi online learning, Hindi courses online, senior secondary Hindi curriculum, class 12 NIOS Hindi curriculum, Hindi question paper 2022, 2023, board Hindi previous papers, Hindi coaching in Lucknow, Hindi study material for the board exam"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

@@ -1,12 +1,15 @@
 import React from "react";
 
-export default function SeniosSecondary() {
+// export default function SeniosSecondary() {
+export default function SeniosSecondary({ headingTag = "h2" }) {
+  const Heading = headingTag;
   return (
     <div className="senior-secondary-area">
       <div className="container">
-        <h2 className="secondary-main-h">
+        {/* <h2 className="secondary-main-h"> ... </h2> */}
+        <Heading className={headingTag === "h1" ? "h2 secondary-main-h" : "secondary-main-h"}>
           <span className="section-title">For Senior Secondary (12th)</span>{" "}
-        </h2>
+        </Heading>
 
         <section className="subject-card">
           <div className="subject-card-image">
@@ -26,7 +29,7 @@ export default function SeniosSecondary() {
               English can let a person communicate more easily. Understanding
               the importance of English will help to reach the goals as it
               expands the job opportunities from the home country to around the
-              world. SS coaching has a trained and qualified English staff for
+              world. SS Coaching has a trained and qualified English staff for
               educating students as per NIOS guidelines.
             </p>
 

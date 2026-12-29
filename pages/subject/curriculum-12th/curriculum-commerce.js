@@ -9,15 +9,16 @@ export default function SyllabusCommerceSeniorNIOS() {
     <>
       <Head>
         <title>
-          Commerce (319) Senior Secondary Curriculum NIOS | SSCoaching
+          Commerce (319) Senior Secondary Curriculum NIOS | SS Coaching
         </title>
         <meta
           name="description"
           content="Commerce (319) Senior Secondary Curriculum NIOS. Get all the details about Commerce subject of 12th standard from NIOS board."
         />
+        {/* old keywords: Commerce nios, nios commerce class 12, commerce class 12 nios, commerce nios class 12, nios senior secondary commerce, nios secondary commerce, nios 12th commerce, commerce nios 12th, nios commerce subjects, nios 12th commerce subject list, nios commerce subjects. */}
         <meta
           name="keywords"
-          content="Commerce nios, nios commerce class 12, commerce class 12 nios, commerce nios class 12, nios senior secondary commerce, nios secondary commerce, nios 12th commerce, commerce nios 12th, nios commerce subjects, nios 12th commerce subject list, nios commerce subjects."
+          content="Commerce nios, nios commerce class 12, commerce class 12 nios, commerce nios class 12, nios senior secondary commerce, nios secondary commerce, nios 12th commerce, commerce nios 12th, nios commerce subjects, nios 12th commerce subject list"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

@@ -8,15 +8,16 @@ export default function SyllabusBiologySeniorNIOS() {
   return (
     <>
       <Head>
-        <title>Biology (314) Senior Secondary (12th) Curriculum NIOS | SSCoaching</title>
+        <title>Biology (314) Senior Secondary (12th) Curriculum NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Biology (314) Curriculum Senior Secondary (12th) NIOS. All biology subject details are available to prepare the biology subject for the NIOS board."
         />
 
+          {/* old keywords: Inter science curriculum, biology topics, topics on biology, biology for 12 Nios, biology synthesis, senior secondary biology curriculum, open school biology curriculum, curriculum biology, distance learning physics, senior secondary education science, biology for senior secondary schools, biology senior secondary school, senior secondary education curriculum, learn biology failed student, biology online learning, learn 12th physics, NIOS biology pdf, NIOS biology textbox, biology practical NIOS, NIOS syllabus for biology, NIOS biology notes, biology for senior secondary schools, NIOS 12th Biology curriculum 2024. */}
           <meta
           name="keywords"
-          content="Inter science curriculum, biology topics, topics on biology, biology for 12 Nios, biology synthesis, senior secondary biology curriculum, open school biology curriculum, curriculum biology, distance learning physics, senior secondary education science, biology for senior secondary schools, biology senior secondary school, senior secondary education curriculum, learn biology failed student, biology online learning, learn 12th physics, NIOS biology pdf, NIOS biology textbox, biology practical NIOS, NIOS syllabus for biology, NIOS biology notes, biology for senior secondary schools, NIOS 12th Biology curriculum 2024."
+          content="Inter science curriculum, biology topics, topics on biology, biology for 12 Nios, biology synthesis, senior secondary biology curriculum, open school biology curriculum, curriculum biology, distance learning physics, senior secondary education science"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -997,9 +998,10 @@ export default function SyllabusBiologySeniorNIOS() {
   of natural resources from newspaper and magazines.
 </p>
 
-<h1 className="nios-125h-senior-hero-title">
+{/* SEO: was <h1> */}
+<h2 className="nios-125h-senior-hero-title">
   OPTIONAL  MODULES
-</h1>
+</h2>
 
 <h3 className="nios-125h-senior-hero-title">
   1. TOOLS AND TECHNIQUES IN BIOLOGY INCLUDING LABORATORY TECHNIQUES

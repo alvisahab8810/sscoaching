@@ -42,6 +42,7 @@ export default function Mathematics211() {
     <div>
       <Head>
         <title>NIOS Secondary Course Mathematics 211</title>
+        <meta name="description" content="Download NIOS Secondary (10th) Mathematics (211) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

@@ -20,7 +20,8 @@ export default function NIOSStateGovernmentApproval() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -270,7 +271,7 @@ export default function NIOSStateGovernmentApproval() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -332,7 +333,7 @@ export default function NIOSStateGovernmentApproval() {
             </p>
 
             <p>
-              SSCoaching NIOS school Lucknow, helps students get complete
+              SS Coaching NIOS school Lucknow, helps students get complete
               information about NIOS board (National Institute of Open
               Schooling) with coaching classes that prepare students for
               clearing nios exams, syllabus and tuition for 10th & 12th students

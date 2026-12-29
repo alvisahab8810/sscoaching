@@ -15,9 +15,10 @@ export default function SyllabusEconomicsSeniorNIOS() {
           name="description"
           content="Economics Course (318) for Senior Secondary NIOS Board. The challenge of sustaining economic growth and the interplay of government, business and financial institutions. Economics plays a very crucial role in the education structure of the NIOS Board in SS Coaching."
         />
+        {/* old keywords: economics is crucial subject, senior secondary course with economics, open school board in commerce stream. nios economics syllabus, exam of economics, nios commerce main subject, mandatory subject is economics, 12th students prefer economics as one subject, commerce includes maths, accounts and economics, nios economics, nios economics class 12, economics nios class 12, nios economics pdf, economics nios study materials, economics open, online course on economics, economic classes, NIOS Economics question paper 2022, 2023, NIOS Economics sample paper 2024 */}
         <meta
           name="keywords"
-          content="economics is crucial subject, senior secondary course with economics, open school board in commerce stream. nios economics syllabus, exam of economics, nios commerce main subject, mandatory subject is economics, 12th students prefer economics as one subject, commerce includes maths, accounts and economics, nios economics, nios economics class 12, economics nios class 12, nios economics pdf, economics nios study materials, economics open, online course on economics, economic classes, NIOS Economics question paper 2022, 2023, NIOS Economics sample paper 2024"
+          content="economics is crucial subject, senior secondary course with economics, open school board in commerce stream. nios economics syllabus, exam of economics, nios commerce main subject, mandatory subject is economics, 12th students prefer economics as one subject, commerce includes maths, accounts and economics, nios economics"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

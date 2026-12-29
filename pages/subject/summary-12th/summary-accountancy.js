@@ -15,9 +15,10 @@ export default function SyllabusAccountancySeniorNIOS() {
           name="description"
           content="This includes the completion of entries into accounts, such as general ledger accounts used for documenting business transactions.Accountancy Subject NIOS Senior Secondary level for Sure Success, Accounting is a dynamic and rapidly growing profession servicing all sectors of the economy from not-for-profit and public sector to global enterprises."
         />
+        {/* old keywords: nios accountancy, Accounts class 12th NIOS syllabus, Accounts question paper, Sample papers for class 12th accounts, Accounts sample papers for class 12 NIOS, Question paper of accounts, Accounts courses, Courses in accounts, accounts courses online, Senior secondary accounts syllabus, Accounts coaching in Lucknow, NIOS 12 class accounts syllabus, NIOS senior secondary accountancy book, Accountancy NIOS, NIOS accounts, accountancy online class, online accounting courses, partnership accounts, NIOS Accountancy question paper 2022, 2023, NIOS Accountancy sample paper 2024 */}
         <meta
           name="keywords"
-          content="nios accountancy, Accounts class 12th NIOS syllabus, Accounts question paper, Sample papers for class 12th accounts, Accounts sample papers for class 12 NIOS, Question paper of accounts, Accounts courses, Courses in accounts, accounts courses online, Senior secondary accounts syllabus, Accounts coaching in Lucknow, NIOS 12 class accounts syllabus, NIOS senior secondary accountancy book, Accountancy NIOS, NIOS accounts, accountancy online class, online accounting courses, partnership accounts, NIOS Accountancy question paper 2022, 2023, NIOS Accountancy sample paper 2024"
+          content="nios accountancy, Accounts class 12th NIOS syllabus, Accounts question paper, Sample papers for class 12th accounts, Accounts sample papers for class 12 NIOS, Question paper of accounts, Accounts courses, Courses in accounts, accounts courses online, Senior secondary accounts syllabus"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

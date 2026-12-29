@@ -16,7 +16,8 @@ export default function srsecondary() {
          NIOS Sr Secondary Course Materials
         </title>
         <meta name="description" content="SS Coaching provides NIOS Sr Secondary Course Materials for students. It helps students study and understand courses and prepare for the exam." />
-        <meta name="keywords" content="12th NIOS secondary course open syllabus, secondary open school NIOS certification high school main subjects, regular subjects 10th pass board, mandatory subjects NIOS 10th, Subject list 12th 2025, NIOS subject codes for 12th, NIOS subject choice 12th board NIOS, All NIOS language subjects for 12th, 2025 list of updated subjects, Open school syllabus India, Additional subject to clear exam from NIOS, Detailed overview of different subject NIOS, Codes of NIOS subject in 12th, NIOS admission 2025-2026" />
+        {/* old keywords: 12th NIOS secondary course open syllabus, secondary open school NIOS certification high school main subjects, regular subjects 10th pass board, mandatory subjects NIOS 10th, Subject list 12th 2025, NIOS subject codes for 12th, NIOS subject choice 12th board NIOS, All NIOS language subjects for 12th, 2025 list of updated subjects, Open school syllabus India, Additional subject to clear exam from NIOS, Detailed overview of different subject NIOS, Codes of NIOS subject in 12th, NIOS admission 2025-2026 */}
+        <meta name="keywords" content="12th NIOS secondary course open syllabus, secondary open school NIOS certification high school main subjects, regular subjects 10th pass board, mandatory subjects NIOS 10th, Subject list 12th 2026, NIOS subject codes for 12th, NIOS subject choice 12th board NIOS, All NIOS language subjects for 12th, 2026 list of updated subjects, Open school syllabus India" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

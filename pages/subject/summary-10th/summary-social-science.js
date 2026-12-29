@@ -15,9 +15,10 @@ export default function SyllabusSocialScienceSecondaryNIOS213() {
           name="description"
           content="Social Science course NIOS emphasizes the use of an integrated approach based on an understanding of the present and the past in social science."
         />
+        {/* old keywords: NIOS board papers, science courses open board, NIOS exam on demand, social science courses, NIOS course social science, social science projects, social science courses, NIOS institute of social studies, social science Course in secondary NIOS, Class X NIOS Social science, course10th Class Curriculum Social Science of NIOS, 10th social science study material, open school of learning, social science in NIOS, social science course pdf NIOS, NIOS social science class 10, NIOS social science, NIOS class 10 social science notes, NIOS question paper 2022, 2023, NIOS Social Science sample paper 2024 */}
         <meta
           name="keywords"
-          content="NIOS board papers, science courses open board, NIOS exam on demand, social science courses, NIOS course social science, social science projects, social science courses, NIOS institute of social studies, social science Course in secondary NIOS, Class X NIOS Social science, course10th Class Curriculum Social Science of NIOS, 10th social science study material, open school of learning, social science in NIOS, social science course pdf NIOS, NIOS social science class 10, NIOS social science, NIOS class 10 social science notes, NIOS question paper 2022, 2023, NIOS Social Science sample paper 2024"
+          content="NIOS board papers, science courses open board, NIOS exam on demand, social science courses, NIOS course social science, social science projects, NIOS institute of social studies, social science Course in secondary NIOS, Class X NIOS Social science, course10th Class Curriculum Social Science of NIOS"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

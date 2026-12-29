@@ -15,7 +15,8 @@ export default function ChangeSubjectsNIOS() {
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -265,7 +266,7 @@ export default function ChangeSubjectsNIOS() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -287,7 +288,7 @@ export default function ChangeSubjectsNIOS() {
 
 
             <p>
-              SSCoaching NIOS center in Lucknow, provides information about the NIOS board (National Institute of Open Schooling) as well as coaching classes, syllabus, and tuition for 10th (secondary) & 12th (senior secondary) students of the NIOS Board by renowned and highly qualified faculty and staff. There is a wide range of subjects on offer, so students have much independence in selecting the best possible subjects, keeping in mind how it can boost their careers or which subjects they can understand and learn easily. NIOS makes it mandatory for students to study a minimum of five and a maximum of seven subjects. Students are also allowed to change subjects midway through the course if they do not feel satisfied or feel some kind of uneasiness with the subject that they are willing to change. Students can choose from among three languages for the medium of instruction.
+              SS Coaching NIOS center in Lucknow, provides information about the NIOS board (National Institute of Open Schooling) as well as coaching classes, syllabus, and tuition for 10th (secondary) & 12th (senior secondary) students of the NIOS Board by renowned and highly qualified faculty and staff. There is a wide range of subjects on offer, so students have much independence in selecting the best possible subjects, keeping in mind how it can boost their careers or which subjects they can understand and learn easily. NIOS makes it mandatory for students to study a minimum of five and a maximum of seven subjects. Students are also allowed to change subjects midway through the course if they do not feel satisfied or feel some kind of uneasiness with the subject that they are willing to change. Students can choose from among three languages for the medium of instruction.
             </p>
 
             <p>
@@ -298,7 +299,7 @@ export default function ChangeSubjectsNIOS() {
             <p><strong>Senior Secondary Course: Rs. 120/- per subject</strong></p>
 
             <p>
-              To make the best use of this facility provided by the NIOS to the students for changing their subjects, Mr. Sarvesh Sonkar, Chairman of the SS coaching institute, Lucknow, acts as a guide, a career counselor, and a mentor to the students by giving them expert advice to choose the right subjects for them after knowing their aspirations in life regarding their career. SS coaching is one of the pioneer institutes in the field of providing quality education for NIOS courses.
+              To make the best use of this facility provided by the NIOS to the students for changing their subjects, Mr. Sarvesh Sonkar, Chairman of the SS Coaching institute, Lucknow, acts as a guide, a career counselor, and a mentor to the students by giving them expert advice to choose the right subjects for them after knowing their aspirations in life regarding their career. SS Coaching is one of the pioneer institutes in the field of providing quality education for NIOS courses.
             </p>
 
           </div>

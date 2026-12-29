@@ -1,12 +1,15 @@
 import React from "react";
 
-export default function SyllabusSecondary() {
+// export default function SyllabusSecondary() {
+export default function SyllabusSecondary({ headingTag = "h2" }) {
+  const Heading = headingTag;
   return (
     <div className="senior-secondary-area">
       <div className="container">
-        <h2 className="mt-4">
+        {/* <h2 className="mt-4"> ... </h2> */}
+        <Heading className={headingTag === "h1" ? "h2 mt-4" : "mt-4"}>
           <span className="section-title">Syllabus for Secondary (10th)</span>{" "}
-        </h2>
+        </Heading>
 
         <section className="subject-card">
           <div className="subject-card-image">
@@ -16,7 +19,7 @@ export default function SyllabusSecondary() {
           <div className="subject-card-content">
             <h2 className="subject-card-title"><a href="/subject/summary-10th/summary-english">202 English For Secondary (10th) </a> </h2>
             <p className="subject-card-description">
-              One of the primary benefits of learning English is that it is the universal language of international communication, the media and the internet even for the ones who do not speak the same native language. Speaking and understanding English can let a person communicate more easily. Understanding the importance of English will help to reach the goals as it expands the job opportunities from the home country to around the world. SS coaching has a trained and qualified English staff for educating students as per NIOS guidelines.
+              One of the primary benefits of learning English is that it is the universal language of international communication, the media and the internet even for the ones who do not speak the same native language. Speaking and understanding English can let a person communicate more easily. Understanding the importance of English will help to reach the goals as it expands the job opportunities from the home country to around the world. SS Coaching has a trained and qualified English staff for educating students as per NIOS guidelines.
             </p>
 
             <div className="subject-card-buttons">
@@ -65,7 +68,7 @@ export default function SyllabusSecondary() {
               <a href="/subject/summary-10th/summary-science-technology">Science and Technology (212) For Secondary (10th)</a>
             </h2>
             <p className="subject-card-description">
-              Science is the way of knowing while technology is the application of scientific knowledge for practicality. It is beneficial for engaging in the construction of new knowledge as well as to implement the gathered information to achieve desired aims. Science is everywhere, from telephones to internet, calculators to computers, cars and even rockets and satellites, air and even gases. We are submerged in the ocean of discoveries and innovations made possible by science. Impact of science in our lives is deep and inevitable that make people fear the unthinkable. Hence, in order to create a future team of enthusiastic students, SS coaching has given great importance and value in the study curriculum for coaching students.
+              Science is the way of knowing while technology is the application of scientific knowledge for practicality. It is beneficial for engaging in the construction of new knowledge as well as to implement the gathered information to achieve desired aims. Science is everywhere, from telephones to internet, calculators to computers, cars and even rockets and satellites, air and even gases. We are submerged in the ocean of discoveries and innovations made possible by science. Impact of science in our lives is deep and inevitable that make people fear the unthinkable. Hence, in order to create a future team of enthusiastic students, SS Coaching has given great importance and value in the study curriculum for coaching students.
             </p>
 
             <div className="subject-card-buttons">
@@ -89,7 +92,7 @@ export default function SyllabusSecondary() {
               <a href="/subject/summary-10th/summary-social-science"> Social science (213) For Secondary (10th)</a>
             </h2>
             <p className="subject-card-description">
-               Studying social science gives students an understanding and exposure to the real world around them. It provides the students of SS coaching with structured opportunities to understand topics as: Human behaviour, throughout human history, social, economic and political conflict and challenges surrounding global health issues and poverty. SS coaching provides the opportunity to explore this course of humanities and social science thoroughly and effectively.
+               Studying social science gives students an understanding and exposure to the real world around them. It provides the students of SS Coaching with structured opportunities to understand topics as: Human behaviour, throughout human history, social, economic and political conflict and challenges surrounding global health issues and poverty. SS Coaching provides the opportunity to explore this course of humanities and social science thoroughly and effectively.
             </p>
 
             <div className="subject-card-buttons">

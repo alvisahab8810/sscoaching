@@ -9,15 +9,16 @@ export default function SyllabusEnvironmentalScienceSeniorNIOS() {
     <>
       <Head>
         <title>
-          Curriculum of Environmental Science Senior Secondary NIOS | SSCoaching
+          Curriculum of Environmental Science Senior Secondary NIOS | SS Coaching
         </title>
         <meta
           name="description"
           content="Environmental Science 12th Curriculum Senior Secondary NIOS provide by SS Coaching and here the complete information of the whole curriculum of Environmental Science of 12th standard from NIOS Board."
         />
+        {/* old keywords: Senior secondary environmental science curriculum, Distance learning environmental science, Environmental science topics, Topics in environmental science, Environmental science intermediate learning, Environmental science for 12th NIOS, Environmental science online learning, Learn environmental science failed student, Senior secondary education curriculum, Senior secondary education environmental science, Environmental science question paper model, Environmental science curriculum, Inter environmental science curriculum, Solved 12th environmental science, 12th environmental science curriculum, Environmental science for senior secondary schools, Open school environmental science curriculum, Environmental science senior secondary school, 12th environmental science curriculum guide, Environmental science view curriculum, Curriculum Environmental Science Senior Secondary NIOS 2024. */}
         <meta
           name="keywords"
-          content="Senior secondary environmental science curriculum, Distance learning environmental science, Environmental science topics, Topics in environmental science, Environmental science intermediate learning, Environmental science for 12th NIOS, Environmental science online learning, Learn environmental science failed student, Senior secondary education curriculum, Senior secondary education environmental science, Environmental science question paper model, Environmental science curriculum, Inter environmental science curriculum, Solved 12th environmental science, 12th environmental science curriculum, Environmental science for senior secondary schools, Open school environmental science curriculum, Environmental science senior secondary school, 12th environmental science curriculum guide, Environmental science view curriculum, Curriculum Environmental Science Senior Secondary NIOS 2024."
+          content="Senior secondary environmental science curriculum, Distance learning environmental science, Environmental science topics, Topics in environmental science, Environmental science intermediate learning, Environmental science for 12th NIOS, Environmental science online learning, Learn environmental science failed student, Senior secondary education curriculum, Senior secondary education environmental science"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

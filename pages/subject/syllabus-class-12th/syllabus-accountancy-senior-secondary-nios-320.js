@@ -9,13 +9,15 @@ export default function SyllabusAccountancySeniorSecondaryNIOS() {
     <>
       <Head>
         <title>Syllabus Of Accountancy In NIOS for Senior Secondary Education</title>
+        {/* old description: Course Accountancy 12th class NIOS Board Lucknow by SS Coaching and get all syllabus details of accountancy for 12th class in NIOS board or syllabus of accountancy of 12th class in NIOS board by SS Coaching. */}
         <meta
           name="description"
-          content="Course Accountancy 12th class NIOS Board Lucknow by SS Coaching and get all syllabus details of accountancy for 12th class in NIOS board or syllabus of accountancy of 12th class in NIOS board by SS coaching."
+          content="Syllabus of NIOS Senior Secondary (12th) Accountancy (320): modules, lessons and marks distribution, with exam guidance and coaching from SS Coaching, Lucknow."
         />
+        {/* old keywords: Accounts class 12th NIOS syllabus, Accounts question paper, Sample papers for class 12th accounts, Accounts sample papers for class 12 NIOS, Question paper of accounts, Accounts courses, Courses in accounts, Accounts syllabus for NIOS, NIOS sample papers for class 12th accountancy, class 12 NIOS accounts syllabus, Accounts class 12th, NIOS accounts syllabus, NIOS study material for accounts, Accounts syllabus for NIOS exam, Board accounts previous papers, Accounts online learning, accounts courses online, Senior secondary accounts syllabus, Accounts coaching in Lucknow, NIOS 12 class accounts syllabus, NIOS Accountancy question paper 2022, 2023, NIOS Accountancy sample paper 2024 */}
         <meta
           name="keywords"
-          content="Accounts class 12th NIOS syllabus, Accounts question paper, Sample papers for class 12th accounts, Accounts sample papers for class 12 NIOS, Question paper of accounts, Accounts courses, Courses in accounts, Accounts syllabus for NIOS, NIOS sample papers for class 12th accountancy, class 12 NIOS accounts syllabus, Accounts class 12th, NIOS accounts syllabus, NIOS study material for accounts, Accounts syllabus for NIOS exam, Board accounts previous papers, Accounts online learning, accounts courses online, Senior secondary accounts syllabus, Accounts coaching in Lucknow, NIOS 12 class accounts syllabus, NIOS Accountancy question paper 2022, 2023, NIOS Accountancy sample paper 2024"
+          content="Accounts class 12th NIOS syllabus, Accounts question paper, Sample papers for class 12th accounts, Accounts sample papers for class 12 NIOS, Question paper of accounts, Accounts courses, Courses in accounts, Accounts syllabus for NIOS, NIOS sample papers for class 12th accountancy, class 12 NIOS accounts syllabus"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

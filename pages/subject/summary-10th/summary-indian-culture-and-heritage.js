@@ -15,9 +15,10 @@ export default function SyllabusIndianCultureHeritageSecondaryNIOS223() {
           name="description"
           content="Indian Culture And Heritage (223) Course for class Secondary NIOS Board. The course involved lectures on various aspects of Indian Art and Culture ranging from architecture, music, theatre, cinema, and painting to storytelling. Indian Heritage and Culture course helps in promoting the conservation of our heritage."
         />
+        {/* old keywords: indian culture and heritage nios, nios indian culture and heritage book, indian culture nios, indian culture and heritage book, nios indian culture and heritage book in hindi pdf, nios indian culture and heritage, indian culture and heritage, cultural heritage of India, indian culture and heritage pdf, cultural heritage of india pdf, cultural heritage of india project pdf, NIOS Indian Culture and Heritage question paper 2022, 2023, NIOS Indian Culture and Heritage sample paper 2024 */}
         <meta
           name="keywords"
-          content="indian culture and heritage nios, nios indian culture and heritage book, indian culture nios, indian culture and heritage book, nios indian culture and heritage book in hindi pdf, nios indian culture and heritage, indian culture and heritage, cultural heritage of India, indian culture and heritage pdf, cultural heritage of india pdf, cultural heritage of india project pdf, NIOS Indian Culture and Heritage question paper 2022, 2023, NIOS Indian Culture and Heritage sample paper 2024"
+          content="indian culture and heritage nios, nios indian culture and heritage book, indian culture nios, indian culture and heritage book, nios indian culture and heritage book in hindi pdf, nios indian culture and heritage, indian culture and heritage, cultural heritage of India, indian culture and heritage pdf, cultural heritage of india pdf"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

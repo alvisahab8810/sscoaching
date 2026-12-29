@@ -9,15 +9,16 @@ export default function SyllabusAccountancySeniorNIOS() {
     <>
       <Head>
         <title>
-          Accountancy Senior Secondary Curriculum NIOS | SSCoaching
+          Accountancy Senior Secondary Curriculum NIOS | SS Coaching
         </title>
         <meta
           name="description"
           content="Accountancy Senior Secondary Curriculum NIOS. Get all details on Accountancy subjects available here for the preparation for the NIOS board"
         />
+        {/* old keywords: NIOS accountancy, NIOS accountancy book, NIOS class 12 accountancy book pdf, NIOS accountancy class 12, NIOS accountancy book class 12, NIOS 12 accountancy book, NIOS senior secondary accountancy book, Accountancy NIOS, NIOS accounts, accountancy online class, online accounting courses, partnership accounts, Curriculum Accountancy Senior Secondary NIOS 2024. */}
         <meta
           name="keywords"
-          content="NIOS accountancy, NIOS accountancy book, NIOS class 12 accountancy book pdf, NIOS accountancy class 12, NIOS accountancy book class 12, NIOS 12 accountancy book, NIOS senior secondary accountancy book, Accountancy NIOS, NIOS accounts, accountancy online class, online accounting courses, partnership accounts, Curriculum Accountancy Senior Secondary NIOS 2024."
+          content="NIOS accountancy, NIOS accountancy book, NIOS class 12 accountancy book pdf, NIOS accountancy class 12, NIOS accountancy book class 12, NIOS 12 accountancy book, NIOS senior secondary accountancy book, Accountancy NIOS, NIOS accounts, accountancy online class"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

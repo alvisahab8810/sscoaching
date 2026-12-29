@@ -3,6 +3,7 @@ import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { Autoplay, FreeMode } from "swiper/modules";
+import { useAppStoreUrl } from "@/lib/appLinks";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=in.sscoaching.app";
@@ -39,6 +40,8 @@ const BANNERS = [
 const SLIDES = [...BANNERS, ...BANNERS];
 
 export default function HeroPeekMobile() {
+  // app wale banners: iPhone par App Store, baaki sab par Play Store
+  const appUrl = useAppStoreUrl();
   return (
     <section className="mobile-hero-section">
       <section className="hero-wrapper">
@@ -65,7 +68,8 @@ export default function HeroPeekMobile() {
               <SwiperSlide key={`${banner.src}-${index}`}>
                 <a
                   className="hero-mobile-peek-card"
-                  href={banner.href}
+                  // href={banner.href}
+                  href={banner.href === PLAY_STORE_URL ? appUrl : banner.href}
                   {...(banner.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}

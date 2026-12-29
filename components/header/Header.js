@@ -211,10 +211,13 @@ import { FiDownload } from "react-icons/fi";
 import GoogleTranslate from "../home/Googletranslate";
 import Breadcrumb from "../home/Breadcrumb";
 import ResultsAnnouncementStrip from "../home/ResultsAnnouncementStrip";
+import { useAppStoreUrl } from "@/lib/appLinks";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=in.sscoaching.app";
 export default function Header() {
+  // iPhone par App Store, baaki sab par Play Store
+  const appUrl = useAppStoreUrl();
   
   const [openDropdown, setOpenDropdown] = useState(null);
   const studentName = useStudentName();
@@ -232,7 +235,7 @@ export default function Header() {
     {!pathname.startsWith("/dashboard") && (
       <a
         className="app-download-strip"
-        href={PLAY_STORE_URL}
+        href={appUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -568,7 +571,7 @@ export default function Header() {
 
               <a
                 className="header-contact-btn"
-                href={PLAY_STORE_URL}
+                href={appUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >

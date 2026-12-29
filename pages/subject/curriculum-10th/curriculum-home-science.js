@@ -8,15 +8,16 @@ export default function SyllabusHomeScienceNIOS() {
   return (
     <>
       <Head>
-        <title>Home Science (216) Secondary Course Curriculum in NIOS | SSCoaching</title>
+        <title>Home Science (216) Secondary Course Curriculum in NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Home Science Secondary Course 10th Curriculum NIOS secondary education home science by Nios 10th home science"
         />
 
+            {/* old keywords: NIOS question paper for class 12 home science books in Hindi, home science for class 10 CBSE, home science of class 10 CBSE, home science study material class 10, home science model question, 10th home science curriculum, learning home science nios, distance learning home science, distance learning home science Hindi, nios curriculum, nios curriculum, nios online classes, nios online, */}
             <meta
           name="keywords"
-          content="NIOS question paper for class 12 home science books in Hindi, home science for class 10 CBSE, home science of class 10 CBSE, home science study material class 10, home science model question, 10th home science curriculum, learning home science nios, distance learning home science, distance learning home science Hindi, nios curriculum, nios curriculum, nios online classes, nios online,"
+          content="NIOS question paper for class 12 home science books in Hindi, home science for class 10 CBSE, home science of class 10 CBSE, home science study material class 10, home science model question, 10th home science curriculum, learning home science nios, distance learning home science, distance learning home science Hindi, nios curriculum"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -147,9 +148,10 @@ export default function SyllabusHomeScienceNIOS() {
             </p>
 
             {/* ================= COURSE DESCRIPTION ================= */}
-            <h1 className="nios-125h-senior-hero-title">
+            {/* SEO: was <h1> */}
+            <h2 className="nios-125h-senior-hero-title">
               4. COURSE DESCRIPTION
-            </h1>
+            </h2>
 
             <h2>
               <span className="nios-125h-senior-highlight">

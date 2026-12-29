@@ -7,7 +7,7 @@ export default function TmaSrHero() {
       <div className="container">
         <div className="hero-text">
           <h1 className="qustion-paper-hero-title">
-           <span className="highlight text-left">NIOS Question Papers of TMA</span>  for Sr. Secondary (12th) session 2025-26
+           <span className="highlight text-left">NIOS Question Papers of TMA</span>  for Sr. Secondary (12th) session 2026-27
           </h1>
           <p className="hero-description text-left">
             Senior Secondary (12th) Tutor Marked Assignment Question papers

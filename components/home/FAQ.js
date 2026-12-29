@@ -3,6 +3,7 @@ import Link from "next/link";
 import Head from "next/head";
 import React, { useState } from "react";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import { faqSchema as faqSchemaFrom } from "@/lib/siteSchema";
 
 const faqData = [
   {
@@ -55,6 +56,8 @@ const faqData = [
   },
 ];
 
+// old: 41 questions in the schema, only 12 shown on the page
+/*
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -102,6 +105,9 @@ const faqSchema = {
     { "@type": "Question", "name": "Why should I choose SS Coaching for NIOS preparation in Lucknow?", "acceptedAnswer": { "@type": "Answer", "text": "SS Coaching brings together everything a NIOS student needs — 25+ years of experience, affordable fee structure, three prime location branches at Hazratganj, Indiranagar, and Alambagh, fully AC smart classrooms, online classes with high-tech equipment, NIOS-specific study materials, TMA support, and a proven track record of 100,000+ students passed. No other NIOS coaching centre in Lucknow offers this complete combination." } },
   ],
 };
+*/
+// Schema = exactly the questions shown below
+const faqSchema = faqSchemaFrom(faqData);
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -152,9 +158,11 @@ export default function FAQ() {
                       )}
                     </div>
                   </div>
-                  {openIndex === index && (
+                  {/* {openIndex === index && (
                     <div className="faq-answer mt-2">{item.a}</div>
-                  )}
+                  )} */}
+                  {/* Answer stays in the HTML (hidden when closed) so Google can read it */}
+                  <div className="faq-answer mt-2" hidden={openIndex !== index}>{item.a}</div>
                 </div>
               ))}
             </div>

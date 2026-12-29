@@ -57,6 +57,7 @@ export default function Painting332() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course Painting 332</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) Painting (332) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

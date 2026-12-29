@@ -229,10 +229,11 @@ export default function Hero() {
           <SwiperSlide>
             <div className="hero-card">
               <div className="hero-left">
-                <h1>
+                {/* SEO: was <h1>, page ka H1 neeche intro mein hai */}
+                <h2 className="hero-left-title">
                   Lucknow’s Best
                   <br />  NIOS  Coaching
-                </h1>
+                </h2>
                 <p>Helping students since 2001</p>
               </div>
 

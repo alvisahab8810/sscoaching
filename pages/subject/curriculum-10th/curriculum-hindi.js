@@ -14,9 +14,10 @@ export default function SyllabusHindiSecondaryNIOS() {
           content="Hindi 10th Class Subject Curriculum in NIOS get access to the information about the Hindi subject of NIOS board helpful portal for every NIOS board student."
         />
 
+         {/* old keywords: board exam syllabus of hindi, 10th board exam, examinations for studying nios, coaching in hindi language, hindi practice, syllabus of hindi, nios hindi curriculum, hindi education in india, open school for hindi, secondary examination, nios coaching in lucknow, board paper in hindi, institute of open school, syllabus in hindi, curriculum hindi, nios hindi book class 10, hindi nios class 10, hindi online class, */}
          <meta
           name="keywords"
-          content="board exam syllabus of hindi, 10th board exam, examinations for studying nios, coaching in hindi language, hindi practice, syllabus of hindi, nios hindi curriculum, hindi education in india, open school for hindi, secondary examination, nios coaching in lucknow, board paper in hindi, institute of open school, syllabus in hindi, curriculum hindi, nios hindi book class 10, hindi nios class 10, hindi online class,"
+          content="board exam syllabus of hindi, 10th board exam, examinations for studying nios, coaching in hindi language, hindi practice, syllabus of hindi, nios hindi curriculum, hindi education in india, open school for hindi, secondary examination"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

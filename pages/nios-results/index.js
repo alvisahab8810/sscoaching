@@ -73,7 +73,7 @@ export default function NIOSResult2026({ content, metaTitle, metaDescription, me
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://sscoaching.in/nios-results/" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+        {/* old: second BreadcrumbList, the header breadcrumb already adds one <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} /> */}
       </Head>
 
       <section className="home-page-area">
@@ -537,11 +537,16 @@ export default function NIOSResult2026({ content, metaTitle, metaDescription, me
                       {openFaq === i ? "−" : "+"}
                     </span>
                   </button>
-                  {openFaq === i && (
+                  {/* old: answer only rendered when open
+                  openFaq === i && (
                     <div style={{ padding: "0 0 18px 28px", color: "#555", lineHeight: 1.85, fontSize: "15px" }}>
                       {item.a}
                     </div>
-                  )}
+                  )} */}
+                  {/* Answer stays in the HTML (hidden when closed) so Google can read it */}
+                  <div hidden={openFaq !== i} style={{ padding: "0 0 18px 28px", color: "#555", lineHeight: 1.85, fontSize: "15px" }}>
+                    {item.a}
+                  </div>
                 </div>
               ))}
 

@@ -15,9 +15,10 @@ export default function SyllabusMathematicsSecondaryNIOS211() {
           name="description"
           content="Mathematics course Distance Education in NIOS Board for 10th the solution of a problem has an excitement and satisfaction."
         />
+        {/* old keywords: mathematics coaching, learning math problem-solving board exam, distance education colleges, conceptual subject math, Nios mathematics distance education, long-distance education, maths for genius, distance education, distance education certificate, maths as the main subject, NIOS Mathematics course for class 10, learn maths online, maths pdf in Hindi, maths solving pdf, learning maths problem-solving board exam, distance education colleges, conceptual subject maths, nios maths book class 10, nios maths, nios class 10 maths, nios maths book class 10 solutions, nios maths book class 10 solutions pdf, nios maths solution class 10, */}
         <meta
           name="keywords"
-          content="mathematics coaching, learning math problem-solving board exam, distance education colleges, conceptual subject math, Nios mathematics distance education, long-distance education, maths for genius, distance education, distance education certificate, maths as the main subject, NIOS Mathematics course for class 10, learn maths online, maths pdf in Hindi, maths solving pdf, learning maths problem-solving board exam, distance education colleges, conceptual subject maths, nios maths book class 10, nios maths, nios class 10 maths, nios maths book class 10 solutions, nios maths book class 10 solutions pdf, nios maths solution class 10,"
+          content="mathematics coaching, learning math problem-solving board exam, distance education colleges, conceptual subject math, Nios mathematics distance education, long-distance education, maths for genius, distance education, distance education certificate, maths as the main subject"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

@@ -8,15 +8,16 @@ export default function SyllabusMathematicsNIOS() {
   return (
     <>
       <Head>
-        <title>Mathematics (211) Secondary Course Curriculum of NIOS | SSCoaching</title>
+        <title>Mathematics (211) Secondary Course Curriculum of NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Mathematics secondary courses and curriculum of NIOS Board provide by SS Coaching and you get all details about the mathematics subjects of NIOS board. Mathematics is an important discipline of learning at the secondary stage."
         />
 
+          {/* old keywords: Mathmatics curriculum , NIOS ignou maths courses, NIOS course details, online maths course, CBSE schools in maths, Maths institute of open schooling, Maths distance learning courses, Board maths question pattern, Correspondence courses, NIOS course material, Maths distance learning, NIOS maths study material, Free online maths education, National institute open school for maths, Maths education in india, Mathmatics Curriculum For Secondary Course, Curriculum For Mathmatics 2024 */}
           <meta
           name="keywords"
-          content="Mathmatics curriculum , NIOS ignou maths courses, NIOS course details, online maths course, CBSE schools in maths, Maths institute of open schooling, Maths distance learning courses, Board maths question pattern, Correspondence courses, NIOS course material, Maths distance learning, NIOS maths study material, Free online maths education, National institute open school for maths, Maths education in india, Mathmatics Curriculum For Secondary Course, Curriculum For Mathmatics 2024"
+          content="Mathmatics curriculum, NIOS ignou maths courses, NIOS course details, online maths course, CBSE schools in maths, Maths institute of open schooling, Maths distance learning courses, Board maths question pattern, Correspondence courses, NIOS course material"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

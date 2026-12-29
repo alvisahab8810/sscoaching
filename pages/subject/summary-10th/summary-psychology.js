@@ -15,9 +15,10 @@ export default function SyllabusPsychologySecondaryNIOS222() {
           name="description"
           content="Psychology (222) Course for class Secondary NIOS Board. This course offers students an engaging introduction to the essential topics in psychology. SS Coaching instructors can use to analyze information regarding students’ mastery of the subject matter in terms of their learning capability."
         />
+        {/* old keywords: courses in psychology, psychology courses, online psychology courses, distance education psychology, introduction to psychology, study of psychology, sports psychology, open schools of psychology, nios courses in 10th and 12th, on-demand psychology exam in open schooling, nios course pattern, psychology exam on demand, clinical psychology courses nios, Nios question papers of psychology, diploma in psychology, study psychology online, 10th 12th from psychology, nios as psychology, masters in psychology India, nios psychology book, nios psychology class 10, NIOS Psychology question paper 2022, 2023, NIOS Psychology sample paper 2024 */}
         <meta
           name="keywords"
-          content="courses in psychology, psychology courses, online psychology courses, distance education psychology, introduction to psychology, study of psychology, sports psychology, open schools of psychology, nios courses in 10th and 12th, on-demand psychology exam in open schooling, nios course pattern, psychology exam on demand, clinical psychology courses nios, Nios question papers of psychology, diploma in psychology, study psychology online, 10th 12th from psychology, nios as psychology, masters in psychology India, nios psychology book, nios psychology class 10, NIOS Psychology question paper 2022, 2023, NIOS Psychology sample paper 2024"
+          content="courses in psychology, psychology courses, online psychology courses, distance education psychology, introduction to psychology, study of psychology, sports psychology, open schools of psychology, nios courses in 10th and 12th, on-demand psychology exam in open schooling"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

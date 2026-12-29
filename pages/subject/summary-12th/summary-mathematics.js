@@ -13,11 +13,12 @@ export default function SyllabusMathematicsSeniorNIOS() {
         </title>
         <meta
           name="description"
-          content="Mathematics Course (311) for Senior Secondary NIOS Board. The most important skills in mathematics are careful analysis and reasoning, and thus logic is the floor on which the structure of mathematics is built. You will find all these aspects once you Study SS coaching."
+          content="Mathematics Course (311) for Senior Secondary NIOS Board. The most important skills in mathematics are careful analysis and reasoning, and thus logic is the floor on which the structure of mathematics is built. You will find all these aspects once you Study SS Coaching."
         />
+        {/* old keywords: how to learn in exams, march exams, admission exam, open school courses, answers of exam questions, exam admission, failure in 10th exam, boards results, 12th board results, 12th class exam answers, college entrance exam exam results, ministry of education , online exam system, failure in exam, online courses, exam results, answers to exam, see exam results, nios admission, online education in india, nios on demand exam, online certificate courses, free online courses, exams papers, board exam sample papers, mathematics nios, nios maths, nios maths book class 12, nios maths class 12, nios maths book class 12 solutions, NIOS Maths question paper 2022, 2023, NIOS Maths sample paper 2024 */}
         <meta
           name="keywords"
-          content="how to learn in exams, march exams, admission exam, open school courses, answers of exam questions, exam admission, failure in 10th exam, boards results, 12th board results, 12th class exam answers, college entrance exam exam results, ministry of education , online exam system, failure in exam, online courses, exam results, answers to exam, see exam results, nios admission, online education in india, nios on demand exam, online certificate courses, free online courses, exams papers, board exam sample papers, mathematics nios, nios maths, nios maths book class 12, nios maths class 12, nios maths book class 12 solutions, NIOS Maths question paper 2022, 2023, NIOS Maths sample paper 2024"
+          content="how to learn in exams, march exams, admission exam, open school courses, answers of exam questions, exam admission, failure in 10th exam, boards results, 12th board results, 12th class exam answers"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

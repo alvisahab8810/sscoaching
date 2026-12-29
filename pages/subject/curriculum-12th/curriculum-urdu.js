@@ -8,15 +8,16 @@ export default function SyllabusUrduSecondaryNIOS() {
   return (
     <>
       <Head>
-        <title>Curriculum of Urdu Senior Secondary NIOS | SSCoaching</title>
+        <title>Curriculum of Urdu Senior Secondary NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Urdu Course 12th class NIOS Board Lucknow by SS Coaching and prepare your Urdu subject and get the whole curriculum from NIOS board and information of Urdu curriculum for NIOS board of class 12th."
         />
 
+           {/* old keywords: Urdu class 12th notes, Urdu curriculum, curriculum in Urdu, NIOS study material for Urdu, Urdu curriculum, courses in Urdu NIOS study material for Urdu, Urdu failed student, how to learn Urdu, online admission for board exam, board failed students, Urdu learning, Urdu to English, Urdu translation, NIOS 12 class Urdu curriculum, NIOS Urdu curriculum class 12, class 12th NIOS Urdu syllabus, Urdu question paper Senior Secondary, NIOS board Urdu previous papers, Urdu coaching in Lucknow, Urdu study material for board exam, NIOS class 12 Urdu question paper, Urdu class 12th solved question papers, Urdu online learning, Urdu courses online, senior secondary Urdu curriculum, class 12 NIOS Urdu curriculum, Urdu question paper, board Urdu previous papers, NIOS 12 class Urdu curriculum, Urdu coaching in Lucknow, Urdu study material for board exam, Curriculum Urdu Senior Secondary NIOS 2024 */}
            <meta
           name="keywords"
-          content="Urdu class 12th notes, Urdu curriculum, curriculum in Urdu, NIOS study material for Urdu, Urdu curriculum, courses in Urdu NIOS study material for Urdu, Urdu failed student, how to learn Urdu, online admission for board exam, board failed students, Urdu learning, Urdu to English, Urdu translation, NIOS 12 class Urdu curriculum, NIOS Urdu curriculum class 12, class 12th NIOS Urdu syllabus, Urdu question paper Senior Secondary, NIOS board Urdu previous papers, Urdu coaching in Lucknow, Urdu study material for board exam, NIOS class 12 Urdu question paper, Urdu class 12th solved question papers, Urdu online learning, Urdu courses online, senior secondary Urdu curriculum, class 12 NIOS Urdu curriculum, Urdu question paper, board Urdu previous papers, NIOS 12 class Urdu curriculum, Urdu coaching in Lucknow, Urdu study material for board exam, Curriculum Urdu Senior Secondary NIOS 2024"
+          content="Urdu class 12th notes, Urdu curriculum, curriculum in Urdu, NIOS study material for Urdu, courses in Urdu NIOS study material for Urdu, Urdu failed student, how to learn Urdu, online admission for board exam, board failed students, Urdu learning"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

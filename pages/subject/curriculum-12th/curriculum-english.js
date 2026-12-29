@@ -8,7 +8,7 @@ export default function SyllabusEnglishSeniorNIOS() {
   return (
     <>
       <Head>
-        <title>English (302) Senior Secondary (12th) Curriculum NIOS | SSCoaching</title>
+        <title>English (302) Senior Secondary (12th) Curriculum NIOS | SS Coaching</title>
         <meta
           name="description"
           content="English (302) Curriculum Senior Secondary (12th) NIOS. Complete syllabus and module details for NIOS English subject."

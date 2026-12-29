@@ -37,7 +37,9 @@ function getDefaultImage(subject) {
   return SUBJECT_IMAGES[key] || SUBJECT_IMAGES.default;
 }
 
-function withFallbackImage(course) {
+// function withFallbackImage(course) {
+// home page ka getStaticProps bhi yahi use karta hai
+export function withFallbackImage(course) {
   const img = course.featureImage;
   const isBase64 = img && img.startsWith("data:");
   const isValid  = img && !isBase64;

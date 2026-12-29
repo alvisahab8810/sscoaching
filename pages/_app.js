@@ -17,6 +17,8 @@ import { Be_Vietnam_Pro, Outfit } from 'next/font/google';
 import AnnouncementBar from '@/components/home/AnnouncementBar';
 import SupportWidget from '@/components/support/SupportWidget';
 import { captureLeadSource } from '@/lib/leadSource';
+import { jsonLd } from '@/components/JsonLd';
+import { organizationSchema, websiteSchema } from '@/lib/siteSchema';
 AnnouncementBar
 const beVietnam = Be_Vietnam_Pro({
   subsets: ['latin'],
@@ -62,6 +64,7 @@ function MyApp({ Component, pageProps }) {
 
          
           {/* <meta name="google-site-verification" content="Qo0HqK5CHWXyjbiZF-iesLPbhUupUkgFqNLc7LgiTVk" /> */}
+          {/* old: same 30 FAQs on every /faq/ page, not shown on those pages (Google treats hidden FAQ schema as spam)
           {router.pathname.startsWith('/faq/') && (
             <script
               type="application/ld+json"
@@ -104,7 +107,9 @@ function MyApp({ Component, pageProps }) {
                 })
               }}
             />
-          )}
+          )} */}
+          {/* Site-wide: who SS Coaching is (Organisation + official profiles), not on the admin dashboard */}
+          {!router.pathname.startsWith('/dashboard') && jsonLd([organizationSchema(), websiteSchema()], 'site')}
       </Head>
       
 

@@ -15,9 +15,10 @@ export default function SyllabusCommerceSeniorNIOS() {
           name="description"
           content="The study of commerce focuses on understanding the economic environment of countries and on managing different types of business. Here are the many details of Commerce subjects students prepare for the Commerce examination of class 12th in the NIOS board."
         />
+        {/* old keywords: Senior secondary commerce syllabus, Commerce coaching in Lucknow, NIOS 12 class commerce syllabus, Commerce class 12th NIOS syllabus, nios 12th business studies, business studies nios 12th, nios commerce subjects, nios 12th commerce subject list, nios commerce subjects, nios business studies class 12, NIOS class 12 commerce question paper, Commerce syllabus for NIOS, Commerce study material for board exam, NIOS sample papers for class 12th economics, Commerce class 12th solved question papers, NIOS Commerce question paper 2022, 2023, NIOS Commerce sample paper 2024 */}
         <meta
           name="keywords"
-          content="Senior secondary commerce syllabus, Commerce coaching in Lucknow, NIOS 12 class commerce syllabus, Commerce class 12th NIOS syllabus, nios 12th business studies, business studies nios 12th, nios commerce subjects, nios 12th commerce subject list, nios commerce subjects, nios business studies class 12, NIOS class 12 commerce question paper, Commerce syllabus for NIOS, Commerce study material for board exam, NIOS sample papers for class 12th economics, Commerce class 12th solved question papers, NIOS Commerce question paper 2022, 2023, NIOS Commerce sample paper 2024"
+          content="Senior secondary commerce syllabus, Commerce coaching in Lucknow, NIOS 12 class commerce syllabus, Commerce class 12th NIOS syllabus, nios 12th business studies, business studies nios 12th, nios commerce subjects, nios 12th commerce subject list, nios business studies class 12, NIOS class 12 commerce question paper"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

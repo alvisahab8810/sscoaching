@@ -9,15 +9,17 @@ export default function SyllabusPsychologySeniorNIOS() {
     <>
       <Head>
         <title>
-            Psychology Senior Secondary Curriculum NIOS | SSCoaching
+            Psychology Senior Secondary Curriculum NIOS | SS Coaching
         </title>
+        {/* old description: Curriculum Psychology 12th class NIOS Board Lucknow by SS Coaching. The curriculum of the psychology of 12th class in NIOS board. SS Coaching provides the psychology syllabus of 12th class in NIOS board. */}
         <meta
           name="description"
-          content="Curriculum Psychology 12th class NIOS Board Lucknow by SS Coaching. The curriculum of the psychology of 12th class in NIOS board. SS coaching provides the psychology syllabus of 12th class in NIOS board."
+          content="NIOS Senior Secondary (12th) Psychology (328) curriculum: modules, lessons and marks scheme, with study guidance and coaching from SS Coaching, Lucknow."
         />
+        {/* old keywords: Inter psychology subject curriculum, Psychology subject topics, Psychology subject view curriculum, Topics in psychology subject, Psychology subject intermediate learning, Curriculum psychology subject, Senior secondary education curriculum, Psychology subject question paper model, Senior online books of class 12th, Learning psychology subject, Psychology subject for 12th NIOS, Psychology subject online learning, Psychology subject syllabus, Learn psychology subject failed student, Open school psychology subject curriculum, Psychology subject senior secondary school, Secondary education psychology subject, 12th psychology subject curriculum, Psychology subject 12th lectures, Senior secondary psychology subject curriculum, 12th psychology subject curriculum guide, Psychology subject for senior secondary schools, Curriculum of psychology subject, NIOS Senior secondary school curriculum, Distance learning psychology subject, Psychology subject curriculum, Curriculum Psychology 12th NIOS, Curriculum of psychology subject NIOS, Curriculum Psychology Senior Secondary NIOS 2024. */}
         <meta
           name="keywords"
-          content="Inter psychology subject curriculum, Psychology subject topics, Psychology subject view curriculum, Topics in psychology subject, Psychology subject intermediate learning, Curriculum psychology subject, Senior secondary education curriculum, Psychology subject question paper model, Senior online books of class 12th, Learning psychology subject, Psychology subject for 12th NIOS, Psychology subject online learning, Psychology subject syllabus, Learn psychology subject failed student, Open school psychology subject curriculum, Psychology subject senior secondary school, Secondary education psychology subject, 12th psychology subject curriculum, Psychology subject 12th lectures, Senior secondary psychology subject curriculum, 12th psychology subject curriculum guide, Psychology subject for senior secondary schools, Curriculum of psychology subject, NIOS Senior secondary school curriculum, Distance learning psychology subject, Psychology subject curriculum, Curriculum Psychology 12th NIOS, Curriculum of psychology subject NIOS, Curriculum Psychology Senior Secondary NIOS 2024."
+          content="Inter psychology subject curriculum, Psychology subject topics, Psychology subject view curriculum, Topics in psychology subject, Psychology subject intermediate learning, Curriculum psychology subject, Senior secondary education curriculum, Psychology subject question paper model, Senior online books of class 12th, Learning psychology subject"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

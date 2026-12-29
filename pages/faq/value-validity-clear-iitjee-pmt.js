@@ -18,7 +18,8 @@ export default function ValueOfNIOSForIITAndGovernmentExams() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
 
-        <script
+        {/* old: FAQ schema with 30 questions that are not shown on this page (hidden FAQ schema is treated as spam)
+<script
   type="application/ld+json"
   dangerouslySetInnerHTML={{
     __html: JSON.stringify({
@@ -268,7 +269,7 @@ export default function ValueOfNIOSForIITAndGovernmentExams() {
       ]
     })
   }}
-/>
+/> */}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -305,7 +306,7 @@ export default function ValueOfNIOSForIITAndGovernmentExams() {
             </p>
 
             <p>
-              SSCoaching NIOS center Lucknow, provides students with complete information about NIOS board and coaching classes that prepare students for clearing NIOS exams, syllabus, and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have decades of experience of NIOS curriculum. SSCoaching NIOS Centre in Lucknow, also helps in form filling for admissions in each stream (
+              SS Coaching NIOS center Lucknow, provides students with complete information about NIOS board and coaching classes that prepare students for clearing NIOS exams, syllabus, and tuition for 10th & 12th students of NIOS Board by qualified staff and trainers who have decades of experience of NIOS curriculum. SS Coaching NIOS Centre in Lucknow, also helps in form filling for admissions in each stream (
               <a
                 href="/nios-admission/admission-in-nios-stream-1"
                 className="nios-125h-senior-highlight"

@@ -9,15 +9,16 @@ export default function SyllabusMassCommunicationSeniorNIOS() {
     <>
       <Head>
         <title>
-          Curriculum of Mass Communication Senior Secondary NIOS | SSCoaching
+          Curriculum of Mass Communication Senior Secondary NIOS | SS Coaching
         </title>
         <meta
           name="description"
           content="Curriculum of Mass Communication Senior Secondary NIOS by SS Coaching and there are many details of the mass communication subject of 12th standard of NIOS board."
         />
+        {/* old keywords: Senior secondary mass communication curriculum, Curriculum of mass communication senior secondary school curriculum, Distance learning mass communication, Mass communication topics, Topics in mass communication, Mass communication intermediate learning, Solved 12th mass communication, Mass communication for 11th NIOS, Mass communication online learning, Learn mass communication failed student, Senior online books of class 12th, Senior secondary education curriculum, Mass communication curriculum, Inter mass communication curriculum, Mass communication for senior secondary schools, Open school mass communication curriculum, mass communication senior secondary school, 12th mass communication curriculum guide, mass communication view curriculum, mass communication question paper model, 12th mass communication curriculum, Senior secondary education mass communication, Mass communication syllabus, 12th mass communication curriculum, Mass communication 12th notes, Curriculum Mass Communication Senior Secondary NIOS. */}
         <meta
           name="keywords"
-          content="Senior secondary mass communication curriculum, Curriculum of mass communication senior secondary school curriculum, Distance learning mass communication, Mass communication topics, Topics in mass communication, Mass communication intermediate learning, Solved 12th mass communication, Mass communication for 11th NIOS, Mass communication online learning, Learn mass communication failed student, Senior online books of class 12th, Senior secondary education curriculum, Mass communication curriculum, Inter mass communication curriculum, Mass communication for senior secondary schools, Open school mass communication curriculum, mass communication senior secondary school, 12th mass communication curriculum guide, mass communication view curriculum, mass communication question paper model, 12th mass communication curriculum, Senior secondary education mass communication, Mass communication syllabus, 12th mass communication curriculum, Mass communication 12th notes, Curriculum Mass Communication Senior Secondary NIOS."
+          content="Senior secondary mass communication curriculum, Curriculum of mass communication senior secondary school curriculum, Distance learning mass communication, Mass communication topics, Topics in mass communication, Mass communication intermediate learning, Solved 12th mass communication, Mass communication for 11th NIOS, Mass communication online learning, Learn mass communication failed student"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

@@ -38,7 +38,9 @@ export async function getServerSideProps({ res }) {
         .toISOString();
       return [
         "  <url>",
-        `    <loc>${escapeXml(`${SITE_URL}/blogs/${b.slug}`)}</loc>`,
+        // `    <loc>${escapeXml(`${SITE_URL}/blogs/${b.slug}`)}</loc>`,
+        // slug ke shuru ka "/" hatao, warna /blogs//slug banta tha
+        `    <loc>${escapeXml(`${SITE_URL}/blogs/${String(b.slug || "").replace(/^\/+/, "")}`)}</loc>`,
         `    <lastmod>${lastmod}</lastmod>`,
         "    <changefreq>weekly</changefreq>",
         "    <priority>0.70</priority>",

@@ -13,7 +13,7 @@ export default function SyllabusHomeScienceSeniorNIOS() {
         </title>
         <meta
           name="description"
-          content="Home Science Subject (321) in NIOS Senior Secondary 12th provided by SS coaching and all details of Home Science courses of 12th or senior secondary in NIOS board."
+          content="Home Science Subject (321) in NIOS Senior Secondary 12th provided by SS Coaching and all details of Home Science courses of 12th or senior secondary in NIOS board."
         />
         <meta
           name="keywords"

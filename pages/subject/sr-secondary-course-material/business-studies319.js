@@ -40,6 +40,7 @@ export default function BusinessStudies319() {
     <>
       <Head>
         <title>NIOS Sr Secondary Course Business Studies 319</title>
+        <meta name="description" content="Download NIOS Senior Secondary (12th) Business Studies (319) chapter-wise study material PDF for free, with exam guidance from SS Coaching, Lucknow." />
       </Head>
 
       <div id="paper-secondary-10th" className="tma-sr-secondary">

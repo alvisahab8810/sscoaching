@@ -9,6 +9,7 @@ export default function DisclaimerPage() {
     <>
       <Head>
         <title>SS Coaching Disclaimer and Copyright</title>
+        <meta name="description" content="Disclaimer and copyright notice of SS Coaching, a private NIOS coaching and admission support center in Lucknow. We are not the official NIOS website." />
       </Head>
 
       <section className="home-page-area syllabus-nios1">

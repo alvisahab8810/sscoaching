@@ -382,7 +382,7 @@ const TABS = [
 
 const tabCTA = {
   hazratganj: {
-    address: 'S.S. Coaching, IIIrd Floor, Shree Chamber, Naza Computer Market, Near Basant Cinema, Hazratganj, Lucknow. ',
+    address: 'SS Coaching, IIIrd Floor, Shree Chamber, Naza Computer Market, Near Basant Cinema, Hazratganj, Lucknow. ',
      phones: [{ label: '9839065533', href: 'tel:9839065533' },  { label: '06387563947', href: 'tel:06387563947' }],
   },
   alambagh: {

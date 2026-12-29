@@ -15,9 +15,10 @@ export default function SyllabusHistorySeniorNIOS() {
           name="description"
           content="History Course (315) for Senior Secondary NIOS Board. SS Coaching prepares your history subject as the course of the NIOS board."
         />
+        {/* old keywords: history subject in nios board, nios history, nios class 12 history important questions, nios history book, nios 12th class history book, nios class 12 history notes pdf, nios class 12 history book in hindi, NIOS history question paper, NIOS history question paper solved, History topics, Topics on history, History for 12 NIOS, NIOS study material for history, History courses online, History study material for board exam, NIOS History sample paper 2022, 2023, NIOS History sample paper 2024 */}
         <meta
           name="keywords"
-          content="history subject in nios board, nios history, nios class 12 history important questions, nios history book, nios 12th class history book, nios class 12 history notes pdf, nios class 12 history book in hindi, NIOS history question paper, NIOS history question paper solved, History topics, Topics on history, History for 12 NIOS, NIOS study material for history, History courses online, History study material for board exam, NIOS History sample paper 2022, 2023, NIOS History sample paper 2024"
+          content="history subject in nios board, nios history, nios class 12 history important questions, nios history book, nios 12th class history book, nios class 12 history notes pdf, nios class 12 history book in hindi, NIOS history question paper, NIOS history question paper solved, History topics"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

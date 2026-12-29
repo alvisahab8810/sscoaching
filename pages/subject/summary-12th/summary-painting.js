@@ -15,9 +15,10 @@ export default function SyllabusPaintingSeniorNIOS() {
           name="description"
           content="This course in SS Coaching introduces students to a wide range of materials, techniques, and concepts involving traditional painting. This will help students in bringing out their creative self in the person."
         />
+        {/* old keywords: Painting practical for board exam, Painting institute in Lucknow, Painting online practice, Painting courses online, Painting question paper, NIOS class 12 painting question paper, Painting sample papers for class 12 NIOS. painting nios class 12, nios painting, nios painting, painting nios class 12th, nios painting book, nios painting class 12th, nios 12th painting book, nios painting practical, nios painting book class 12, Class 12 NIOS painting syllabus, Intermediate board painting previous papers, NIOS Painting question paper 2022, 2023, NIOS Painting sample paper 2024 */}
         <meta
           name="keywords"
-          content="Painting practical for board exam, Painting institute in Lucknow, Painting online practice, Painting courses online, Painting question paper, NIOS class 12 painting question paper, Painting sample papers for class 12 NIOS. painting nios class 12, nios painting, nios painting, painting nios class 12th, nios painting book, nios painting class 12th, nios 12th painting book, nios painting practical, nios painting book class 12, Class 12 NIOS painting syllabus, Intermediate board painting previous papers, NIOS Painting question paper 2022, 2023, NIOS Painting sample paper 2024"
+          content="Painting practical for board exam, Painting institute in Lucknow, Painting online practice, Painting courses online, Painting question paper, NIOS class 12 painting question paper, Painting sample papers for class 12 NIOS. painting nios class 12, nios painting, painting nios class 12th, nios painting book"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

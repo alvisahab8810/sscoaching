@@ -8,14 +8,15 @@ export default function SyllabusSociologySeniorNIOS() {
   return (
     <>
       <Head>
-        <title>Sociology Senior Secondary Curriculum NIOS | SSCoaching</title>
+        <title>Sociology Senior Secondary Curriculum NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Sociology Senior Secondary Curriculum NIOS. Get all the details on Sociology subject of 12th standard from the NIOS board or NIOS board curriculum"
         />
+        {/* old keywords: sociology nios, sociology nios class 12, sociology class 12 nios, nios sociology class 12, nios sociology book, nios 12th sociology book, nios 12th sociology book in Hindi, nios books, sociology Hindi medium, nios sociology, nios course,nios curriculum, nios online classes 12, nios online study material, sociology study material, nios answer sheet, Curriculum Sociology Senior Secondary NIOS 2024. */}
         <meta
           name="keywords"
-          content="sociology nios, sociology nios class 12, sociology class 12 nios, nios sociology class 12, nios sociology book, nios 12th sociology book, nios 12th sociology book in Hindi, nios books, sociology Hindi medium, nios sociology, nios course,nios curriculum, nios online classes 12, nios online study material, sociology study material, nios answer sheet, Curriculum Sociology Senior Secondary NIOS 2024."
+          content="sociology nios, sociology nios class 12, sociology class 12 nios, nios sociology class 12, nios sociology book, nios 12th sociology book, nios 12th sociology book in Hindi, nios books, sociology Hindi medium, nios sociology"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

@@ -2,7 +2,9 @@ import Footer from "@/components/footer/Footer";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 import Header from "@/components/header/Header";
 import Offcanvas from "@/components/header/Offcanvas";
-import NiosDatesheetFAQ from "@/components/home/NiosDatesheetFAQ";
+import NiosDatesheetFAQ, { faqData as datesheetFaqs } from "@/components/home/NiosDatesheetFAQ";
+import { jsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/lib/siteSchema";
 import PageSections from "@/components/PageSections";
 import Head from "next/head";
 import { useEffect, useRef } from "react";
@@ -369,10 +371,13 @@ export default function NIOSDatesheet2026({ sections, metaTitle, metaDescription
         <meta name="description" content={metaDescription} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
+        {/* old: 40 questions, only 10 of them shown on the page
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: nios2026FaqSchemaJSON }}
-        />
+        /> */}
+        {/* Schema = the questions in the FAQ section below */}
+        {jsonLd(faqSchema(datesheetFaqs), "faq")}
         <style>{`
           .syllabus-nios h2 {
             margin-top: 40px;

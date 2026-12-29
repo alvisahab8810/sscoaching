@@ -15,9 +15,10 @@ export default function SyllabusGeographySeniorNIOS() {
           name="description"
           content="Geography Course (316) for Senior Secondary NIOS Board. Here are the many details of Geography subjects students prepare for the Geography examination of class 12th in the NIOS board."
         />
+        {/* old keywords: geography question paper, question paper of nios, question papers of geography, last year question paper of geography class 12, board exam sample question papers, geography question paper inter, geography senior secondary school, senior secondary geography course, open school geography nios, geography question paper model, national institute of open schooling, nios geography book pdf, nios geography practical book pdf, nios geography, nios geography practical, nios class 12 geography assignment, NIOS Geography question paper 2022, 2023, NIOS Geography sample paper 2024 */}
         <meta
           name="keywords"
-          content="geography question paper, question paper of nios, question papers of geography, last year question paper of geography class 12, board exam sample question papers, geography question paper inter, geography senior secondary school, senior secondary geography course, open school geography nios, geography question paper model, national institute of open schooling, nios geography book pdf, nios geography practical book pdf, nios geography, nios geography practical, nios class 12 geography assignment, NIOS Geography question paper 2022, 2023, NIOS Geography sample paper 2024"
+          content="geography question paper, question paper of nios, question papers of geography, last year question paper of geography class 12, board exam sample question papers, geography question paper inter, geography senior secondary school, senior secondary geography course, open school geography nios, geography question paper model"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

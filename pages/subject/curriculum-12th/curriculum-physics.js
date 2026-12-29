@@ -8,15 +8,16 @@ export default function SyllabusPhysicsSeniorNIOS() {
   return (
     <>
       <Head>
-        <title>Physics (312) 12th Class Curriculum in NIOS | SSCoaching</title>
+        <title>Physics (312) 12th Class Curriculum in NIOS | SS Coaching</title>
         <meta
           name="description"
           content="Physics (312) Senior Secondary (12th) Curriculum NIOS by SS Coaching. Here the many details of physics subjects of NIOS board, NIOS board students prepare the physics examination of class 12th in NIOS board."
         />
 
+        {/* old keywords: Learn physics failed student, Physics online learning, Learn 12th physics, Physics 12th lectures, Learning physics, Science curriculum, Curriculum of physics, senior secondary school curriculum,12th physics curriculum, Physics learning,12th science curriculum guide, Inter science curriculum, Senior secondary education curriculum, Open school physics curriculum, Curriculum physics, Distance learning physics, Senior secondary education Science, Physics for senior secondary schools, Physics senior secondary school, Senior secondary education curriculum, Physics 12th curriculum 2024. */}
         <meta
           name="keywords"
-          content="Learn physics failed student, Physics online learning, Learn 12th physics, Physics 12th lectures, Learning physics, Science curriculum, Curriculum of physics, senior secondary school curriculum,12th physics curriculum, Physics learning,12th science curriculum guide, Inter science curriculum, Senior secondary education curriculum, Open school physics curriculum, Curriculum physics, Distance learning physics, Senior secondary education Science, Physics for senior secondary schools, Physics senior secondary school, Senior secondary education curriculum, Physics 12th curriculum 2024."
+          content="Learn physics failed student, Physics online learning, Learn 12th physics, Physics 12th lectures, Learning physics, Science curriculum, Curriculum of physics, senior secondary school curriculum, 12th physics curriculum, Physics learning"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

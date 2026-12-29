@@ -8,15 +8,16 @@ export default function SyllabusGeographySeniorNIOS() {
   return (
     <>
       <Head>
-        <title>Geography (316) Senior Secondary (12th) Curriculum NIOS | SSCoaching</title>
+        <title>Geography (316) Senior Secondary (12th) Curriculum NIOS | SS Coaching</title>
         <meta
           name="description"
-          content="Senior Secondary Geography(316) Curriculum NIOS by SS Coaching. NIOS board provide the 12th curriculum for geography subjects through SS coaching."
+          content="Senior Secondary Geography(316) Curriculum NIOS by SS Coaching. NIOS board provide the 12th curriculum for geography subjects through SS Coaching."
         />
         
+          {/* old keywords: Inter geography curriculum, Geography topics, Geography of natural products, Topics on geography, geography for 12th NIOS, Geography synthesis, Senior secondary geography curriculum, Open school geography curriculum, Curriculum geography, Distance learning physics, Senior secondary education geography, Geography for senior secondary schools, Geography senior secondary school, Senior secondary education curriculum, Geography question paper model, Social studies lesson plans, Learn geography failed student, Geography online learning, Learn 12th geography, Geography 12th lectures, Learning geography, Science curriculum, Curriculum of geography senior secondary school curriculum, 12th geography curriculum, Geography learning, Achievement of education, 12th geography curriculum guide, Geography curriculum 2024. */}
           <meta
           name="keywords"
-          content="Inter geography curriculum, Geography topics, Geography of natural products, Topics on geography, geography for 12th NIOS, Geography synthesis, Senior secondary geography curriculum, Open school geography curriculum, Curriculum geography, Distance learning physics, Senior secondary education geography, Geography for senior secondary schools, Geography senior secondary school, Senior secondary education curriculum, Geography question paper model, Social studies lesson plans, Learn geography failed student, Geography online learning, Learn 12th geography, Geography 12th lectures, Learning geography, Science curriculum, Curriculum of geography senior secondary school curriculum, 12th geography curriculum, Geography learning, Achievement of education, 12th geography curriculum guide, Geography curriculum 2024."
+          content="Inter geography curriculum, Geography topics, Geography of natural products, Topics on geography, geography for 12th NIOS, Geography synthesis, Senior secondary geography curriculum, Open school geography curriculum, Curriculum geography, Distance learning physics"
         />
 
         <meta name="viewport" content="width=device-width, initial-scale=1" />
