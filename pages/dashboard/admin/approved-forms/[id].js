@@ -89,7 +89,8 @@ export default function ApprovedFormView() {
         ["Course", app.course_label || ""],
         ["Stream", app.stream_info?.label || ""],
         ["Exam", app.stream_info?.exam || null],
-        ["TOC", app.stream === "1" ? (f.toc_wanted ? "Yes" : "No") : null],
+        // ["TOC", app.stream === "1" ? (f.toc_wanted ? "Yes" : "No") : null],
+        ["TOC", app.stream !== "2" ? (f.toc_wanted ? "Yes" : "No") : null],
       ]} />
 
       <Sect title="Personal details" rows={[

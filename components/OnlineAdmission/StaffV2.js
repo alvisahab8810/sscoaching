@@ -521,7 +521,8 @@ export function StaffFormEditor({ app, act, busy, onDone }) {
             </div>
           </>
         )}
-        {stream === "1" && (
+        {/* {stream === "1" && ( */}
+        {stream !== "2" && (
           <label className={d.check}>
             <input type="checkbox" checked={!!f.toc_wanted} onChange={(e) => set("toc_wanted", e.target.checked)} />
             <span>Transfer of credit (TOC): student failed this class in a board exam and wants to carry passed subjects</span>

@@ -1,6 +1,33 @@
 "use client";
 import React, { useState } from "react";
 import { AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
+import Head from "next/head";
+import { jsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/lib/siteSchema";
+
+// FAQ schema: the same questions and answers as shown below (plain text). Change both together.
+const SCHEMA_FAQS = [
+  {
+    "question": "What is NIOS Registration?",
+    "answer": "NIOS Registration is the process of enrolling in the National Institute of Open Schooling to complete 10th or 12th education through open and flexible learning."
+  },
+  {
+    "question": "What is the NIOS Registration 2026 last date?",
+    "answer": "The NIOS Registration 2026 last date usually falls around July for Block 1 admission and January for Block 2 admission. Students should apply early to avoid late fees and ensure smooth admission."
+  },
+  {
+    "question": "Can I apply for NIOS Registration online?",
+    "answer": "Yes, students can complete NIOS Online Registration 2026 through the official admission portal or with the help of a registered coaching institute."
+  },
+  {
+    "question": "Who can apply for NIOS 10th Class Registration 2026?",
+    "answer": "Students who are at least 14 years old and have basic education up to Class 8 can apply for NIOS 10th Class Registration 2026."
+  },
+  {
+    "question": "Is NIOS 12th valid for college admission?",
+    "answer": "Yes, NIOS 12th is completely valid for college admission, government jobs, and competitive exams because NIOS is a recognized national board."
+  }
+];
 
 export default function Stream3and4Faqs() {
   const [openIndex, setOpenIndex] = useState(null);
@@ -11,6 +38,7 @@ export default function Stream3and4Faqs() {
 
   return (
     <section className="faq-section">
+      <Head>{jsonLd(faqSchema(SCHEMA_FAQS), "faq")}</Head>
       <div className="container">
         <div className="faq-container">
 
@@ -35,8 +63,8 @@ export default function Stream3and4Faqs() {
                 </div>
               </div>
 
-              {openIndex === 0 && (
-                <div className="faq-answer mt-3">
+              {/* was: openIndex === 0 && */ (
+                <div hidden={openIndex !== 0} className="faq-answer mt-3">
                   <p>
                     NIOS Registration is the process of enrolling in the National Institute of Open Schooling to complete 10th or 12th education through open and flexible learning.
                   </p>
@@ -59,8 +87,8 @@ export default function Stream3and4Faqs() {
                 </div>
               </div>
 
-              {openIndex === 1 && (
-                <div className="faq-answer mt-3">
+              {/* was: openIndex === 1 && */ (
+                <div hidden={openIndex !== 1} className="faq-answer mt-3">
                   <p>
                     The NIOS Registration 2026 last date usually falls around July for Block 1 admission and January for Block 2 admission.
                   </p>
@@ -86,8 +114,8 @@ export default function Stream3and4Faqs() {
                 </div>
               </div>
 
-              {openIndex === 2 && (
-                <div className="faq-answer mt-3">
+              {/* was: openIndex === 2 && */ (
+                <div hidden={openIndex !== 2} className="faq-answer mt-3">
                   <p>
                     Yes, students can complete NIOS Online Registration 2026 through the official admission portal or with the help of a registered coaching institute.
                   </p>
@@ -110,8 +138,8 @@ export default function Stream3and4Faqs() {
                 </div>
               </div>
 
-              {openIndex === 3 && (
-                <div className="faq-answer mt-3">
+              {/* was: openIndex === 3 && */ (
+                <div hidden={openIndex !== 3} className="faq-answer mt-3">
                   <p>
                     Students who are at least 14 years old and have basic education up to Class 8 can apply for NIOS 10th Class Registration 2026.
                   </p>
@@ -134,8 +162,8 @@ export default function Stream3and4Faqs() {
                 </div>
               </div>
 
-              {openIndex === 4 && (
-                <div className="faq-answer mt-3">
+              {/* was: openIndex === 4 && */ (
+                <div hidden={openIndex !== 4} className="faq-answer mt-3">
                   <p>
                     Yes, NIOS 12th is completely valid for college admission, government jobs, and competitive exams because NIOS is a recognized national board.
                   </p>

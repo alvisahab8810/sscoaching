@@ -1641,7 +1641,7 @@ export function CourseDetailPage({ courseId, onEnrolled, onBack, onOpenPlayer })
                         <span>{faq.question}</span>
                         <span className="cdp-faq-chevron">{isOpen ? <MdExpandLess size={18}/> : <MdExpandMore size={18}/>}</span>
                       </button>
-                      {isOpen && <div className="cdp-faq-a">{faq.answer}</div>}
+                      {/* {isOpen && <div className="cdp-faq-a">{faq.answer}</div>} */}<div hidden={!isOpen} className="cdp-faq-a">{faq.answer}</div>
                     </div>
                   );
                 })}

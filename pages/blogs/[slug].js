@@ -16,7 +16,8 @@ import Popup from "@/components/home/Popup";
 import Offcanvas from "@/components/header/Offcanvas";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 import { jsonLd } from "@/components/JsonLd";
-import { blogPostingSchema, youtubeVideoSchemas } from "@/lib/siteSchema";
+// import { blogPostingSchema, youtubeVideoSchemas } from "@/lib/siteSchema";
+import { blogPostingSchema, youtubeVideoSchemas, blogFaqItems, faqSchema } from "@/lib/siteSchema";
 
 const SITE_URL = "https://sscoaching.in";
 
@@ -150,6 +151,8 @@ export default function BlogDetail({ blog, relatedBlogs = [] }) {
         {jsonLd([
           blogPostingSchema(blog, canonicalUrl),
           ...youtubeVideoSchemas(blog.content, { name: blog.title, description: metaDescription, uploadDate: blog.publishDate || blog.createdAt }),
+          // FAQ section written in the post (same text as shown)
+          faqSchema(blogFaqItems(blog.content)),
         ], "blog")}
       </Head>
 

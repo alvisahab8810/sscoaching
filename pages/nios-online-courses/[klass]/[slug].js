@@ -11,7 +11,7 @@ import dbConnect from "@/lib/dbConnect";
 import Course from "@/models/CourseModel";
 import Head from "next/head";
 import { jsonLd } from "@/components/JsonLd";
-import { courseSchema } from "@/lib/siteSchema";
+import { courseSchema, faqSchema, courseDemoVideoSchema } from "@/lib/siteSchema";
 import { PACKAGES } from "@/lib/onlineAdmission/config";
 
 // export default function NiosOnlineCourse({ mode, courseId }) {
@@ -20,7 +20,11 @@ import { PACKAGES } from "@/lib/onlineAdmission/config";
 // }
 // seo = name, description, price, image of this course / package, for the Course schema
 export default function NiosOnlineCourse({ mode, courseId, seo = null }) {
-  const schema = seo ? <Head>{jsonLd(courseSchema(seo), "course")}</Head> : null;
+  // const schema = seo ? <Head>{jsonLd(courseSchema(seo), "course")}</Head> : null;
+  // Course + the course FAQs shown on the page (same list, same order)
+  // const schema = seo ? <Head>{jsonLd([courseSchema(seo), faqSchema(seo.faqs)], "course")}</Head> : null;
+  // Course + its FAQs + the free demo video (VideoObject)
+  const schema = seo ? <Head>{jsonLd([courseSchema(seo), faqSchema(seo.faqs), courseDemoVideoSchema(seo.demo, seo)], "course")}</Head> : null;
   if (mode === "start") return <>{schema}<StartAdmission /></>;
   return <>{schema}<PublicCourse courseId={courseId} seo={seo} /></>;
 }
@@ -54,7 +58,8 @@ export async function getServerSideProps({ params }) {
   try {
     await dbConnect();
     // const list = await Course.find({ status: "published" }).select("title batch className").lean();
-    const list = await Course.find({ status: "published" }).select("title batch className description price isFree featureImage").lean();
+    // const list = await Course.find({ status: "published" }).select("title batch className description price isFree featureImage").lean();
+    const list = await Course.find({ status: "published" }).select("title batch className description price isFree featureImage faqs").lean();
     const here = list.filter((c) => courseClassSeg(c) === klass);
     const want = `/nios-online-courses/${klass}/${slug}`;
     const hit = here.find((c) => courseUrl(c) === want);
@@ -68,7 +73,21 @@ export async function getServerSideProps({ params }) {
         price: hit.price || 0,
         isFree: !!hit.isFree,
         image: /^data:/i.test(img) ? "" : img,
+        faqs: (hit.faqs || []).map((q) => ({ question: String(q.question || ""), answer: String(q.answer || "") })),
       };
+      // Free demo: first lesson of the first chapter, else (bundle) the first playable subject demo -- same as CourseDetailPage
+      try {
+        const v = await Course.findById(hit._id).select("createdAt bundledSubjects chapters subjectContents").lean();
+        const playable = (l) => !!(l && ((l.videoType === "youtube" && l.youtubeLink) || ((l.videoType === "custom" || l.videoType === "bunny") && l.videoUrl)));
+        const subDemo = (sub) => { const l = v?.subjectContents?.find((sc) => sc.subject === sub)?.chapters?.[0]?.lessons?.[0]; return playable(l) ? l : null; };
+        const d = v?.chapters?.[0]?.lessons?.[0] || (hit.courseType === "bundle" || v?.bundledSubjects?.length ? (v.bundledSubjects || []).map(subDemo).find(Boolean) : null);
+        if (playable(d)) {
+          seo.demo = { videoType: d.videoType, youtubeLink: d.youtubeLink || "", videoUrl: d.videoUrl || "", duration: d.duration || "" };
+          seo.uploadDate = v.createdAt ? new Date(v.createdAt).toISOString() : null;
+        }
+      } catch (e) {
+        console.error("course demo video:", e.message);
+      }
       return { props: { mode: "course", courseId: String(hit._id), seo } };
     }
     // The course id as slug: send it to its readable URL

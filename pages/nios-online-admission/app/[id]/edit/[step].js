@@ -684,7 +684,7 @@ function StepReview({ id, cfg, app, d, S, me, errors, tried, setForm, goto }) {
       )}
       <Sect n={1} title="Course" rows={[
         ["Class", `${app.class}th (${app.class === "10" ? "Secondary" : "Senior Secondary"})`],
-        ["Stream", S?.label], ["Exam", S?.exam], ["TOC", f.toc_wanted && d.stream === "1" ? "Yes" : ""],
+        ["Stream", S?.label], ["Exam", S?.exam], ["TOC", f.toc_wanted && d.stream !== "2" ? "Yes" : ""], /* old: d.stream === "1" */
       ]} />
       <Sect n={2} title="Personal details" rows={[
         ["Name", f.full_name], ["Father's name", f.father_name], ["Mother's name", f.mother_name], ["Date of birth", dateOnly(f.dob)],

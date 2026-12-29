@@ -2,6 +2,8 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import Offcanvas from "@/components/header/Offcanvas";
 import Head from "next/head";
+import { jsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/lib/siteSchema";
 import BranchContactCanvas from "@/components/header/BranchContactCanvas";
 import { useState } from "react";
 import { AiOutlinePlus, AiOutlineClose } from "react-icons/ai";
@@ -53,6 +55,7 @@ export default function NIOSCompleteSubjectsList() {
           content="NIOS subject list, NIOS syllabus class 10, NIOS syllabus class 12, NIOS study material, NIOS secondary course material, NIOS sr secondary material, NIOS admission guidance, NIOS open schooling"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {jsonLd(faqSchema(faqs.filter((f) => f.answer)), "faq")}
       </Head>
 
       <section className="home-page-area syllabus-nios1">
@@ -445,8 +448,8 @@ export default function NIOSCompleteSubjectsList() {
                         )}
                       </div>
                     </div>
-                    {openIndex === index && item.answer && (
-                      <div className="faq-answer mt-2">{item.answer}</div>
+                    {/* was: openIndex === index && */ item.answer && (
+                      <div hidden={openIndex !== index} className="faq-answer mt-2">{item.answer}</div>
                     )}
                   </div>
                 ))}
