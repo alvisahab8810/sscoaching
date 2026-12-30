@@ -7,6 +7,8 @@ import Topbar from "@/components/dashboard/Topbar";
 import Sidebar from "@/components/dashboard/Sidebar";
 import AdminOffcanvas from "@/components/dashboard/AdminOffcanvas";
 import SalesStyles from "@/components/dashboard/sales/SalesStyles";
+import CourseSeoTab from "@/components/dashboard/reviews/CourseSeoTab";
+import { useRouter } from "next/router";
 
 /**
  * Course Reviews: reviews (rating + text) added by admins to courses.
@@ -54,6 +56,11 @@ export default function CourseReviewsPage() {
   const [reviews, setReviews] = useState(null);
   const [courses, setCourses] = useState([]);
   const [tab, setTab] = useState("reviews");
+  // ?tab=seo opens the SEO and page tab (back link from the course SEO editor)
+  const router = useRouter();
+  useEffect(() => {
+    if (router.query.tab === "seo") setTab("seo");
+  }, [router.query.tab]);
 
   // reviews tab filters
   const [q, setQ] = useState("");
@@ -542,6 +549,7 @@ export default function CourseReviewsPage() {
               {[
                 ["reviews", `Reviews${reviews ? ` (${reviews.length})` : ""}`],
                 ["courses", `By course${courses.length ? ` (${courses.length})` : ""}`],
+                ["seo", "SEO and page text"],
               ].map(([k, label]) => (
                 <button key={k} className={`sl-tab ${tab === k ? "active" : ""}`} onClick={() => setTab(k)}>
                   {label}
@@ -722,6 +730,8 @@ export default function CourseReviewsPage() {
                 )}
               </div>
             )}
+
+            {tab === "seo" && <CourseSeoTab />}
 
             {tab === "courses" && (
               <div className="sl-card">

@@ -22,6 +22,16 @@ const nextConfig = {
     return config;
   },
 
+  // /robots.txt from the dashboard (pages/api/robots-txt.js, falls back to public/robots.txt).
+  // beforeFiles: runs before the public folder, so it wins over public/robots.txt
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/robots.txt", destination: "/api/robots-txt" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+
   async redirects() {
     return [
       {

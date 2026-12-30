@@ -12,6 +12,7 @@ import Course from "@/models/CourseModel";
 import Head from "next/head";
 import { jsonLd } from "@/components/JsonLd";
 import { courseSchema, faqSchema, courseDemoVideoSchema } from "@/lib/siteSchema";
+import { courseSchemas } from "@/lib/courseSeo/schemas";
 import { PACKAGES } from "@/lib/onlineAdmission/config";
 import { landingFor, buildLanding } from "@/lib/courseLanding/content";
 
@@ -27,7 +28,9 @@ export default function NiosOnlineCourse({ mode, courseId, seo = null, landing =
   // Course + the course FAQs shown on the page (same list, same order)
   // const schema = seo ? <Head>{jsonLd([courseSchema(seo), faqSchema(seo.faqs)], "course")}</Head> : null;
   // Course + its FAQs + the free demo video (VideoObject)
-  const schema = seo ? <Head>{jsonLd([courseSchema(seo), faqSchema(seo.faqs), courseDemoVideoSchema(seo.demo, seo)], "course")}</Head> : null;
+  // const schema = seo ? <Head>{jsonLd([courseSchema(seo), faqSchema(seo.faqs), courseDemoVideoSchema(seo.demo, seo)], "course")}</Head> : null;
+  // Schema switches and texts saved from the dashboard (seo.schemaOpts); without them all three show as before
+  const schema = seo ? <Head>{jsonLd(courseSchemas(seo), "course")}</Head> : null;
   if (mode === "start") return <>{schema}<StartAdmission /></>;
   // return <>{schema}<PublicCourse courseId={courseId} seo={seo} /></>;
   return <>{schema}<PublicCourse courseId={courseId} seo={seo} landing={landing} /></>;
@@ -70,52 +73,58 @@ export async function getServerSideProps({ params }) {
     const hit = here.find((c) => courseUrl(c) === want);
     // if (hit) return { props: { mode: "course", courseId: String(hit._id) } };
     if (hit) {
-      const img = String(hit.featureImage || "");
-      const seo = {
-        name: hit.title,
-        description: String(hit.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 500),
-        url: want,
-        price: hit.price || 0,
-        isFree: !!hit.isFree,
-        image: /^data:/i.test(img) ? "" : img,
-        faqs: (hit.faqs || []).map((q) => ({ question: String(q.question || ""), answer: String(q.answer || "") })),
-      };
-      // Free demo: first lesson of the first chapter, else (bundle) the first playable subject demo -- same as CourseDetailPage
-      try {
-        const v = await Course.findById(hit._id).select("createdAt bundledSubjects chapters subjectContents").lean();
-        const playable = (l) => !!(l && ((l.videoType === "youtube" && l.youtubeLink) || ((l.videoType === "custom" || l.videoType === "bunny") && l.videoUrl)));
-        const subDemo = (sub) => { const l = v?.subjectContents?.find((sc) => sc.subject === sub)?.chapters?.[0]?.lessons?.[0]; return playable(l) ? l : null; };
-        const d = v?.chapters?.[0]?.lessons?.[0] || (hit.courseType === "bundle" || v?.bundledSubjects?.length ? (v.bundledSubjects || []).map(subDemo).find(Boolean) : null);
-        if (playable(d)) {
-          seo.demo = { videoType: d.videoType, youtubeLink: d.youtubeLink || "", videoUrl: d.videoUrl || "", duration: d.duration || "" };
-          seo.uploadDate = v.createdAt ? new Date(v.createdAt).toISOString() : null;
-        }
-      } catch (e) {
-        console.error("course demo video:", e.message);
-      }
-      // New landing page: its data, and the FAQ schema from the FAQs shown on it
-      // const page = landingFor(want);
+      // const img = String(hit.featureImage || "");
+      // const seo = {
+        // name: hit.title,
+        // description: String(hit.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 500),
+        // url: want,
+        // price: hit.price || 0,
+        // isFree: !!hit.isFree,
+        // image: /^data:/i.test(img) ? "" : img,
+        // faqs: (hit.faqs || []).map((q) => ({ question: String(q.question || ""), answer: String(q.answer || "") })),
+      // };
+      // // Free demo: first lesson of the first chapter, else (bundle) the first playable subject demo -- same as CourseDetailPage
+      // try {
+        // const v = await Course.findById(hit._id).select("createdAt bundledSubjects chapters subjectContents").lean();
+        // const playable = (l) => !!(l && ((l.videoType === "youtube" && l.youtubeLink) || ((l.videoType === "custom" || l.videoType === "bunny") && l.videoUrl)));
+        // const subDemo = (sub) => { const l = v?.subjectContents?.find((sc) => sc.subject === sub)?.chapters?.[0]?.lessons?.[0]; return playable(l) ? l : null; };
+        // const d = v?.chapters?.[0]?.lessons?.[0] || (hit.courseType === "bundle" || v?.bundledSubjects?.length ? (v.bundledSubjects || []).map(subDemo).find(Boolean) : null);
+        // if (playable(d)) {
+          // seo.demo = { videoType: d.videoType, youtubeLink: d.youtubeLink || "", videoUrl: d.videoUrl || "", duration: d.duration || "" };
+          // seo.uploadDate = v.createdAt ? new Date(v.createdAt).toISOString() : null;
+        // }
+      // } catch (e) {
+        // console.error("course demo video:", e.message);
+      // }
+      // // New landing page: its data, and the FAQ schema from the FAQs shown on it
+      // // const page = landingFor(want);
+      // // let landing = null;
+      // // if (page) { ... landing = await loadLanding(hit, list, page); ... }
+      // // Every course gets the new page: hand written text (LANDINGS) or text built from the course (buildLanding)
       // let landing = null;
-      // if (page) { ... landing = await loadLanding(hit, list, page); ... }
-      // Every course gets the new page: hand written text (LANDINGS) or text built from the course (buildLanding)
-      let landing = null;
-      try {
-        const { loadLanding, planPricesFor } = await import("@/lib/courseLanding/server");
-        let page = landingFor(want);
-        landing = await loadLanding(hit, list, page || {});
-        if (!page && landing) {
-          page = buildLanding(hit, want, list.map((x) => ({ ...x, url: courseUrl(x) })), landing);
-          if (page) landing.planPrices = await planPricesFor(page, list, hit.price);
-        }
-        if (landing && page) {
-          landing.page = page;
-          if (page.faqs?.length) seo.faqs = page.faqs.map((q) => ({ question: q.question, answer: q.answer }));
-        } else landing = null;
-      } catch (e) {
-        landing = null;
-        console.error("course landing:", e.message);
-      }
-      // return { props: { mode: "course", courseId: String(hit._id), seo } };
+      // try {
+        // const { loadLanding, planPricesFor } = await import("@/lib/courseLanding/server");
+        // let page = landingFor(want);
+        // landing = await loadLanding(hit, list, page || {});
+        // if (!page && landing) {
+          // page = buildLanding(hit, want, list.map((x) => ({ ...x, url: courseUrl(x) })), landing);
+          // if (page) landing.planPrices = await planPricesFor(page, list, hit.price);
+        // }
+        // if (landing && page) {
+          // landing.page = page;
+          // if (page.faqs?.length) seo.faqs = page.faqs.map((q) => ({ question: q.question, answer: q.answer }));
+        // } else landing = null;
+      // } catch (e) {
+        // landing = null;
+        // console.error("course landing:", e.message);
+      // }
+      // // return { props: { mode: "course", courseId: String(hit._id), seo } };
+      // return { props: { mode: "course", courseId: String(hit._id), seo, landing } };
+      // Same page data as before, now built in lib/courseSeo/server.js, plus the SEO, schema and page
+      // text saved from the dashboard (Course Reviews > SEO & page)
+      const { coursePageProps, loadCourseSeo, applyCourseSeo } = await import("@/lib/courseSeo/server");
+      const built = await coursePageProps(hit, list, want);
+      const { seo, landing } = applyCourseSeo(built.seo, built.landing, await loadCourseSeo(hit._id));
       return { props: { mode: "course", courseId: String(hit._id), seo, landing } };
     }
     // The course id as slug: send it to its readable URL

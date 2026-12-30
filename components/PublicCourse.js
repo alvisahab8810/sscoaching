@@ -12,6 +12,30 @@ import { CourseDetailPage } from "@/pages/student/dashboard";
 import CourseLanding from "@/components/courseLanding/CourseLanding";
 import { landingFor } from "@/lib/courseLanding/content";
 
+const SITE = "https://sscoaching.in";
+const cut = (d) => (d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, "") + "..." : d);
+const abs = (u) => (!u ? "" : /^https?:\/\//i.test(u) ? u : SITE + (u.startsWith("/") ? "" : "/") + u);
+function headTags(seo) {
+  const m = seo?.meta || {};
+  const title = m.title || (seo?.name ? `${seo.name} | NIOS Online Course | SS Coaching` : "NIOS Online Course | SS Coaching");
+  const desc = m.description || (seo?.description ? cut(seo.description) : "");
+  const url = abs(m.canonical || seo?.url || "");
+  const img = abs(m.ogImage || seo?.image || "");
+  return [
+    <title key="t">{title}</title>,
+    desc ? <meta key="d" name="description" content={desc} /> : null,
+    m.keywords ? <meta key="k" name="keywords" content={m.keywords} /> : null,
+    m.robots ? <meta key="r" name="robots" content={m.robots} /> : null,
+    seo?.meta && url ? <link key="c" rel="canonical" href={url} /> : null,
+    seo?.meta ? <meta key="ot" property="og:title" content={m.ogTitle || title} /> : null,
+    seo?.meta && (m.ogDescription || desc) ? <meta key="od" property="og:description" content={m.ogDescription || desc} /> : null,
+    seo?.meta && url ? <meta key="ou" property="og:url" content={url} /> : null,
+    seo?.meta ? <meta key="oy" property="og:type" content="website" /> : null,
+    seo?.meta && img ? <meta key="oi" property="og:image" content={img} /> : null,
+    seo?.meta ? <meta key="tc" name="twitter:card" content={img ? "summary_large_image" : "summary"} /> : null,
+  ];
+}
+
 // export default function PublicCourse({ courseId }) {
 // export default function PublicCourse({ courseId, seo = null }) {
 // landing: data of the new course page; when set, the page shows CourseLanding instead of the old detail view
@@ -40,8 +64,10 @@ export default function PublicCourse({ courseId, seo = null, landing = null }) {
     <>
       <Head>
         {/* <title>NIOS Online Course | SS Coaching</title> */}
-        <title>{seo?.name ? `${seo.name} | NIOS Online Course | SS Coaching` : "NIOS Online Course | SS Coaching"}</title>
-        {seo?.description ? <meta name="description" content={seo.description.length > 160 ? seo.description.slice(0, 157).replace(/\s+\S*$/, "") + "..." : seo.description} /> : null}
+        {/* <title>{seo?.name ? `${seo.name} | NIOS Online Course | SS Coaching` : "NIOS Online Course | SS Coaching"}</title> */}
+        {/* {seo?.description ? <meta name="description" content={seo.description.length > 160 ? seo.description.slice(0, 157).replace(/\s+\S*$/, "") + "..." : seo.description} /> : null} */}
+        {/* Title, description, keywords, robots, canonical and share tags; the saved ones (dashboard, seo.meta) first */}
+        {headTags(seo)}
       </Head>
       <Header />
       <Offcanvas />
