@@ -32,6 +32,14 @@ const ytId = (url) => {
   return m ? m[1] : null;
 };
 
+// Thumbnail of a free class: YouTube's own still, or the one Bunny keeps next to the stream
+const demoThumb = (d) => {
+  if (!d) return "";
+  if (d.videoType === "youtube") { const id = ytId(d.youtubeLink); return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : ""; }
+  if (d.videoType === "bunny" && /\/playlist\.m3u8/.test(d.videoUrl || "")) return d.videoUrl.replace(/playlist\.m3u8.*$/, "thumbnail.jpg");
+  return "";
+};
+
 // const SUBJECT_TONES = ["lav", "sky", "sun", "mint"];
 const SUBJECT_TONES = ["lav", "sky", "sun", "mint", "rose"];
 
@@ -447,9 +455,14 @@ export default function CourseLanding({ page, data }) {
                 const ch = chapterParts(sub.demo.chapter);
                 const tone = SUBJECT_TONES[i % SUBJECT_TONES.length];
                 const mins = minutes(sub.demo.duration);
+                const thumb = demoThumb(sub.demo);
                 return (
                   <button key={sub.name} type="button" className={s.demo} onClick={() => setVideo(sub.demo)}>
-                    <span className={`${s.demoThumb} ${s["tone_" + tone]}`}><Play className={s.demoPlay} /></span>
+                    {/* <span className={`${s.demoThumb} ${s["tone_" + tone]}`}><Play className={s.demoPlay} /></span> */}
+                    <span className={`${s.demoThumb} ${s["tone_" + tone]} ${thumb ? s.demoThumbImg : ""}`}>
+                      {thumb && <img src={thumb} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
+                      <Play className={s.demoPlay} />
+                    </span>
                     <span className={s.demoBody}>
                       <span className={`${s.demoMeta} ${s["ink_" + tone]}`}>
                         {shortName(sub.name).toUpperCase()}{mins ? ` · ${mins}` : ""}
