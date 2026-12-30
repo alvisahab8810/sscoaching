@@ -188,7 +188,10 @@ export default function CourseLanding({ page, data }) {
   const media = subjectsWithDemo.length > 0 || !!course.featureImage;
 
   const teachers = (page.teachers || []).filter((t) => t.name);
-  const reviews = (page.reviews || []).filter((r) => r.text && r.name);
+  // const reviews = (page.reviews || []).filter((r) => r.text && r.name);
+  // Reviews added from the dashboard win; the Google reviews stay as the fallback
+  const own = data.courseReviews && data.courseReviews.count > 0 ? data.courseReviews : null;
+  const reviews = own ? own.list : (page.reviews || []).filter((r) => r.text && r.name);
   const [allReviews, setAllReviews] = useState(false);
   const stories = (page.storyVideos || []).filter((v) => v.url);
   const nav = NAV.filter(([id]) =>
@@ -543,14 +546,24 @@ export default function CourseLanding({ page, data }) {
         {/* ───────── REVIEWS ───────── */}
         <section id="reviews" className={s.section}>
           {/* <h2 className={s.h2}>What students and parents say</h2> */}
-          <h2 className={s.h2}>{page.reviewsTitle || "What students and parents say"}</h2>
+          {/* <h2 className={s.h2}>{page.reviewsTitle || "What students and parents say"}</h2> */}
+          <h2 className={s.h2}>{own ? "What students and parents say" : page.reviewsTitle || "What students and parents say"}</h2>
           <div className={s.reviews}>
+            {own ? (
+            <div className={s.ratingBox}>
+              <div className={s.ratingNo}>{own.avg.toFixed(1)}</div>
+              <div className={s.stars} aria-label={`${own.avg} out of 5`}>{[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ opacity: i < Math.round(own.avg) ? 1 : 0.25, display: "inline-flex" }}><Star /></span>)}</div>
+              <small>From {own.count} review{own.count === 1 ? "" : "s"} of {short}</small>
+              {SITE.googleRating && <a href={SITE.googleReviewsUrl} target="_blank" rel="noreferrer" className={s.textLink}>{SITE.googleRating} on Google · read reviews</a>}
+            </div>
+            ) : (
             <div className={s.ratingBox}>
               <div className={s.ratingNo}>{SITE.googleRating}</div>
               <div className={s.stars}>{[0, 1, 2, 3, 4].map((i) => <Star key={i} />)}</div>
               <small>Google rating{SITE.googleReviewCount ? ` from ${SITE.googleReviewCount} reviews` : ""}</small>
               <a href={SITE.googleReviewsUrl} target="_blank" rel="noreferrer" className={s.textLink}>Read all reviews on Google</a>
             </div>
+            )}
             {/* {reviews.map((r) => (
               <div key={r.name + r.date} className={s.review}>
                 <b>{r.name}</b>
@@ -562,12 +575,13 @@ export default function CourseLanding({ page, data }) {
               <div key={r.name + r.date} className={s.review}> */}
             <div className={s.reviewList}>
             {reviews.map((r, ri) => (
-              <div key={r.name + r.date} className={`${s.review} ${!allReviews && ri >= 7 ? s.reviewMore : ""}`}>
+              <div key={r.id || r.name + r.date} className={`${s.review} ${!allReviews && ri >= 7 ? s.reviewMore : ""}`}>
                 <div className={s.reviewHead}>
                   <span className={s.avatar} aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span>
                   <div>
                     <b>{r.name}</b>
-                    <small>{[r.source || "Google", r.date].filter(Boolean).join(" · ")}</small>
+                    {/* <small>{[r.source || "Google", r.date].filter(Boolean).join(" · ")}</small> */}
+                    <small>{r.meta !== undefined ? r.meta : [r.source || "Google", r.date].filter(Boolean).join(" · ")}</small>
                   </div>
                 </div>
                 <div className={s.reviewStars} aria-label={(r.stars || 5) + " out of 5 stars"}>
