@@ -222,7 +222,10 @@ export async function getStaticProps() {
     const { default: Course } = await import("@/models/CourseModel");
     const { getLatestNotifications } = await import("@/lib/niosNotifications");
     const { withFallbackImage } = await import("@/pages/api/courses/index");
+    const { getCourseRatings } = await import("@/lib/courseRatings");
     await dbConnect();
+    let ratings = {};
+    try { ratings = await getCourseRatings(); } catch (e) { console.error("home ratings:", e.message); }
     const raw = await Course.find({ status: "published" })
       .sort({ createdAt: -1 })
       .select("title batch subject featureImage courseType bundledSubjects chapters.lessons._id")
@@ -237,6 +240,7 @@ export async function getStaticProps() {
       courseType: c.courseType || "",
       bundledSubjects: (c.bundledSubjects || []).map(String),
       chapters: (c.chapters || []).map((ch) => ({ lessons: (ch.lessons || []).map(() => 0) })),
+      rating: ratings[String(c._id)] || null, // admin-added reviews
     }));
     niosNotifications = JSON.parse(JSON.stringify(await getLatestNotifications(3)));
   } catch (err) {

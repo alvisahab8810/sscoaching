@@ -720,6 +720,46 @@ export default function StudentLogin() {
           .sl-card { max-width: 100%; }
           .sl-row { grid-template-columns: 1fr; }
         }
+
+        /* ── Phones: brand band on top, card overlaps it, bigger touch targets ── */
+        @media (max-width: 768px) {
+          .sl-wrapper { flex-direction: column; min-height: 100vh; }
+          /* .sl-left { display: none; } */
+          .sl-left { display: block; flex: none; padding: 24px 20px 84px; border-radius: 0 0 26px 26px; }
+          .sl-left::before { width: 200px; height: 200px; top: -90px; right: -70px; }
+          .sl-left::after { display: none; }
+          .sl-left-inner { max-width: 480px; margin: 0 auto; }
+          .sl-logo { margin-bottom: 18px; }
+          .sl-logo-img { height: 34px; }
+          .sl-heading { font-size: 1.5rem; line-height: 1.25; margin: 0 0 16px; }
+          .sl-desc { display: none; }
+          .sl-features { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+          .sl-feat { gap: 6px; font-size: 12px; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.08); padding: 4px 10px 4px 4px; border-radius: 100px; }
+          .sl-feat-icon { width: 22px; height: 22px; border-radius: 50%; }
+          .sl-feat-icon svg { width: 13px; height: 13px; }
+          .sl-right { width: 100%; flex: 1; display: block; padding: 0 16px 32px; margin-top: -56px; position: relative; z-index: 2; background: transparent; overflow: visible; }
+          .sl-card { max-width: 480px; margin: 0 auto; border-radius: 18px; box-shadow: 0 12px 34px rgba(15,31,61,0.14); }
+          .sl-tab { padding: 16px 12px; font-size: 15px; }
+          .sl-pane { padding: 24px 20px 26px; }
+          .sl-pane-head { margin-bottom: 22px; }
+          .sl-pane-title { font-size: 21px; }
+          .sl-pane-sub { font-size: 13.5px; margin-top: 4px; }
+          .sl-field { margin-bottom: 16px; }
+          .sl-label { font-size: 13px; margin-bottom: 7px; }
+          .sl-ii { left: 14px; }
+          .sl-input { height: 48px; font-size: 16px; padding: 0 12px 0 42px; border-radius: 11px; } /* 16px stops iPhone zoom on focus */
+          .sl-btn { height: 50px; font-size: 15.5px; border-radius: 12px; margin-top: 8px; }
+          .sl-foot { margin: 20px 0 0; }
+          .sl-foot, .sl-link, .sl-back-btn, .sl-resend-btn { font-size: 14px; }
+          .sl-err { font-size: 13.5px; }
+        }
+        @media (max-width: 340px) {
+          .sl-left { padding: 20px 14px 78px; }
+          .sl-heading { font-size: 1.25rem; }
+          .sl-feat { font-size: 11px; }
+          .sl-right { padding: 0 10px 24px; }
+          .sl-pane { padding: 20px 14px 22px; }
+        }
       `}</style>
     </>
   );

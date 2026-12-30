@@ -13,20 +13,24 @@ import Head from "next/head";
 import { jsonLd } from "@/components/JsonLd";
 import { courseSchema, faqSchema, courseDemoVideoSchema } from "@/lib/siteSchema";
 import { PACKAGES } from "@/lib/onlineAdmission/config";
+import { landingFor, buildLanding } from "@/lib/courseLanding/content";
 
 // export default function NiosOnlineCourse({ mode, courseId }) {
 //   if (mode === "start") return <StartAdmission />;
 //   return <PublicCourse courseId={courseId} />;
 // }
 // seo = name, description, price, image of this course / package, for the Course schema
-export default function NiosOnlineCourse({ mode, courseId, seo = null }) {
+// export default function NiosOnlineCourse({ mode, courseId, seo = null }) {
+// landing = data of the new course page (lib/courseLanding), only for the courses listed there
+export default function NiosOnlineCourse({ mode, courseId, seo = null, landing = null }) {
   // const schema = seo ? <Head>{jsonLd(courseSchema(seo), "course")}</Head> : null;
   // Course + the course FAQs shown on the page (same list, same order)
   // const schema = seo ? <Head>{jsonLd([courseSchema(seo), faqSchema(seo.faqs)], "course")}</Head> : null;
   // Course + its FAQs + the free demo video (VideoObject)
   const schema = seo ? <Head>{jsonLd([courseSchema(seo), faqSchema(seo.faqs), courseDemoVideoSchema(seo.demo, seo)], "course")}</Head> : null;
   if (mode === "start") return <>{schema}<StartAdmission /></>;
-  return <>{schema}<PublicCourse courseId={courseId} seo={seo} /></>;
+  // return <>{schema}<PublicCourse courseId={courseId} seo={seo} /></>;
+  return <>{schema}<PublicCourse courseId={courseId} seo={seo} landing={landing} /></>;
 }
 
 export async function getServerSideProps({ params }) {
@@ -59,7 +63,8 @@ export async function getServerSideProps({ params }) {
     await dbConnect();
     // const list = await Course.find({ status: "published" }).select("title batch className").lean();
     // const list = await Course.find({ status: "published" }).select("title batch className description price isFree featureImage").lean();
-    const list = await Course.find({ status: "published" }).select("title batch className description price isFree featureImage faqs").lean();
+    // const list = await Course.find({ status: "published" }).select("title batch className description price isFree featureImage faqs").lean();
+    const list = await Course.find({ status: "published" }).select("title batch className description price isFree featureImage faqs courseType subject bundledSubjects").lean();
     const here = list.filter((c) => courseClassSeg(c) === klass);
     const want = `/nios-online-courses/${klass}/${slug}`;
     const hit = here.find((c) => courseUrl(c) === want);
@@ -88,7 +93,30 @@ export async function getServerSideProps({ params }) {
       } catch (e) {
         console.error("course demo video:", e.message);
       }
-      return { props: { mode: "course", courseId: String(hit._id), seo } };
+      // New landing page: its data, and the FAQ schema from the FAQs shown on it
+      // const page = landingFor(want);
+      // let landing = null;
+      // if (page) { ... landing = await loadLanding(hit, list, page); ... }
+      // Every course gets the new page: hand written text (LANDINGS) or text built from the course (buildLanding)
+      let landing = null;
+      try {
+        const { loadLanding, planPricesFor } = await import("@/lib/courseLanding/server");
+        let page = landingFor(want);
+        landing = await loadLanding(hit, list, page || {});
+        if (!page && landing) {
+          page = buildLanding(hit, want, list.map((x) => ({ ...x, url: courseUrl(x) })), landing);
+          if (page) landing.planPrices = await planPricesFor(page, list, hit.price);
+        }
+        if (landing && page) {
+          landing.page = page;
+          if (page.faqs?.length) seo.faqs = page.faqs.map((q) => ({ question: q.question, answer: q.answer }));
+        } else landing = null;
+      } catch (e) {
+        landing = null;
+        console.error("course landing:", e.message);
+      }
+      // return { props: { mode: "course", courseId: String(hit._id), seo } };
+      return { props: { mode: "course", courseId: String(hit._id), seo, landing } };
     }
     // The course id as slug: send it to its readable URL
     const byId = list.find((c) => String(c._id) === slug);

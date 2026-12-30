@@ -17,7 +17,10 @@ const FEATURES = [
 
 // Shown on every card. There is no rating field on the Course model, so this
 // mirrors the aggregate Google rating used elsewhere on the site.
-const RATING = { score: "4.7", count: "101K" };
+// const RATING = { score: "4.7", count: "101K" };
+// Now the real rating: average and count of the reviews added in the dashboard
+// (Course Reviews), sent as course.rating = { avg, count }. No reviews = no rating shown.
+const compact = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : String(n));
 
 // slug: the public "View all" page, /nios-courses/<slug>
 export const SECTIONS = [
@@ -87,10 +90,18 @@ export function CourseCard({ course, onClick }) {
       <h3 className="hc-title">{course.title.trim()}</h3>
 
       <div className="hc-meta">
-        <span className="hc-meta-item hc-meta-item--rating">
+        {/* <span className="hc-meta-item hc-meta-item--rating">
           <span className="hc-star">&#9733;</span>
           {RATING.score} ({RATING.count})
-        </span>
+        </span> */}
+        {course.rating?.count > 0 ? (
+          <span className="hc-meta-item hc-meta-item--rating" title={`${course.rating.count} review${course.rating.count === 1 ? "" : "s"}`}>
+            <span className="hc-star">&#9733;</span>
+            {Number(course.rating.avg).toFixed(1)} ({compact(course.rating.count)})
+          </span>
+        ) : (
+          <span />
+        )}
 
         <span className="hc-meta-right">
           {isBundle ? (

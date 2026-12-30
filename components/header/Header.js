@@ -210,6 +210,7 @@ import useStudentName from "./useStudentName";
 import { FiDownload } from "react-icons/fi";
 import GoogleTranslate from "../home/Googletranslate";
 import Breadcrumb from "../home/Breadcrumb";
+import { landingFor } from "@/lib/courseLanding/content"; // course landing has its own breadcrumb
 import ResultsAnnouncementStrip from "../home/ResultsAnnouncementStrip";
 import { useAppStoreUrl } from "@/lib/appLinks";
 
@@ -667,7 +668,10 @@ export default function Header() {
 
     {/* ── Breadcrumb ── */}
     {/* Public course page has its own "Back to Courses"; its breadcrumb would show the raw course id */}
-    {pathname !== "/" && !pathname.startsWith("/dashboard") && !pathname.startsWith("/nios-courses/course") && (
+    {/* {pathname !== "/" && !pathname.startsWith("/dashboard") && !pathname.startsWith("/nios-courses/course") && ( */}
+    {/* {pathname !== "/" && !pathname.startsWith("/dashboard") && !pathname.startsWith("/nios-courses/course") && !landingFor(pathname) && ( */}
+    {/* every course page (not the complete-package admission page) has the landing breadcrumb */}
+    {pathname !== "/" && !pathname.startsWith("/dashboard") && !pathname.startsWith("/nios-courses/course") && !landingFor(pathname) && !/^\/nios-online-courses\/class(10|12)th\/(?!complete-package$)[^/]+$/.test(pathname || "") && (
       <div className="container" style={{ padding: "10px 0 0" }}>
         <Breadcrumb />
       </div>

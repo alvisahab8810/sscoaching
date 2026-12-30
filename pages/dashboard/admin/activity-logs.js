@@ -27,7 +27,7 @@ const ALL_FEATURES = [
   { key: "support", label: "Support Chat" },
   { key: "online-admissions", label: "Online Admissions" }, { key: "analytics", label: "Analytics" },
   { key: "notifications", label: "Notifications" }, { key: "teachers", label: "Teachers" },
-  { key: "support-bot", label: "Support Bot" }, { key: "coupons", label: "Coupons" },
+  { key: "support-bot", label: "Support Bot" }, { key: "coupons", label: "Coupons" }, { key: "reviews", label: "Course Reviews" },
   { key: "referrals", label: "Refer & Earn" }, { key: "sales-reports", label: "Sales Reports" },
   { key: "activity-logs", label: "Activity Logs" }, { key: "live-monitor", label: "Live Monitor" },
 ];

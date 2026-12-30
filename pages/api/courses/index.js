@@ -6,6 +6,7 @@ import Course from "@/models/CourseModel";
 import Enrollment from "@/models/EnrollmentModel";
 import jwt from "jsonwebtoken";
 import { logActivity } from "@/lib/logActivity";
+import { getCourseRatings } from "@/lib/courseRatings";
 
 function verifyAdmin(req) {
   try {
@@ -89,6 +90,11 @@ export default async function handler(req, res) {
         _courseCacheAt = now;
       }
 
+      // rating from admin-added reviews (Course Reviews in the dashboard); null when a course has none
+      let ratings = {};
+      try { ratings = await getCourseRatings(); } catch (e) { console.error("course ratings:", e.message); }
+      const withRating = (list) => list.map((c) => ({ ...c, rating: ratings[String(c._id)] || null }));
+
       // Overlay enrollment status per student
       const studentId = getStudentId(req);
       if (studentId) {
@@ -102,7 +108,8 @@ export default async function handler(req, res) {
         // is only meant to be reached through the bundle's own player; this
         // listing is for the standalone product, which is a separate
         // purchase.
-        const courses = _courseCache.map(c => ({
+        // const courses = _courseCache.map(c => ({
+        const courses = withRating(_courseCache).map(c => ({
           ...c,
           isEnrolled: enrolledIds.has(String(c._id)),
         }));
@@ -111,7 +118,8 @@ export default async function handler(req, res) {
       }
 
       res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=120");
-      return res.status(200).json({ success: true, courses: _courseCache });
+      // return res.status(200).json({ success: true, courses: _courseCache });
+      return res.status(200).json({ success: true, courses: withRating(_courseCache) });
     } catch (err) {
       console.error(err);
       return res.status(500).json({ error: "Failed to fetch courses" });

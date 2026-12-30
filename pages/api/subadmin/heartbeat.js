@@ -25,6 +25,7 @@ const FEATURE_MAP = {
   "/dashboard/admin/notifications": { feature: "notifications", label: "Notifications" },
   "/dashboard/admin/teachers": { feature: "teachers", label: "Teachers" },
   "/dashboard/admin/coupons": { feature: "coupons", label: "Coupons" },
+  "/dashboard/admin/reviews": { feature: "reviews", label: "Course Reviews" },
   "/dashboard/admin/referrals": { feature: "referrals", label: "Refer & Earn" },
   "/dashboard/admin/sales/reports": { feature: "sales-reports", label: "Sales Reports" },
   "/dashboard/admin/activity-logs": { feature: "activity-logs", label: "Activity Logs" },

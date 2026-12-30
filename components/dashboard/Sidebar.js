@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiClipboard, FiFileText, FiSearch, FiMessageSquare, FiGitBranch, FiTag, FiGift } from "react-icons/fi";
+import { FiClipboard, FiFileText, FiSearch, FiMessageSquare, FiGitBranch, FiTag, FiGift, FiStar } from "react-icons/fi";
 import { FiBell } from "react-icons/fi";
 import { BsChevronDown, BsPlusCircle, BsListUl, BsPeople, BsCollection, BsShieldLock } from "react-icons/bs";
 import { MdHistory, MdBarChart, MdNotifications, MdSchool, MdSchedule } from "react-icons/md";
@@ -270,6 +270,14 @@ export default function Sidebar() {
           <li style={styles.navItem}>
             <Link href="/dashboard/admin/class-schedule" style={styles.navLink(pathname?.startsWith("/dashboard/admin/class-schedule"))}>
               <MdSchedule style={{ marginRight: "8px" }} size={18} /> Class Schedule
+            </Link>
+          </li>
+        )}
+
+        {canSee("reviews") && (
+          <li style={styles.navItem}>
+            <Link href="/dashboard/admin/reviews" style={styles.navLink(pathname?.startsWith("/dashboard/admin/reviews"))}>
+              <FiStar style={{ marginRight: "8px" }} size={17} /> Course Reviews
             </Link>
           </li>
         )}

@@ -1756,7 +1756,9 @@ const WATERMARK_POSITIONS = [
   { top:"10%",  left:"45%" },
 ];
 
-function BunnyPlayer({ src, videoId, courseId, compactQuality }) {
+// function BunnyPlayer({ src, videoId, courseId, compactQuality }) {
+// exported for the course landing page free classes (components/courseLanding)
+export function BunnyPlayer({ src, videoId, courseId, compactQuality }) {
   const videoRef    = useRef(null);
   const hlsRef      = useRef(null);
   const hlsAuthRef  = useRef(null); // { token, expires } for signing segment requests

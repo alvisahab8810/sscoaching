@@ -28,6 +28,7 @@ const ALL_FEATURES = [
   { key: "teachers", label: "Teachers", desc: "Manage teacher accounts" },
   { key: "support-bot", label: "Support Bot", desc: "Edit the support chat bot" },
   { key: "coupons", label: "Coupons", desc: "Create and manage coupons" },
+  { key: "reviews", label: "Course Reviews", desc: "Add and manage course reviews and ratings" },
   { key: "referrals", label: "Refer & Earn", desc: "Referrals and student wallets" },
   { key: "sales-reports", label: "Sales Reports", desc: "Monthly sales team reports" },
   { key: "activity-logs", label: "Activity Logs", desc: "Sub-admin activity history" },
